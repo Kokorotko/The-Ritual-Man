@@ -9,6 +9,9 @@ public class SoundEffectMananger : MonoBehaviour
     [SerializeField] private AudioSource musicSource;
     [SerializeField] private AudioSource walk;
 
+    private bool quitting;
+    void OnApplicationQuit() => quitting = true;
+
     public enum SoundEffect
     {
         ButtonClick,
@@ -19,12 +22,10 @@ public class SoundEffectMananger : MonoBehaviour
         ShopOpen,
         ShopClose,
     };
-    void Awake()
-    {
-    }
 
     public void PlaySoundEffect(SoundEffect soundEffect, bool isSFX, float volume = 1f)
     {
+        if (quitting) return; // Prevent playing sounds when quitting the application
         AudioClip clip = soundEffects[(int)soundEffect];
         (isSFX ? sfxSource : musicSource).PlayOneShot(clip, volume);
     }
@@ -36,14 +37,12 @@ public class SoundEffectMananger : MonoBehaviour
 
     public void ChangeMusicVolume(float volume)
     {
-        float dB = Mathf.Log10(Mathf.Clamp(volume, 0.0001f, 1f)) * 20f;
-        if (!mixer.SetFloat("Music", dB))
-            Debug.LogError($"Exposed parameter 'Music' not found on the mixer.");
+        float dB = Mathf.Log10(Mathf.Clamp(volume * volume, 0.0001f, 1f)) * 20f;
+        mixer.SetFloat("Music", dB);
     }
     public void ChangeSFXVolume(float volume)
     {
-        float dB = Mathf.Log10(Mathf.Clamp(volume, 0.0001f, 1f)) * 20f;
-        if (!mixer.SetFloat("SFX", dB))
-            Debug.LogError($"Exposed parameter 'SFX' not found on the mixer.");
+        float dB = Mathf.Log10(Mathf.Clamp(volume * volume, 0.0001f, 1f)) * 20f;
+        mixer.SetFloat("SFX", dB);
     }
 }

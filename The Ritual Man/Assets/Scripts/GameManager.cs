@@ -1,5 +1,7 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
@@ -8,36 +10,31 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject Options_Canvas;
     [SerializeField] private GameObject Credits_Canvas;
     [SerializeField] private GameObject ContinueGame_Button;
+    [SerializeField] private GameObject FadeEffect;
     [SerializeField] private Slider musicSlider;
     [SerializeField] private Slider sfxSlider;
     [SerializeField] private Toggle toggleVsync;
-    private GameObject AudioManager;
-    SoundEffectMananger soundEffectManager;
+    //[SerializeField] GameObject AudioManager;
+    [SerializeField] private FadeEffect fadeEffect;
+    [SerializeField] SoundEffectMananger soundEffectManager;
 
-    private static bool GameStarted;
+    private bool quitting;
+    void OnApplicationQuit() => quitting = true;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Awake()
+    {
+        FadeEffect.SetActive(true);
+    }
+
     void Start()
     {
-        AudioManager = GameObject.Find("AudioManager");
-        if (AudioManager == null)
-        {
-            Debug.LogError("AudioManager not found in the scene.");
-            return;
-        }
-        soundEffectManager = AudioManager.GetComponent<SoundEffectMananger>();
-        if (soundEffectManager == null)
-        {
-            Debug.LogError("SoundEffectMananger component not found on AudioManager.");
-            return;
-        }
-        LoadMixers();
+        fadeEffect.FadeOut(1f);
         SetupGame();
+        LoadMixers();
     }
 
     public void SetupGame()
     {
-        GameStarted = false;
         MainMenu_Canvas.SetActive(true);
         Options_Canvas.SetActive(false);
         Credits_Canvas.SetActive(false);
@@ -59,16 +56,22 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void ContinueGame()
+    IEnumerator ContinueGame()
     {
         soundEffectManager.PlaySoundEffect(SoundEffectMananger.SoundEffect.ButtonClick, true);
+        fadeEffect.FadeIn(1f);
+        yield return new WaitForSeconds(1f);
+        SceneManager.LoadScene("Main Game");
     }
 
-    public void NewGame()
+    IEnumerator NewGame()
     {
         soundEffectManager.PlaySoundEffect(SoundEffectMananger.SoundEffect.ButtonClick, true);
         PlayerPrefs.SetInt("SavedGame", 1);
         PlayerPrefs.Save();
+        fadeEffect.FadeIn(1f);
+        yield return new WaitForSeconds(1f);
+        SceneManager.LoadScene("Main Game");
     }
 
     public void ShowOptions()
@@ -98,9 +101,11 @@ public class GameManager : MonoBehaviour
         Credits_Canvas.SetActive(false);
     }
 
-    public void ExitGame()
-    {
+    IEnumerator ExitGame()
+    {        
         soundEffectManager.PlaySoundEffect(SoundEffectMananger.SoundEffect.ButtonClick, true);
+        fadeEffect.FadeIn(1f);
+        yield return new WaitForSeconds(1f);
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
         #elif UNITY_WEBGL 
@@ -110,9 +115,33 @@ public class GameManager : MonoBehaviour
         #endif
     }
 
-    public void ResetProgress()
+    public void ExitGameButton()
+    {
+        StartCoroutine(ExitGame());
+    }
+
+    public void ContinueGameButton()
+    {
+        StartCoroutine(ContinueGame());
+    }
+
+    public void NewGameButton()
+    {
+        StartCoroutine(NewGame());
+    }
+
+    public void ResetProgressButton()
+    {
+        StartCoroutine(ResetProgress());
+    }
+
+    IEnumerator ResetProgress()
     {
         soundEffectManager.PlaySoundEffect(SoundEffectMananger.SoundEffect.ButtonClick, true);
+        fadeEffect.FadeIn(1f);
+        yield return new WaitForSeconds(1f);
+        fadeEffect.FadeOut(1f);
+        yield return new WaitForSeconds(1f);        
         PlayerPrefs.DeleteAll();
         ContinueGame_Button.SetActive(false);
         SetUpSettings();
@@ -120,6 +149,7 @@ public class GameManager : MonoBehaviour
 
     public void Vsync()
     {
+        if (!Application.isPlaying) return;
         soundEffectManager.PlaySoundEffect(SoundEffectMananger.SoundEffect.ButtonClick, true);
         if (toggleVsync.isOn)
         {
@@ -137,6 +167,8 @@ public class GameManager : MonoBehaviour
 
     public void ChangeVolumeMusic()
     {
+        if (!Application.isPlaying) return;
+        Debug.Log("Saving music: " + musicSlider.value);
         PlayerPrefs.SetFloat("MusicMixer", musicSlider.value);
         PlayerPrefs.Save();
         soundEffectManager.ChangeMusicVolume(musicSlider.value);
@@ -144,6 +176,7 @@ public class GameManager : MonoBehaviour
 
     public void ChangeVolumeSFX()
     {
+        if (!Application.isPlaying) return;
         PlayerPrefs.SetFloat("SFXMixer", sfxSlider.value);
         PlayerPrefs.Save();
         soundEffectManager.ChangeSFXVolume(sfxSlider.value);
