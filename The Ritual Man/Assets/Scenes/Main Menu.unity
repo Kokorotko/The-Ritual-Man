@@ -257,8 +257,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 96721aa8ab42dfd42a5487a12f1810f9, type: 2}
-  m_sharedMaterial: {fileID: 1686851201328849714, guid: 96721aa8ab42dfd42a5487a12f1810f9, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -618,8 +618,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Exit Game
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 96721aa8ab42dfd42a5487a12f1810f9, type: 2}
-  m_sharedMaterial: {fileID: 1686851201328849714, guid: 96721aa8ab42dfd42a5487a12f1810f9, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1116,8 +1116,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: The Ritual Man
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 96721aa8ab42dfd42a5487a12f1810f9, type: 2}
-  m_sharedMaterial: {fileID: 1686851201328849714, guid: 96721aa8ab42dfd42a5487a12f1810f9, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1422,8 +1422,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Game
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 96721aa8ab42dfd42a5487a12f1810f9, type: 2}
-  m_sharedMaterial: {fileID: 1686851201328849714, guid: 96721aa8ab42dfd42a5487a12f1810f9, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2788,9 +2788,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1310121022}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 936f11d29a30c34498d05047859df93c, type: 3}
+  m_Script: {fileID: 11500000, guid: 2b280426ce0ef8d48832d427d0616d4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  MainMenu_Canvas: {fileID: 200858702}
+  Options_Canvas: {fileID: 1310121022}
+  Credits_Canvas: {fileID: 1592570987}
 --- !u!1 &1320098001
 GameObject:
   m_ObjectHideFlags: 0
@@ -3394,8 +3397,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Credits
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 96721aa8ab42dfd42a5487a12f1810f9, type: 2}
-  m_sharedMaterial: {fileID: 1686851201328849714, guid: 96721aa8ab42dfd42a5487a12f1810f9, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4271,8 +4274,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Continue
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 96721aa8ab42dfd42a5487a12f1810f9, type: 2}
-  m_sharedMaterial: {fileID: 1686851201328849714, guid: 96721aa8ab42dfd42a5487a12f1810f9, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4735,7 +4738,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1920175802}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1324212f1002e7d4092baaec43bf5df1, type: 3}
+  m_Script: {fileID: 11500000, guid: 2b280426ce0ef8d48832d427d0616d4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
   MainMenu_Canvas: {fileID: 200858702}
