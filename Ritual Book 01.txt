@@ -1,0 +1,57 @@
+The summoning of a small animal 
+Needs: 1 small binding rune, 500ml
+Description: Summons a small animal based on words said during the ritual. Saying the incorrect words results in consuming resoursec to the God of Blood.
+-Cat
+-Small dog
+-Rabbit
+-Hamster
+-Squirrel
+-Small sized fish
+-Tortoise
+-Depressed Bird
+
+The Conversion of binding rune: -Needs 250ml, small dark stone
+
+The ritual of small vitality
+Description: Gives a person a small vitality boost, letting them take more hits
+Needs: 1500ml, small binding rune
+
+Ritual of spring
+Description: Grows a random flower on a soil
+Needs: 250ml
+
+Ritual of small healing
+Description: Heals a chosen person, stopping small bleeding and heals small wounds
+Needs: 1000ml, small binding rune
+
+Ritual of alingment
+Description: Detects targets alingment and lights a candle with colour based on their alightment (good == blue, bad == red, no flame == neutral) 
+Needs: 200ml
+
+Conversion of mind
+Description: Can make target change their minds about last spoken thing. Works only on easily seseptible targets
+Needs: 2000ml, small binding rune
+
+Detection of Poison
+Description: Can detect if food or liquid is poisonous. Cannot detect the poison
+Needs: 500ml
+
+Ritual of cleansing
+Description: Will cleanse food or water of their poison or poisonous effects. Works on small and medium lethality poisons
+Needs: 1000ml
+
+Ritual of Itching Curse
+Description: Causes target distracting itch on their skin
+Needs: 500ml
+
+Ritual of Young Presence
+Description: Causes target to appear younger for a day, does not work on kids
+Needs: 1000ml, binding rune
+
+Summoning of a shielded aura
+Description: Grants a target weak shield for a day. Shield can absorb smaller damage and stop even low velocity arrows
+Needs: 1500ml
+
+Ritual of Darkness
+Description: Grants a target vision imparement, making them see only 10m. Looks like a thick fog for the target
+Needs: 1000ml, 2 small binding runes
