@@ -51,6 +51,12 @@ public class GameManager : MonoBehaviour
         Credits_Canvas.SetActive(true);
     }
 
+    public void HideCredits()
+    {
+        MainMenu_Canvas.SetActive(true);
+        Credits_Canvas.SetActive(false);
+    }
+
     public void ExitGame()
     {
         #if UNITY_EDITOR
