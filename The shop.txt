@@ -1,0 +1,10 @@
+ACT 1
+-Medium sized ritual dagger (draws 150ml of blood at once, stops the bleeding) 150g
+-Small Couldrin (holds 1500ml of Blood) 200g
+-Medium Couldrin (holds 2000ml of Blood) 400g
+-Small Candle 10g
+-Small health potion (heals 200ml of Blood in instant) 50g
+-Potion of regeneration (Heals 500ml in 20s) 75g
+-Potion of better self-healing (Grands better permanent healing than any human is capable) 200g
+-5x Small dark stone (could have light magical powers) 100g
+-Book of simple rituals 101 (1000g)
