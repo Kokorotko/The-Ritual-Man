@@ -1,23 +1,31 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class GamePlayLogic : MonoBehaviour
-{    
+{
 
     #region State Variables
+    const int QuestsPerDay = 5;
+
     int gold;
     int maxBloodValue = 1000; //standard no upgrade
+    bool endDay = false;
     int currentBloodValue;
     int currentDay;
     int currentHealthValue = 100;
     int maxHealthValue = 100;
+    bool stopSacrifice = false;
     int healingValueAtNight;
     int aligment;
     bool gameOver = false;
     bool madeRitualForHuman = false;
     NameOfRitual lastMadeRitual;
+    bool questActive = true;
+    int act = 0;
+    int questsDone = 0;
 
     int sacrificeDamage = 10;
     float sacrificeMultiplier = 1;
@@ -27,14 +35,19 @@ public class GamePlayLogic : MonoBehaviour
     public SoundEffectMananger soundEffectMananger;
     public Quests quests;
     private SingleQuest currentQuest;
+    private Coroutine questRoutine; // handle to the running quest/tutorial/refuse coroutine
+    [SerializeField] GameObject declineButton;
+    [SerializeField] GameObject endDayButton;
+    Coroutine typeWriter;
 
-    int Gold { 
-        get { return gold; } 
-        set 
+    int Gold
+    {
+        get { return gold; }
+        set
         {
             if (value < 0) value = 0;
-            gold = value; 
-            UIManager.UpdateGoldValue(gold); 
+            gold = value;
+            UIManager.UpdateGoldValue(gold);
         }
     }
 
@@ -44,71 +57,76 @@ public class GamePlayLogic : MonoBehaviour
         set { aligment = value; }
     }
 
-    int MaxBloodValue { 
-        get { return maxBloodValue; } 
-        set 
+    int MaxBloodValue
+    {
+        get { return maxBloodValue; }
+        set
         {
             if (value < 0) return;
-            maxBloodValue = value; 
-            UIManager.UpdateBloodValue(CurrentBloodValue, maxBloodValue); 
+            maxBloodValue = value;
+            UIManager.UpdateBloodValue(CurrentBloodValue, maxBloodValue);
         }
     }
 
-    int CurrentBloodValue { 
-        get { return currentBloodValue; } 
-        set 
+    int CurrentBloodValue
+    {
+        get { return currentBloodValue; }
+        set
         {
             if (value < 0) value = 0;
             if (value > MaxBloodValue) value = MaxBloodValue;
-            currentBloodValue = value; 
-            UIManager.UpdateBloodValue(currentBloodValue, MaxBloodValue); 
+            currentBloodValue = value;
+            UIManager.UpdateBloodValue(currentBloodValue, MaxBloodValue);
         }
     }
 
-    int CurrentDay { 
-        get { return currentDay; } 
-        set 
-        { 
-            currentDay = value; 
-            UIManager.UpdateDay(currentDay); 
-        }
-    }
-
-    int CurrentHealthValue { 
-        get { return currentHealthValue; } 
-        set 
+    int CurrentDay
+    {
+        get { return currentDay; }
+        set
         {
-            if (value <= 0)
+            currentDay = value;
+            UIManager.UpdateDay(currentDay);
+        }
+    }
+
+    int CurrentHealthValue
+    {
+        get { return currentHealthValue; }
+        set
+        {
+            value = Mathf.Clamp(value, 0, MaxHealthValue);
+            currentHealthValue = value;
+            UIManager.UpdateHealth(currentHealthValue, MaxHealthValue);
+            Debug.Log("Current HP: " + currentHealthValue);
+
+            if (value == 0 && !gameOver)
             {
-                value = 0;
-                UIManager.UpdateHealth(currentHealthValue, MaxHealthValue);
                 gameOver = true;
                 UIManager.GameOver();
             }
-            if (value > MaxHealthValue) value = MaxHealthValue;
-            currentHealthValue = value; 
-            UIManager.UpdateHealth(currentHealthValue, MaxHealthValue);
-            Debug.Log("Current HP: " + currentHealthValue);
         }
     }
 
-    int MaxHealthValue { 
-        get { return maxHealthValue; } 
-        set 
+    int MaxHealthValue
+    {
+        get { return maxHealthValue; }
+        set
         {
             Debug.Log("MaxHP: " + value);
-            maxHealthValue = value; 
-            UIManager.UpdateHealth(CurrentHealthValue, maxHealthValue); 
+            maxHealthValue = value;
+            UIManager.UpdateHealth(CurrentHealthValue, maxHealthValue);
         }
     }
 
-    int HealingValueAtNight { 
-        get { return healingValueAtNight; } 
-        set 
-        { 
+    int HealingValueAtNight
+    {
+        get { return healingValueAtNight; }
+        set
+        {
             if (value < 0) value = 0;
             if (value > MaxHealthValue) value = MaxHealthValue;
-            healingValueAtNight = value; 
+            healingValueAtNight = value;
         }
     }
 
@@ -117,92 +135,199 @@ public class GamePlayLogic : MonoBehaviour
     private void Start()
     {
         gameOver = false;
-        soundEffectMananger = GameObject.Find("AudioManager").GetComponent<SoundEffectMananger>();
+        declineButton.SetActive(false);
+        GameObject audioObject = GameObject.Find("AudioManager");
+        if (audioObject != null) audioObject.TryGetComponent(out soundEffectMananger);
         if (soundEffectMananger == null)
         {
             Debug.LogError("SFX Manager could not be found in the scene.");
-            return;
         }
         LoadSavedGame();
     }
 
     private void Update()
     {
+        if (endDay || gameOver || questActive) return;
+        Debug.Log("Quests Done: " + questsDone);
+        if (questsDone >= QuestsPerDay)
+        {
+            EndDay();
+            return;
+        }
+        questActive = true;
+        SingleQuest temp = quests.ReturnQuest(act, questsDone);
+        if (temp == null) return;
+        questRoutine = StartCoroutine(RunQuest(temp));
+    }
+
+    void StopQuest()
+    {
+        if (questRoutine != null) StopCoroutine(questRoutine);
+        questRoutine = null;
+    }
+
+    public void PlayerEndDay()
+    {
+        endDayButton.SetActive(false);
+        if (endDay) return;
         if (gameOver) return;
+        EndDay();
+    }
+
+    public void RefuseQuest()
+    {
+        if (endDay || gameOver) return;
+
+        StopQuest();
+        declineButton.SetActive(false);
+        questsDone++;
+        questRoutine = StartCoroutine(RefuseRoutine());
+    }
+
+    IEnumerator RefuseRoutine()
+    {
+        yield return UIManager.TypeWriter("Awww man");
+        UIManager.HumanWalk(false);
+        yield return new WaitForSeconds(1.0f);
+        UIManager.TurnOffTextBox();
+        questActive = false;
+    }
+
+    public void CompleteQuestCheat()
+    {
+        if (currentQuest != null)
+        {
+            var rituals = currentQuest.ReturnNameOfRitual();
+            if (rituals != null && rituals.Length > 0) lastMadeRitual = rituals[0];
+        }
+        madeRitualForHuman = true;
     }
 
     /// <summary>
-    /// If theres no saved game, inicialize normal gaying
+    /// Loads saved state from PlayerPrefs. If there is no saved game, starts the tutorial.
     /// </summary>
     void LoadSavedGame()
     {
         //if no predmet or bonus HP
         maxHealthValue = 100;
         UIManager.BookSetup();
-        UIManager.UpdateBloodValue(PlayerPrefs.GetInt("CurrentBloodValue", 0), PlayerPrefs.GetInt("MaxBloodValue", 1000));
-        UIManager.UpdateGoldValue(PlayerPrefs.GetInt("Gold", 50));
-        UIManager.UpdateHealth(PlayerPrefs.GetInt("CurrentHealth", MaxHealthValue), PlayerPrefs.GetInt("MaxHealth", MaxHealthValue));
-        UIManager.UpdateDay(PlayerPrefs.GetInt("Day", 1));
+        act = PlayerPrefs.GetInt("Act", 0);
+        quests.QuestSetUp(act);
         Aligment = PlayerPrefs.GetInt("Aligment", 0);
+        MaxBloodValue = PlayerPrefs.GetInt("MaxBloodValue", 1000);
+        CurrentBloodValue = PlayerPrefs.GetInt("CurrentBloodValue", 0);
+        Gold = PlayerPrefs.GetInt("Gold", 50);
+        CurrentDay = PlayerPrefs.GetInt("Day", 1);
+        LoadItems(); // sets MaxHealthValue
+        CurrentHealthValue = PlayerPrefs.GetInt("CurrentHealthValue", MaxHealthValue);
+
         if (!PlayerPrefs.HasKey("SavedGame"))
         {
             Debug.Log("Tutorial Time");
-            StartCoroutine(Tutorial());
+            questRoutine = StartCoroutine(Tutorial());
+        }
+        else
+        {
+            questActive = false;
         }
     }
 
     public void Sacrifice()
     {
+        if (stopSacrifice || gameOver) return;
+
+        int healthToSacrifice = sacrificeDamage;
+
         if (specialSacrificeAvailable) //Sacrifices most health possible without dying or to fill up the cauldron
         {
-            int numberToSacrifice = (int)Mathf.Max((MaxBloodValue - currentBloodValue) * 10 * sacrificeMultiplier, MaxHealthValue - currentHealthValue - 1);
-            CurrentBloodValue += (int)(numberToSacrifice * 10 * sacrificeMultiplier);
-            CurrentHealthValue -= numberToSacrifice;
-            return;
+            float bloodPerHealth = 10f * sacrificeMultiplier;
+            if (bloodPerHealth <= 0f) return;
+
+            int neededToFill = Mathf.CeilToInt((MaxBloodValue - CurrentBloodValue) / bloodPerHealth);
+            healthToSacrifice = Mathf.Min(neededToFill, CurrentHealthValue - 1);
+            if (healthToSacrifice <= 0) return;
         }
-        //Normal sacrifice
-        CurrentBloodValue += (int)(sacrificeDamage * 10 * sacrificeMultiplier);
-        CurrentHealthValue -= sacrificeDamage;
+
+        CurrentBloodValue += (int)(healthToSacrifice * 10 * sacrificeMultiplier);
+        CurrentHealthValue -= healthToSacrifice;
     }
 
     public void MadeRitual()
     {
+        //Change the ritual to the actuall ritual made
         lastMadeRitual = NameOfRitual.RitualOfSpring;
         madeRitualForHuman = true;
     }
 
     IEnumerator Tutorial()
     {
+        declineButton.SetActive(false);
         yield return RunQuest(quests.ReturnQuest(0));
+    }
+
+    void EndDay()
+    {
+        endDay = true;
+        stopSacrifice = true;
+        StopQuest();
+
+        CurrentDay++;
+        PlayerPrefs.SetInt("Day", CurrentDay);
+        PlayerPrefs.SetInt("Gold", Gold);
+        PlayerPrefs.SetInt("MaxBloodValue", MaxBloodValue);
+        PlayerPrefs.SetInt("CurrentBloodValue", CurrentBloodValue);
+        PlayerPrefs.SetInt("Aligment", Aligment);
+        PlayerPrefs.SetInt("Act", act);
+        if (PlayerPrefs.HasKey("BetterHealing")) CurrentHealthValue += 1000;
+        else CurrentHealthValue += 500;
+        PlayerPrefs.SetInt("CurrentHealthValue", CurrentHealthValue);
+
+        PlayerPrefs.SetInt("SavedGame", 1);
+        PlayerPrefs.Save();
+        SceneManager.LoadScene("Shop");
+    }
+
+    void LoadItems()
+    {
+        if (PlayerPrefs.HasKey("MinorPotion")) MaxHealthValue = 150;
     }
 
     IEnumerator RunQuest(SingleQuest quest)
     {
+        questActive = true;
         currentQuest = quest;
 
         UIManager.HumanWalk(true);
-        yield return new WaitForSeconds(1.0f); 
+        yield return new WaitForSeconds(1.0f);
 
         yield return UIManager.TypeWriter(quest.ReturnQuestDescription());
-
+        if (act != 0) declineButton.SetActive(true); //tutorial
         while (true)
         {
-            madeRitualForHuman = false; 
+            madeRitualForHuman = false;
             yield return new WaitUntil(() => madeRitualForHuman);
 
             if (System.Array.IndexOf(quest.ReturnNameOfRitual(), lastMadeRitual) >= 0)
                 break;
 
             //reakce na spatny ritual
-            UIManager.TypeWriter("That is not what I asked for.");
+            yield return UIManager.TypeWriter("That is not what I asked for.");
         }
-
+        if (act == 0) act++;
+        declineButton.SetActive(false); //tutorial
         yield return UIManager.TypeWriter(quest.ReturnTextQuestCompleted());
         Gold += quest.ReturnReward();
         Aligment += quest.ReturnAlingmentBonus();
 
         UIManager.HumanWalk(false);
         yield return new WaitForSeconds(1.0f);
+        questsDone++;
+        questActive = false;
+    }
+
+    public void SkipText()
+    {
+        UIManager.TypeWriterSkip();
     }
 
 }

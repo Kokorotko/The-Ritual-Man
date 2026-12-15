@@ -8,7 +8,7 @@ public class DebugController : MonoBehaviour
     public InputActionReference toggleConsoleAction;
     public InputActionReference submitInputAction; // optional - if empty, Enter is handled in OnGUI
 
-    const float HelpPanelHeight = 30;
+    const float HelpPanelHeight = 300;
 
     bool showConsole;
     bool showHelp;
@@ -27,20 +27,22 @@ public class DebugController : MonoBehaviour
     // Commands
     //public static DebugCommand<bool> ROSEBUD;
     public static DebugCommand HELP;
+    public static DebugCommand COMPLETEQUEST;
 
     private void Awake()
     {
-        /*ROSEBUD = new DebugCommand<bool>("rosebud", "Enables GodMode", "rosebud <true/false>", (x) =>
-        {
-
-        });
-        commandList.Add(ROSEBUD);*/
 
         HELP = new DebugCommand("help", "Shows all commands", "help", () =>
         {
             showHelp = true;
         });
         commandList.Add(HELP);
+
+        COMPLETEQUEST = new DebugCommand("completeQuest", "Completes the current quest. Must be run after human stops talking.", "CompleteQuest", () =>
+        {
+            FindAnyObjectByType<GamePlayLogic>().CompleteQuestCheat();
+        });
+        commandList.Add(COMPLETEQUEST);
     }
 
     private bool HasToggleAction => toggleConsoleAction != null && toggleConsoleAction.action != null;

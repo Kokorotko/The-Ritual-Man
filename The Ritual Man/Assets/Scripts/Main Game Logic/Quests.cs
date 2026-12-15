@@ -1,6 +1,7 @@
-using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class SingleQuest
@@ -13,7 +14,7 @@ public class SingleQuest
     int bonusReward;
     string textQuestCompleted;
     string textQuestSpecial;
-    int alingmentBonus;
+    int alingmentBonus;    
 
     public SingleQuest(string questName, int questAct, string questDescription, NameOfRitual[] expectedRitual, int reward, int bonusReward, string textQuestCompleted, string textQuestSpecial, int alingmentBonus)
     {
@@ -43,14 +44,14 @@ public class SingleQuest
 
 public class Quests : MonoBehaviour
 {
-    SingleQuest lastQuest;
-
+    List<SingleQuest> allQuestPool = new List<SingleQuest>();
     SingleQuest tutorial;
     SingleQuest[] act1Quests;
     SingleQuest[] act2Quests;
     SingleQuest[] act3Quests;
     SingleQuest[] act4Quests;
     SingleQuest[] act5Quests;
+    List<int> todaysQuestsIndexes;
     private void Awake()
     {
         tutorial = new SingleQuest
@@ -82,75 +83,39 @@ public class Quests : MonoBehaviour
         };
      }
 
-    public SingleQuest ReturnQuest(int act)
+    public void QuestSetUp(int act)
     {
-        switch (act)
+        if (act >= 0) allQuestPool.AddRange(act1Quests); //always add this
+        if (act >= 2) allQuestPool.AddRange(act2Quests);
+        if (act >= 3) allQuestPool.AddRange(act3Quests);
+        if (act >= 4) allQuestPool.AddRange(act4Quests);
+        if (act >= 5) allQuestPool.AddRange(act5Quests);
+        todaysQuestsIndexes = PickRandomIndexes(allQuestPool.Count, 5);
+    }
+
+    List<int> PickRandomIndexes(int poolSize, int count)
+    {
+        var indexes = new List<int>(poolSize);
+        for (int i = 0; i < poolSize; i++) indexes.Add(i);
+
+        // Fisher-Yates shuffle
+        for (int i = indexes.Count - 1; i > 0; i--)
         {
-            case 0:
-                {
-                    if (tutorial == null)
-                    {
-                        Debug.Log("Cannot Load Tutorial Quest");
-                        return null;
-                    }
-                    lastQuest = tutorial;
-                    return tutorial;
-                }
-            case 1:
-                {
-                    int size = act1Quests.Length;
-                    int rng = 0;
-                    do
-                    {
-                        rng = RandomNumberGenerator.GetInt32(0, size);
-                    } while (act1Quests[rng] != lastQuest);
-                    return act1Quests[rng];
-                }
-            case 2:
-                {
-                    int size = act2Quests.Length;
-                    int rng = 0;
-                    do
-                    {
-                        rng = RandomNumberGenerator.GetInt32(0, size);
-                    } while (act2Quests[rng] != lastQuest);
-                    return act2Quests[rng];
-                }
-            case 3:
-                {
-                    int size = act3Quests.Length;
-                    int rng = 0;
-                    do
-                    {
-                        rng = RandomNumberGenerator.GetInt32(0, size);
-                    } while (act3Quests[rng] != lastQuest);
-                    return act3Quests[rng];
-                }
-            case 4:
-                {
-                    int size = act4Quests.Length;
-                    int rng = 0;
-                    do
-                    {
-                        rng = RandomNumberGenerator.GetInt32(0, size);
-                    } while (act4Quests[rng] != lastQuest);
-                    return act4Quests[rng];
-                }
-            case 5:
-                {
-                    int size = act5Quests.Length;
-                    int rng = 0;
-                    do
-                    {
-                        rng = RandomNumberGenerator.GetInt32(0, size);
-                    } while (act5Quests[rng] != lastQuest);
-                    return act5Quests[rng];
-                }
-            default:
-                {
-                    Debug.LogError("This act hasnt been implemented yet: " + act);
-                    return null;
-                }
+            int j = UnityEngine.Random.Range(0, i + 1);   // max exclusive, so j can be i
+            (indexes[i], indexes[j]) = (indexes[j], indexes[i]);
         }
+
+        return indexes.GetRange(0, Mathf.Min(count, poolSize));  // no duplicates, safe if the pool is small
+    }
+
+    public SingleQuest ReturnQuest(int act, int questNumberOfTheDay)
+    {
+        if (act == 0) return tutorial; //tutorial
+        return allQuestPool[todaysQuestsIndexes[questNumberOfTheDay]];
+    }
+
+    public SingleQuest ReturnQuest(int special) //Special quests
+    {
+         return tutorial; //tutorial
     }
 }

@@ -37,11 +37,20 @@ public class UIManager : MonoBehaviour
     AudioSource audioCloseBook;
     AudioSource audioSelfSacrifice;
     AudioSource audioGold;
+    bool stopTypeWriter = false;
+
+    string typeWriterText;
 
     void Start()
     {
         textBox.SetActive(false);
         BookSetup();
+    }
+
+    public void TypeWriterSkip()
+    {
+        stopTypeWriter = true;
+        textBoxText.text = typeWriterText;
     }
 
     public void HumanWalk(bool isWalkingIn)
@@ -164,14 +173,20 @@ public class UIManager : MonoBehaviour
     }
     public IEnumerator TypeWriter(string text)
     {
+        typeWriterText = text;
         textBoxText.text = "";
         textBox.SetActive(true);        
         soundEffectMananger.TextWritingSFX(true);
         foreach (char c in text)
         {
+            if (stopTypeWriter)
+            {                
+                break;
+            }
             textBoxText.text += c;
             yield return new WaitForSeconds(0.07f);
         }
+        stopTypeWriter = false;
         soundEffectMananger.TextWritingSFX(false);
         yield return new WaitForSeconds(1f);
     }

@@ -13,13 +13,19 @@ public class PlayerInput : MonoBehaviour
     public void OnEnable()
     {
         sacrifice.action.started += Sacrificed;
-        enter.action.started += Enter;
+        enter.action.started += PlayerSkippedTypeWriter;
     }
 
     public void Sacrificed(InputAction.CallbackContext context)
     {
         Debug.Log("Sacrifice");
         gamePlayLogic.Sacrifice();
+    }
+
+    public void PlayerSkippedTypeWriter(InputAction.CallbackContext context)
+    {
+        Debug.Log("TextSkipped");
+        gamePlayLogic.SkipText();
     }
 
     public void Enter(InputAction.CallbackContext context)
