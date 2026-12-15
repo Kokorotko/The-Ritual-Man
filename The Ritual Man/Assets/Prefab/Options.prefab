@@ -514,7 +514,6 @@ GameObject:
   - component: {fileID: 7541918889111246287}
   - component: {fileID: 5484602519540489367}
   - component: {fileID: 8486675404431617930}
-  - component: {fileID: 4634029790904059376}
   m_Layer: 5
   m_Name: Options
   m_TagString: Untagged
@@ -606,25 +605,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &4634029790904059376
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1902634800209109980}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b280426ce0ef8d48832d427d0616d4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  MainMenu_Canvas: {fileID: 0}
-  Options_Canvas: {fileID: 1902634800209109980}
-  Credits_Canvas: {fileID: 0}
-  ContinueGame_Button: {fileID: 0}
-  musicSlider: {fileID: 6717858243210942054}
-  sfxSlider: {fileID: 3052610767823932494}
-  toggleVsync: {fileID: 1392348522861811370}
 --- !u!1 &2047913817357835559
 GameObject:
   m_ObjectHideFlags: 0
