@@ -33,6 +33,21 @@ public class GameManager : MonoBehaviour
         LoadMixers();
     }
 
+    /// <summary>
+    /// If theres no saved game, inicialize normal gaying
+    /// </summary>
+    void LoadSavedGame()
+    {
+        if (PlayerPrefs.HasKey("SavedGame")) //Continue Game
+        {
+
+        }
+        else //New Game
+        {
+
+        }
+    }
+
     public void SetupGame()
     {
         MainMenu_Canvas.SetActive(true);

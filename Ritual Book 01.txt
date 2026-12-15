@@ -73,3 +73,10 @@ Ritual of Minor Darkness
 Description: Target creature's vision becomes temporarily impaired for a day, making them see only 10m at most. Looks like a thick fog for the target
 Needs: 1000ml, 2 small binding runes, lock of hair
 Flavor Text: "Place the hair of the victim betwixt the two blessed stones. Soak both stones equally in blood from your chosen dagger and watch carefully. If the hair withers away, the victim's vision shall become clouded as per your wishes."
+
+Ritual of Morning Coffee
+Description: Are you really willing to trade your blood for a cup of coffee?
+Needs: 200ml
+Flavor Text: "Place victims blood into the cup, say ""Pro coffeo matutino moriamur".
+Gold: 25g
+

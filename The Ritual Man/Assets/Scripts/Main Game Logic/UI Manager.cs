@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,6 +13,13 @@ public class UIManager : MonoBehaviour
     GameObject playerHealth;
     GameObject book01;
     GameObject book02;
+    GameObject book03;
+    GameObject book04;
+    GameObject book05;
+
+    [SerializeField] Button[] bookButton;
+    [SerializeField] Animator animator;
+    [SerializeField] SoundEffectMananger soundEffectMananger;
     GameObject menu;
 
     Slider healthSlider;
@@ -20,6 +29,8 @@ public class UIManager : MonoBehaviour
     TMP_Text goldValue;
     TMP_Text dayValue;
 
+    GameObject textBox;
+    TMPro.TMP_Text textBoxText;
 
     GameObject audioSource;
     AudioSource audioClick;
@@ -34,6 +45,18 @@ public class UIManager : MonoBehaviour
         canvas = GameObject.Find("Canvas");
         canvasUpper = GameObject.Find("Canvas (Upper)");
         menu = GameObject.Find("Menu");
+        textBox = canvasUpper.transform.Find("TextBox").gameObject;
+        if (textBox == null)
+        {
+            Debug.LogError("Textbox could not be found in the scene.");
+            return;
+        }
+        textBoxText = textBox.GetComponent<TMP_Text>();
+        if (textBoxText == null)
+        {
+            Debug.LogError("Text could not be found in the TextBox.");
+            return;
+        }
         if (canvas == null)
         {
             Debug.LogError("Canvas could not be found in the scene.");
@@ -98,6 +121,8 @@ public class UIManager : MonoBehaviour
             return;
         }
 
+        textBox.SetActive(false);
+        BookSetup();
         #region AudioSources
         audioSource = GameObject.Find("AudioSources");
         audioClick = audioSource.transform.Find("AudioClick").GetComponent<AudioSource>();
@@ -107,6 +132,28 @@ public class UIManager : MonoBehaviour
         audioCustomerCame = audioSource.transform.Find("AudioCustomerCame").GetComponent<AudioSource>();
         audioSelfSacrifice = audioSource.transform.Find("AudioSelfSacrifice").GetComponent<AudioSource>();  
         #endregion
+    }
+
+    public void HumanWalk(bool isWalkingIn)
+    {
+        if (isWalkingIn) StartCoroutine(HumanWalkIn());
+        else StartCoroutine(HumanWalkOut());
+    }
+
+    IEnumerator  HumanWalkIn()
+    {
+        animator.SetTrigger("HumanWalkIn");
+        soundEffectMananger.WalkSoundEffect(true);
+        yield return new WaitForSeconds(1f);
+        soundEffectMananger.WalkSoundEffect(false);
+    }
+
+    IEnumerator HumanWalkOut()
+    {
+        animator.SetTrigger("HumanWalkOut");
+        soundEffectMananger.WalkSoundEffect(true);
+        yield return new WaitForSeconds(1f);
+        soundEffectMananger.WalkSoundEffect(false);
     }
 
     public void UpdateGoldValue(int gold)
@@ -146,15 +193,26 @@ public class UIManager : MonoBehaviour
 
     public void ShowBook(int numberOfBook)
     {
-        if (numberOfBook == 1)
-        {
+      switch(numberOfBook)
+      {
+        case 1:
             book01.SetActive(true);
-            book02.SetActive(false);
-        }
-        else if (numberOfBook == 2)
-        {
-            book01.SetActive(false);
+            break;
+        case 2:
             book02.SetActive(true);
+            break;
+        case 3:
+            book03.SetActive(true);
+            break;
+        case 4:
+            book04.SetActive(true);
+            break;
+        case 5:
+            book05.SetActive(true);
+            break;
+        default:
+            Debug.LogError("Invalid book number: " + numberOfBook);
+            break;
         }
     }
 
@@ -162,10 +220,55 @@ public class UIManager : MonoBehaviour
     {
         book01.SetActive(false);
         book02.SetActive(false);
+        book03.SetActive(false);
+        book04.SetActive(false);
+        book05.SetActive(false);
+    }
+
+    public void BookSetup()
+    {
+        foreach(var temp in bookButton) //reset
+        {
+            temp.enabled = false;
+        }
+        if (PlayerPrefs.HasKey("Book1")) bookButton[0].enabled = true;
+        if (PlayerPrefs.HasKey("Book2")) bookButton[1].enabled = true;
+        if (PlayerPrefs.HasKey("Book3")) bookButton[2].enabled = true;
+        if (PlayerPrefs.HasKey("Book4")) bookButton[3].enabled = true;
+        if (PlayerPrefs.HasKey("Book5")) bookButton[4].enabled = true;
     }
 
     public void GameOver()
     {
         //
+    }
+
+    public void Book01Clicked()
+    {
+        ShowBook(1);
+    }
+
+    public void Book02Clicked()
+    {
+        ShowBook(2);
+    }
+
+    public void Book03Clicked()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void Book04Clicked()
+    {
+        throw new NotImplementedException();
+    }
+    public void Book05Clicked()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void TextBoxSay()
+    {
+
     }
 }
