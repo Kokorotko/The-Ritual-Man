@@ -10,11 +10,7 @@ public class UIManager : MonoBehaviour
    [SerializeField] GameObject canvasUpper;
    [SerializeField] GameObject canvas;
    [SerializeField] GameObject playerHealth;
-    GameObject book01;
-    GameObject book02;
-    GameObject book03;
-    GameObject book04;
-    GameObject book05;
+    [SerializeField] GameObject book;
 
     [SerializeField] Button[] bookButton;
     [SerializeField] Animator animator;
@@ -96,38 +92,14 @@ public class UIManager : MonoBehaviour
         dayValue.text = "Day: " + day.ToString();
     }
 
-    public void ShowBook(int numberOfBook)
+    public void ShowBook()
     {
-      switch(numberOfBook)
-      {
-        case 1:
-            book01.SetActive(true);
-            break;
-        case 2:
-            book02.SetActive(true);
-            break;
-        case 3:
-            book03.SetActive(true);
-            break;
-        case 4:
-            book04.SetActive(true);
-            break;
-        case 5:
-            book05.SetActive(true);
-            break;
-        default:
-            Debug.LogError("Invalid book number: " + numberOfBook);
-            break;
-        }
+        book.SetActive(true);
     }
 
-    public void CloseAllBooks()
+    public void CloseBook()
     {
-        book01.SetActive(false);
-        book02.SetActive(false);
-        book03.SetActive(false);
-        book04.SetActive(false);
-        book05.SetActive(false);
+        book.SetActive(false);
     }
 
     public void BookSetup()
@@ -136,7 +108,7 @@ public class UIManager : MonoBehaviour
         {
             temp.enabled = false;
         }
-        if (PlayerPrefs.HasKey("Book1")) bookButton[0].enabled = true;
+        bookButton[0].enabled = true;
         if (PlayerPrefs.HasKey("Book2")) bookButton[1].enabled = true;
         if (PlayerPrefs.HasKey("Book3")) bookButton[2].enabled = true;
         if (PlayerPrefs.HasKey("Book4")) bookButton[3].enabled = true;
@@ -148,29 +120,6 @@ public class UIManager : MonoBehaviour
         //
     }
 
-    public void Book01Clicked()
-    {
-        ShowBook(1);
-    }
-
-    public void Book02Clicked()
-    {
-        ShowBook(2);
-    }
-
-    public void Book03Clicked()
-    {
-        throw new NotImplementedException();
-    }
-
-    public void Book04Clicked()
-    {
-        throw new NotImplementedException();
-    }
-    public void Book05Clicked()
-    {
-        throw new NotImplementedException();
-    }
     public IEnumerator TypeWriter(string text)
     {
         typeWriterText = text;

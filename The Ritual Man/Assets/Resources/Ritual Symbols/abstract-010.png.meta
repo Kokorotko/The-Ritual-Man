@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 585159b6479b4474bb70ba3fac995fd9
+guid: 6a83085d63387ab4ebecca5d8a7db96b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2944591666770347130
-    second: abstract-023_0
+      213: 8787944335657981880
+    second: abstract-010_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -109,11 +109,24 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: abstract-023_0
+      name: abstract-010_0
       rect:
         serializedVersion: 2
         x: 20
@@ -128,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a740c62158a4dd820800000000000000
-      internalID: 2944591666770347130
+      spriteID: 8b7dcc010dc05f970800000000000000
+      internalID: 8787944335657981880
       vertices: []
       indices: 
       edges: []
@@ -148,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      abstract-023_0: 2944591666770347130
+      abstract-010_0: 8787944335657981880
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
