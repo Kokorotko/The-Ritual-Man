@@ -36,3 +36,8 @@ Ritual of Darkness
 Description: Target creature loses their sight for a day.
 Needs: 4500ml, medium binding rune, lock of target hair
 
+Ritual of Alcoholism
+Description: Fills a mug with beer at the cost of blood
+Needs: 2500ml, small binding rune
+Flavor Text: "Why?"
+

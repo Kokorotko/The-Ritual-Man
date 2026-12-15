@@ -14,21 +14,36 @@ ACT 1
 -Small health potion (heals 200ml of Blood instantly) 50g
 -- Flavor Text: "A potion made by the local alchemist, said to recover health... I think you'll find use for it."
 
--Potion of better self-healing (Grands better permanent healing than any human is capable) 200g
-
 -5x Small dark stone (could have light magical powers) 100g
 -- Flavor Text: "Pebbles suited for having symbols carved into them... A must-have for someone like you, I believe." 
 
 -Occultism 101 (book of simple rituals) 1000g
 -- Flavor Text: "An old book I picked up from somewhere... Its contents are quite simple and with little to actual use, but we all have to start somewhere."
 
-- An Eyeball (ritual component) 100g
--- Flavor Text: "An eye of an unfortunate soul, prepared for rituals of all manner."
-
 - Candelabra (+10 health recovery a day) 500g
 -- Flavor Text: "During these cold days and nights, find comfort in its light and warmth."
 
-- Nightmare Catcher (+20 health recovery a day) 1500g
+- A Strange Tablet (+15 max health) 750g
+-- Flavor Text: "This stone tablet contains ancient writings... Make it a routine to recite them before sleep and I'm sure your body will thank you."
+
+- Tainted Ring (+5 max health, +10 health recovery) 600g
+-- Flavor Text: "This ring may not look particularly appealing, but it helps you nonetheless."
+
+- Crystal Ball (+10 health recovery) 750g
+-- Flavor Text: "Gaze into it as much as you wish, the future will keep changing regardless."
+
+- Encouraging Blood (+10 max health, +5 health recovery) 600g
+-- Flavor Text: "Don't be misled by the name of this potion."
+
+ACT 2
+
+- An Eyeball (ritual component) 100g
+-- Flavor Text: "An eye of an unfortunate soul, prepared for rituals of all manner."
+
+- A Rat (ritual component) 50g
+-- Flavor Text: "Ratatouille? More like Ratatgone... After you're doing with your ritual."
+
+- Nightmare Catcher (+15 health recovery a day) 1500g
 -- Flavor Text: "A man of your profession will be plagued by nightly terrors... This may help you get some sleep, as little as it may be."
 
 - Liquid Heart (+50 max health) 2000g
@@ -36,9 +51,6 @@ ACT 1
 
 - A Strange Sphere (+25 max health) 1000g
 -- Flavor Text: "An ancient sphere said to contain fragments of souls from a long time ago... It'll bolster your resolve in your quest."
-
-- A Strange Tablet (+15 max health) 750g
--- Flavor Text: "This stone tablet contains ancient writings... Make it a routine to recite them before sleep and I'm sure your body will thank you."
 
 - Ritual Quill (Lowers blood requirements by 150) 1500g
 -- Flavor Text: "Drawing symbols in blood becomes so much easier with the right tool."
@@ -67,9 +79,6 @@ ACT 1
 - Bloodthirsty Maggot (ritual component) 300g
 -- Flavor Text: "Keep it in a jar if you don't wish to be but bones in the morning."
 
-- Crystal Ball (+10 health recovery) 750g
--- Flavor Text: "Gaze into it as much as you wish, the future will keep changing regardless."
-
 - Dragon Orb (+20 max health, +30 health recovery) 3500g
 -- Flavor Text: "Forged with draconic blood and adorned with a young dragon's claw... Merely being in its proximity will strengthen you."
 
@@ -87,3 +96,21 @@ ACT 1
 
 - Dark Steel Bar (ritual component) 500g
 -- Flavor Text: "A new steelmaking method of the Dwarvi has brought us this."
+
+- Gold Bar (ritual component) 350g
+-- Flavor Text: "A worthy weapon against the inflation in our lands."
+
+- Animal Skull (-10 max health, +10 health recovery) 1200g
+-- Flavor Text: "This skull may very well be cursed from being used as a component in a past ritual..."
+
+- Fanged Skull (-20 max health, +20 health recovery) 1750g
+-- Flavor Text: "Vampires are no myths and here is your proof."
+
+- Tainted Chalice (+15 max health, +5 health recovery) 1500g
+-- Flavor Text: "I do not advise drinking from this outside of your rituals."
+
+- Pot of Royal Honey (ritual component) 250g
+-- Flavor Text: "Extracted from no ordinary bees, quite a few adventurers have fallen victim in an attempt to gather it."
+
+- Holy Water (+40 max health) 2000g
+-- Flavor Text: "It cannot save you, but it may delay the end."
