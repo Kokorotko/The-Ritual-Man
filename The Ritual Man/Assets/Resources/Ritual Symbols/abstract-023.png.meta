@@ -1,16 +1,10 @@
 fileFormatVersion: 2
-guid: fbb11dea19dd77e40b467473db9a4d26
+guid: 585159b6479b4474bb70ba3fac995fd9
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 467802694646468371
-    second: abstract-097_0
-  - first:
-      213: 880718837407686906
-    second: abstract-097_1
-  - first:
-      213: 7464382089918848363
-    second: abstract-097_2
+      213: 2944591666770347130
+    second: abstract-023_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,16 +109,29 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: abstract-097_0
+      name: abstract-023_0
       rect:
         serializedVersion: 2
         x: 20
         y: 20
-        width: 193
+        width: 472
         height: 472
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -134,52 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 31f8f5f7218fd7600800000000000000
-      internalID: 467802694646468371
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abstract-097_1
-      rect:
-        serializedVersion: 2
-        x: 126
-        y: 97
-        width: 260
-        height: 363
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: af02eaacd11f83c00800000000000000
-      internalID: 880718837407686906
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: abstract-097_2
-      rect:
-        serializedVersion: 2
-        x: 299
-        y: 20
-        width: 193
-        height: 472
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b6d966976ffc69760800000000000000
-      internalID: 7464382089918848363
+      spriteID: a740c62158a4dd820800000000000000
+      internalID: 2944591666770347130
       vertices: []
       indices: 
       edges: []
@@ -198,9 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      abstract-097_0: 467802694646468371
-      abstract-097_1: 880718837407686906
-      abstract-097_2: 7464382089918848363
+      abstract-023_0: 2944591666770347130
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

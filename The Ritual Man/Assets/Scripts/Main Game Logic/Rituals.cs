@@ -1,15 +1,18 @@
+using System.Diagnostics;
+using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
 
 public class SingleRitual
 {
-    NameOfRitual type;
-    string name;
-    int book;
-    string description;
-    int bloodRequirements;
-    SingleItem[] itemRequirements;
+    public NameOfRitual type;
+    public string name;
+    public int book;
+    public string description;
+    public int bloodRequirements;
+    public SingleItem[] itemRequirements;
+    public int sprite;
 
-    public SingleRitual(NameOfRitual type, string name, int book, string description, int bloodRequirements, SingleItem[] itemRequirements)
+    public SingleRitual(NameOfRitual type, string name, int book, string description, int bloodRequirements, SingleItem[] itemRequirements, int sprite)
     {
         this.type = type;
         this.name = name;
@@ -17,6 +20,7 @@ public class SingleRitual
         this.description = description;
         this.bloodRequirements = bloodRequirements;
         this.itemRequirements = itemRequirements;
+        this.sprite = sprite;
     }
 }
 
@@ -41,6 +45,24 @@ public enum NameOfRitual
 
 public class Rituals : MonoBehaviour
 {
+     public SingleRitual[] ReturnBook(int book)
+    {
+        switch (book)
+        {
+            case 1: return book1;
+            case 2: return book2;
+            case 3: return book3;
+            case 4: return book4;
+            case 5: return book5;
+            default: return null;
+        }
+    }
+
+    public static SingleRitual[] book2 = null;
+    public static SingleRitual[] book3 = null;
+    public static SingleRitual[] book4 = null;
+    public static SingleRitual[] book5 = null;
+
     public static SingleRitual[] book1 = new SingleRitual[]
     {
     new SingleRitual(
@@ -49,7 +71,8 @@ public class Rituals : MonoBehaviour
         book: 1,
         description: "TODO",
         bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { }
+        itemRequirements: new SingleItem[] { },
+        sprite: 000
     ),
     new SingleRitual(
         type: NameOfRitual.TheConversionOfBindingRune,
@@ -57,7 +80,8 @@ public class Rituals : MonoBehaviour
         book: 1,
         description: "TODO",
         bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { }
+        itemRequirements: new SingleItem[] { },
+        sprite: 000
     ),
     new SingleRitual(
         type: NameOfRitual.TheRitualOfMorningCoffee,
@@ -65,7 +89,8 @@ public class Rituals : MonoBehaviour
         book: 1,
         description: "TODO",
         bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { }
+        itemRequirements: new SingleItem[] { },
+        sprite: 000
     ),
     new SingleRitual(
         type: NameOfRitual.TheRitualOfMinorVitality,
@@ -73,7 +98,8 @@ public class Rituals : MonoBehaviour
         book: 1,
         description: "TODO",
         bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { }
+        itemRequirements: new SingleItem[] { },
+        sprite: 000
     ),
     new SingleRitual(
         type: NameOfRitual.RitualOfSpring,
@@ -81,7 +107,8 @@ public class Rituals : MonoBehaviour
         book: 1,
         description: "TODO",
         bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { }
+        itemRequirements: new SingleItem[] { },
+        sprite: 000
     ),
     new SingleRitual(
         type: NameOfRitual.RitualOfMinorHealing,
@@ -89,7 +116,8 @@ public class Rituals : MonoBehaviour
         book: 1,
         description: "TODO",
         bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { }
+        itemRequirements: new SingleItem[] { },
+        sprite: 000
     ),
     new SingleRitual(
         type: NameOfRitual.RitualOfAlignment,
@@ -97,7 +125,8 @@ public class Rituals : MonoBehaviour
         book: 1,
         description: "TODO",
         bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { }
+        itemRequirements: new SingleItem[] { },
+        sprite: 000
     ),
     new SingleRitual(
         type: NameOfRitual.ConversionOfMind,
@@ -105,7 +134,8 @@ public class Rituals : MonoBehaviour
         book: 1,
         description: "TODO",
         bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { }
+        itemRequirements: new SingleItem[] { },
+        sprite: 000
     ),
     new SingleRitual(
         type: NameOfRitual.DetectionOfMinorPoison,
@@ -113,7 +143,8 @@ public class Rituals : MonoBehaviour
         book: 1,
         description: "TODO",
         bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { }
+        itemRequirements: new SingleItem[] { },
+        sprite: 000
     ),
     new SingleRitual(
         type: NameOfRitual.DetectionOfCurse,
@@ -121,7 +152,8 @@ public class Rituals : MonoBehaviour
         book: 1,
         description: "TODO",
         bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { }
+        itemRequirements: new SingleItem[] { },
+        sprite: 000
     ),
     new SingleRitual(
         type: NameOfRitual.RitualOfCleansing,
@@ -129,7 +161,8 @@ public class Rituals : MonoBehaviour
         book: 1,
         description: "TODO",
         bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { }
+        itemRequirements: new SingleItem[] { },
+        sprite: 000
     ),
     new SingleRitual(
         type: NameOfRitual.RitualOfItchingCurse,
@@ -137,7 +170,8 @@ public class Rituals : MonoBehaviour
         book: 1,
         description: "TODO",
         bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { }
+        itemRequirements: new SingleItem[] { },
+        sprite: 000
     ),
     new SingleRitual(
         type: NameOfRitual.RitualOfYoungPresence,
@@ -145,7 +179,8 @@ public class Rituals : MonoBehaviour
         book: 1,
         description: "TODO",
         bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { }
+        itemRequirements: new SingleItem[] { },
+        sprite: 000
     ),
     new SingleRitual(
         type: NameOfRitual.RitualOfMinorProtection,
@@ -153,7 +188,8 @@ public class Rituals : MonoBehaviour
         book: 1,
         description: "TODO",
         bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { }
+        itemRequirements: new SingleItem[] { },
+        sprite: 000
     ),
     new SingleRitual(
         type: NameOfRitual.RitualOfMinorDarkness,
@@ -161,7 +197,8 @@ public class Rituals : MonoBehaviour
         book: 1,
         description: "TODO",
         bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { }
+        itemRequirements: new SingleItem[] { },
+        sprite: 000
     ),
     };
 }

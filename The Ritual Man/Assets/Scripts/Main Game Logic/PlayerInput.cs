@@ -1,3 +1,4 @@
+using UnityEditor.EditorTools;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,7 +6,7 @@ public class PlayerInput : MonoBehaviour
 {
     [SerializeField] GamePlayLogic gamePlayLogic;
     [SerializeField] UIManager UIManager;
-    [SerializeField] GameManager gameManager;
+    [SerializeField] BookManager bookManager;
 
     public InputActionReference sacrifice;
     public InputActionReference enter;
@@ -36,23 +37,28 @@ public class PlayerInput : MonoBehaviour
     #region Books
     public void Book01Clicked()
     {
-        UIManager.ShowBook(1);
+        bookManager.AddRitual(Rituals.book1);
+        UIManager.ShowBook();
     }
     public void Book02Clicked()
     {
-        UIManager.ShowBook(2);
+        bookManager.AddRitual(Rituals.book2);
+        UIManager.ShowBook();
     }
     public void Book03Clicked()
     {
-        UIManager.ShowBook(3);
+        bookManager.AddRitual(Rituals.book3);
+        UIManager.ShowBook();
     }
     public void Book04Clicked()
     {
-        UIManager.ShowBook(4);
+        bookManager.AddRitual(Rituals.book4);
+        UIManager.ShowBook();
     }
     public void Book05Clicked()
     {
-        UIManager.ShowBook(5);
+        bookManager.AddRitual(Rituals.book5);
+        UIManager.ShowBook();
     }
     #endregion
 }
