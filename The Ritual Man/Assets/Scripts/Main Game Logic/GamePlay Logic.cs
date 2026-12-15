@@ -6,24 +6,27 @@ using UnityEngine.UI;
 public class GamePlayLogic : MonoBehaviour
 {    
 
-    bool tutorial = false;
-
     #region State Variables
     int gold;
     int maxBloodValue = 1000; //standard no upgrade
     int currentBloodValue;
     int currentDay;
-    int currentHealthValue;
-    int maxHealthValue;
+    int currentHealthValue = 100;
+    int maxHealthValue = 100;
     int healingValueAtNight;
+    int aligment;
     bool gameOver = false;
+    bool madeRitualForHuman = false;
+    NameOfRitual lastMadeRitual;
 
-    int sacrificeDamage;
-    float sacrificeMultiplier;
+    int sacrificeDamage = 10;
+    float sacrificeMultiplier = 1;
     bool specialSacrificeAvailable;
 
     public UIManager UIManager;
     public SoundEffectMananger soundEffectMananger;
+    public Quests quests;
+    private SingleQuest currentQuest;
 
     int Gold { 
         get { return gold; } 
@@ -33,6 +36,12 @@ public class GamePlayLogic : MonoBehaviour
             gold = value; 
             UIManager.UpdateGoldValue(gold); 
         }
+    }
+
+    int Aligment
+    {
+        get { return aligment; }
+        set { aligment = value; }
     }
 
     int MaxBloodValue { 
@@ -78,14 +87,16 @@ public class GamePlayLogic : MonoBehaviour
             }
             if (value > MaxHealthValue) value = MaxHealthValue;
             currentHealthValue = value; 
-            UIManager.UpdateHealth(currentHealthValue, MaxHealthValue); 
+            UIManager.UpdateHealth(currentHealthValue, MaxHealthValue);
+            Debug.Log("Current HP: " + currentHealthValue);
         }
     }
 
     int MaxHealthValue { 
         get { return maxHealthValue; } 
         set 
-        { 
+        {
+            Debug.Log("MaxHP: " + value);
             maxHealthValue = value; 
             UIManager.UpdateHealth(CurrentHealthValue, maxHealthValue); 
         }
@@ -125,34 +136,73 @@ public class GamePlayLogic : MonoBehaviour
     /// </summary>
     void LoadSavedGame()
     {
+        //if no predmet or bonus HP
+        maxHealthValue = 100;
         UIManager.BookSetup();
         UIManager.UpdateBloodValue(PlayerPrefs.GetInt("CurrentBloodValue", 0), PlayerPrefs.GetInt("MaxBloodValue", 1000));
         UIManager.UpdateGoldValue(PlayerPrefs.GetInt("Gold", 50));
         UIManager.UpdateHealth(PlayerPrefs.GetInt("CurrentHealth", MaxHealthValue), PlayerPrefs.GetInt("MaxHealth", MaxHealthValue));
         UIManager.UpdateDay(PlayerPrefs.GetInt("Day", 1));
-        if (!PlayerPrefs.HasKey("SavedGame")) tutorial = true;
+        Aligment = PlayerPrefs.GetInt("Aligment", 0);
+        if (!PlayerPrefs.HasKey("SavedGame"))
+        {
+            Debug.Log("Tutorial Time");
+            StartCoroutine(Tutorial());
+        }
     }
 
     public void Sacrifice()
     {
-       
         if (specialSacrificeAvailable) //Sacrifices most health possible without dying or to fill up the cauldron
         {
-            int numberToSacrifice = (int)Mathf.Max((MaxBloodValue - currentBloodValue) * sacrificeMultiplier, MaxHealthValue - currentHealthValue - 1);
-            currentBloodValue += (int)(numberToSacrifice * sacrificeMultiplier);
-            currentHealthValue -= numberToSacrifice;
+            int numberToSacrifice = (int)Mathf.Max((MaxBloodValue - currentBloodValue) * 10 * sacrificeMultiplier, MaxHealthValue - currentHealthValue - 1);
+            CurrentBloodValue += (int)(numberToSacrifice * 10 * sacrificeMultiplier);
+            CurrentHealthValue -= numberToSacrifice;
             return;
         }
         //Normal sacrifice
-        currentBloodValue += (int)(sacrificeDamage * sacrificeMultiplier);
-        currentHealthValue -= sacrificeDamage;
+        CurrentBloodValue += (int)(sacrificeDamage * 10 * sacrificeMultiplier);
+        CurrentHealthValue -= sacrificeDamage;
+    }
+
+    public void MadeRitual()
+    {
+        lastMadeRitual = NameOfRitual.RitualOfSpring;
+        madeRitualForHuman = true;
     }
 
     IEnumerator Tutorial()
     {
-        UIManager.HumanWalk(true);
-        yield return new WaitForSeconds(1f);
+        yield return RunQuest(quests.ReturnQuest(0));
+    }
 
+    IEnumerator RunQuest(SingleQuest quest)
+    {
+        currentQuest = quest;
+
+        UIManager.HumanWalk(true);
+        yield return new WaitForSeconds(1.0f); 
+
+        yield return UIManager.TypeWriter(quest.ReturnQuestDescription());
+
+        while (true)
+        {
+            madeRitualForHuman = false; 
+            yield return new WaitUntil(() => madeRitualForHuman);
+
+            if (System.Array.IndexOf(quest.ReturnNameOfRitual(), lastMadeRitual) >= 0)
+                break;
+
+            //reakce na spatny ritual
+            UIManager.TypeWriter("That is not what I asked for.");
+        }
+
+        yield return UIManager.TypeWriter(quest.ReturnTextQuestCompleted());
+        Gold += quest.ReturnReward();
+        Aligment += quest.ReturnAlingmentBonus();
+
+        UIManager.HumanWalk(false);
+        yield return new WaitForSeconds(1.0f);
     }
 
 }

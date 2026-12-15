@@ -3,14 +3,13 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static SoundEffectMananger;
 
 public class UIManager : MonoBehaviour
 {
-    GameObject gameView;
-    GameObject shopView;
-    GameObject canvasUpper;
-    GameObject canvas;
-    GameObject playerHealth;
+   [SerializeField] GameObject canvasUpper;
+   [SerializeField] GameObject canvas;
+   [SerializeField] GameObject playerHealth;
     GameObject book01;
     GameObject book02;
     GameObject book03;
@@ -20,17 +19,16 @@ public class UIManager : MonoBehaviour
     [SerializeField] Button[] bookButton;
     [SerializeField] Animator animator;
     [SerializeField] SoundEffectMananger soundEffectMananger;
-    GameObject menu;
+    [SerializeField] GameObject textBox;
+    [SerializeField] TMP_Text textBoxText;
+    [SerializeField] GameObject optionsMenu;
 
-    Slider healthSlider;
+    [SerializeField] Slider healthSlider;
 
-    TMP_Text cauldronValue;
-    TMP_Text healthValue;    
-    TMP_Text goldValue;
-    TMP_Text dayValue;
-
-    GameObject textBox;
-    TMPro.TMP_Text textBoxText;
+    [SerializeField] TMP_Text cauldronValue;
+    [SerializeField] TMP_Text healthValue;
+    [SerializeField] TMP_Text goldValue;
+    [SerializeField] TMP_Text dayValue;
 
     GameObject audioSource;
     AudioSource audioClick;
@@ -42,96 +40,8 @@ public class UIManager : MonoBehaviour
 
     void Start()
     {
-        canvas = GameObject.Find("Canvas");
-        canvasUpper = GameObject.Find("Canvas (Upper)");
-        menu = GameObject.Find("Menu");
-        textBox = canvasUpper.transform.Find("TextBox").gameObject;
-        if (textBox == null)
-        {
-            Debug.LogError("Textbox could not be found in the scene.");
-            return;
-        }
-        textBoxText = textBox.GetComponent<TMP_Text>();
-        if (textBoxText == null)
-        {
-            Debug.LogError("Text could not be found in the TextBox.");
-            return;
-        }
-        if (canvas == null)
-        {
-            Debug.LogError("Canvas could not be found in the scene.");
-            return;
-        }
-        if (canvasUpper == null)
-        {
-            Debug.LogError("Canvas (Upper) could not be found in the scene.");
-            return;
-        }
-        if (menu == null)
-        {
-            Debug.LogError("Menu could not be found in the scene.");
-            return;
-        }
-        gameView = canvas.transform.Find("Game View").gameObject;
-        if (gameView == null)
-        {
-            Debug.LogError("Game View could not be found in the scene.");
-            return;
-        }
-        shopView = canvas.transform.Find("Shop View").gameObject;
-        if (shopView == null)
-        {
-            Debug.LogError("Shop View could not be found in the scene.");
-            return;
-        }
-        cauldronValue = canvasUpper.transform.Find("Blood Value").GetComponent<TMP_Text>();
-        if (cauldronValue == null)
-        {
-            Debug.LogError("Cauldron value text could not be found in the scene.");
-            return;
-        }
-        playerHealth = canvas.transform.Find("Health").GetComponent<GameObject>();
-        if (playerHealth == null)
-        {
-            Debug.LogError("Player health object could not be found in the scene.");
-            return;
-        }
-        healthSlider = playerHealth.transform.Find("HealthSlider").GetComponent<Slider>();
-        if (healthSlider == null)
-        {
-            Debug.LogError("Health Slider could not be found in the scene.");
-            return;
-        }
-        healthValue = playerHealth.transform.Find("HP").GetComponent<TMP_Text>();
-        if (healthValue == null)
-        {
-            Debug.LogError("Health value text could not be found in the scene.");
-            return;
-        }
-        goldValue = canvas.transform.Find("Gold").GetComponent<TMP_Text>();
-        if (goldValue == null)
-        {
-            Debug.LogError("Gold value text could not be found in the scene.");
-            return;
-        }
-        dayValue = canvas.transform.Find("Day").GetComponent<TMP_Text>();
-        if (dayValue == null)
-        {
-            Debug.LogError("Day value text could not be found in the scene.");
-            return;
-        }
-
         textBox.SetActive(false);
         BookSetup();
-        #region AudioSources
-        audioSource = GameObject.Find("AudioSources");
-        audioClick = audioSource.transform.Find("AudioClick").GetComponent<AudioSource>();
-        audioOpenBook = audioSource.transform.Find("AudioOpenBook").GetComponent<AudioSource>();
-        audioGold = audioSource.transform.Find("AudioGold").GetComponent<AudioSource>();
-        audioCloseBook = audioSource.transform.Find("AudioCloseBook").GetComponent<AudioSource>();
-        audioCustomerCame = audioSource.transform.Find("AudioCustomerCame").GetComponent<AudioSource>();
-        audioSelfSacrifice = audioSource.transform.Find("AudioSelfSacrifice").GetComponent<AudioSource>();  
-        #endregion
     }
 
     public void HumanWalk(bool isWalkingIn)
@@ -175,20 +85,6 @@ public class UIManager : MonoBehaviour
     public void UpdateDay(int day)
     {
         dayValue.text = "Day: " + day.ToString();
-    }
-
-    public void ChangeBackground(bool changeToShop)
-    {
-        if (changeToShop) //Show shop
-        {
-            shopView.SetActive(true);
-            gameView.SetActive(false);
-        }
-        else //Show game
-        {
-            gameView.SetActive(true);
-            shopView.SetActive(false);
-        }
     }
 
     public void ShowBook(int numberOfBook)
@@ -266,9 +162,23 @@ public class UIManager : MonoBehaviour
     {
         throw new NotImplementedException();
     }
-
-    public void TextBoxSay()
+    public IEnumerator TypeWriter(string text)
     {
+        textBoxText.text = "";
+        textBox.SetActive(true);        
+        soundEffectMananger.TextWritingSFX(true);
+        foreach (char c in text)
+        {
+            textBoxText.text += c;
+            yield return new WaitForSeconds(0.07f);
+        }
+        soundEffectMananger.TextWritingSFX(false);
+        yield return new WaitForSeconds(1f);
+    }
 
+    public void TurnOffTextBox()
+    {
+        textBoxText.text = "";
+        textBox.SetActive(false);
     }
 }

@@ -51,6 +51,56 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "Game",
+            "id": "20d33655-9150-4664-9771-b14e9fe2c39b",
+            "actions": [
+                {
+                    "name": "Sacrifice",
+                    "type": "Button",
+                    "id": "9317bafc-5484-48c1-a147-e7b5aa77be84",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Enter",
+                    "type": "Button",
+                    "id": "3bab9c04-8cd4-484c-908a-03e9725f19bd",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "975299a0-1b9d-4f03-88ec-1482c3a87798",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Sacrifice",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1436238f-d62a-4fa0-93f8-70f5fab63e58",
+                    "path": "<Keyboard>/enter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Enter",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": [

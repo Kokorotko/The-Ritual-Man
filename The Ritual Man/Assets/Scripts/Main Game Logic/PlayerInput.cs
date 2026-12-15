@@ -1,30 +1,30 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerInput : MonoBehaviour
 {
-    GamePlayLogic gamePlayLogic;
-    UIManager UIManager;
-    GameManager gameManager;
-    private void Start()
+    [SerializeField] GamePlayLogic gamePlayLogic;
+    [SerializeField] UIManager UIManager;
+    [SerializeField] GameManager gameManager;
+
+    public InputActionReference sacrifice;
+    public InputActionReference enter;
+
+    public void OnEnable()
     {
-        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
-        gamePlayLogic = gameManager.GetComponent<GamePlayLogic>();
-        UIManager = gameManager.GetComponent<UIManager>();
+        sacrifice.action.started += Sacrificed;
+        enter.action.started += Enter;
     }
 
-    public void Sacrificed()
+    public void Sacrificed(InputAction.CallbackContext context)
     {
+        Debug.Log("Sacrifice");
         gamePlayLogic.Sacrifice();
     }
 
-    public void ChangeToShop()
+    public void Enter(InputAction.CallbackContext context)
     {
-        UIManager.ChangeBackground(true);
-    }
-
-    public void ChangeToGame()
-    {
-        UIManager.ChangeBackground(false);
+        Debug.Log("Enter");
     }
 
     #region Books

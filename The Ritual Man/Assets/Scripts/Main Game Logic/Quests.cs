@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using UnityEngine;
 
 public class SingleQuest
@@ -26,14 +27,33 @@ public class SingleQuest
         this.textQuestSpecial = textQuestSpecial;
         this.alingmentBonus = alingmentBonus;
     }
+
+    public string ReturnQuestName() {  return questName; }
+    public string ReturnQuestDescription() { return questDescription; }
+    public int ReturnQuestAct() { return questAct; }
+    public NameOfRitual[] ReturnNameOfRitual() { return expectedRitual; }
+    public int ReturnReward() { return reward; }
+    public int ReturnBonusReward() { return bonusReward; }
+    public string ReturnTextQuestCompleted() { return textQuestCompleted; }
+    public string ReturnTextQuestSpecial() { return textQuestSpecial; }
+    public int ReturnAlingmentBonus() { return alingmentBonus; }
+
 };
+
 
 public class Quests : MonoBehaviour
 {
+    SingleQuest lastQuest;
 
+    SingleQuest tutorial;
+    SingleQuest[] act1Quests;
+    SingleQuest[] act2Quests;
+    SingleQuest[] act3Quests;
+    SingleQuest[] act4Quests;
+    SingleQuest[] act5Quests;
     private void Awake()
     {
-        SingleQuest tutorial = new SingleQuest
+        tutorial = new SingleQuest
             (
                 questName: "Tutorial",
                 questAct: 0,
@@ -46,7 +66,7 @@ public class Quests : MonoBehaviour
                 alingmentBonus: 1
             );
 
-        SingleQuest[] act1Quests =
+        act1Quests = new SingleQuest[]
         {
             new SingleQuest(
                 questName: "Adventurer",
@@ -61,4 +81,76 @@ public class Quests : MonoBehaviour
                 )
         };
      }
+
+    public SingleQuest ReturnQuest(int act)
+    {
+        switch (act)
+        {
+            case 0:
+                {
+                    if (tutorial == null)
+                    {
+                        Debug.Log("Cannot Load Tutorial Quest");
+                        return null;
+                    }
+                    lastQuest = tutorial;
+                    return tutorial;
+                }
+            case 1:
+                {
+                    int size = act1Quests.Length;
+                    int rng = 0;
+                    do
+                    {
+                        rng = RandomNumberGenerator.GetInt32(0, size);
+                    } while (act1Quests[rng] != lastQuest);
+                    return act1Quests[rng];
+                }
+            case 2:
+                {
+                    int size = act2Quests.Length;
+                    int rng = 0;
+                    do
+                    {
+                        rng = RandomNumberGenerator.GetInt32(0, size);
+                    } while (act2Quests[rng] != lastQuest);
+                    return act2Quests[rng];
+                }
+            case 3:
+                {
+                    int size = act3Quests.Length;
+                    int rng = 0;
+                    do
+                    {
+                        rng = RandomNumberGenerator.GetInt32(0, size);
+                    } while (act3Quests[rng] != lastQuest);
+                    return act3Quests[rng];
+                }
+            case 4:
+                {
+                    int size = act4Quests.Length;
+                    int rng = 0;
+                    do
+                    {
+                        rng = RandomNumberGenerator.GetInt32(0, size);
+                    } while (act4Quests[rng] != lastQuest);
+                    return act4Quests[rng];
+                }
+            case 5:
+                {
+                    int size = act5Quests.Length;
+                    int rng = 0;
+                    do
+                    {
+                        rng = RandomNumberGenerator.GetInt32(0, size);
+                    } while (act5Quests[rng] != lastQuest);
+                    return act5Quests[rng];
+                }
+            default:
+                {
+                    Debug.LogError("This act hasnt been implemented yet: " + act);
+                    return null;
+                }
+        }
+    }
 }
