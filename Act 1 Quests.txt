@@ -1,0 +1,51 @@
+Adventurer:
+
+- Loot from Dungeon: "I've come across this strange sword from my recent trip to the dungeon, though everyone advises me to get it assessed in case it's cursed or something... Mind helping?
+-- Expected Ritual: Detection of Curse
+-- Reward:
+-- Alignment Change: +1
+
+- Preparation: "Been preparing to head towards some monster-hunting quest from the Guild, but you know as they say... Can never be too careful, so I'd like any help I could get."
+-- Expected Ritual: Ritual of Minor Vitality, Ritual of Minor Protection
+-- Reward:
+-- Alignment Change: +1
+
+- Wounded: "'ello, magic guy, got myself some nasty cut from one of the bandits in the forest and it stings like hell... Do you have anything like healing potions or something?"
+-- Expected Ritual: Ritual of Minor Healing, Ritual of Cleansing
+-- Reward:
+-- Alignment Change: +1
+-- Notes: Cleansing the adventurer's wound allows him to bandage it without worries
+
+Farmer:
+
+- Annoying Neighbour: "Greetings m'lord, I'm having a bit of a problem... My damn neighbour, Sam, keeps going on and on about how his harvests are always better and how his livestock does far better than mine too. Can ye help poor ol' me get back at Sam? I even got this piece of his hair I found.."
+-- Expected Ritual: Ritual of Itching Curse, Any other small inconvenience ritual
+-- Reward:
+-- Alignment Change: -1
+-- Notes: If using a high tier ritual spell, inflict heavy negative alignment (-10)
+
+- An Old Man's Love: "M'lord... I fell in love with this beatiful young lady in the village, but what can a poor old man like me do?"
+-- Expected Ritual: Ritual of Young Presence
+-- Reward:
+-- Alignment Change: +1
+-- Notes:
+
+- Reckless Shepherd: "M'lord, please, I need your help quickly! My sheep have broken free from their enclosure and I'm not quick enough to catch all of them... Please, can you help me?!"
+-- Expected Ritual: Summoning of Small Creature (Dog), Ritual of Minor Vitality
+-- Reward:
+-- Alignment Change: +1
+-- Notes: Summoning the wrong creatures makes the shepherd question you, but he pays you regardless, however your alignment doesn't change.
+
+Nobleman:
+- A Poisonous Plot Pt. 1: "Save me the formalities, I've come on important business. Recently my servants found my poor dog dead in the yard and my wife assures me it was due to old age or some unknown illness, but for his age he was perfectly healthy! This here is a piece of meat he ate, supposedly before his death and here is a piece of his fur... Can you tell me if I should be worried of some plague spreading in my own house?"
+-- Expected Ritual: Detection of Poison, Conversion of Mind
+-- Reward:
+-- Alignment Change: +1/-1
+-- Notes: Allows follow-up quest depending on choice after the purchase of Act II Ritual Book
+
+Middle Class Man:
+- In a Hurry: "You, Mage! I need your help! I totally forgot about me and my wife's annivesary that's today and I need some gift and fast!"
+-- Expected Ritual: Summoning of Small Creature (Cat, Dog, Rabbit, Hamster, Tortoise, Depressed Bird), Ritual of Spring
+-- Reward:
+-- Alignment Change: +1
+-- Notes: If you give the man a depressed bird "... What am I supposed to do with this thing?? Oh screw it, I have to go anyway!", if you give the man any of the other creatures, he pays you more than he would pay than for the flower 

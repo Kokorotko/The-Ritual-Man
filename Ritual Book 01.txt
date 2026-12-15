@@ -1,6 +1,6 @@
-The summoning of a small animal 
+The Summoning of a Small Creature
 Needs: 1 small binding rune, 500ml
-Description: Summons a small animal based on words said during the ritual. Saying the incorrect words results in consuming resoursec to the God of Blood.
+Description: Summons a small animal based on words said during the ritual. Saying the incorrect words results in consuming resources to the God of Blood.
 -Cat
 -Small dog
 -Rabbit
@@ -9,49 +9,67 @@ Description: Summons a small animal based on words said during the ritual. Sayin
 -Small sized fish
 -Tortoise
 -Depressed Bird
+Flavor Text: "Bring forth a creature of a size no more than a feline. Mind that carelessness in one's choice of runic symbols may end in failure or an unsatisfactory result."
 
 The Conversion of binding rune: -Needs 250ml, small dark stone
+Flavor Text: "Carve a stone with the chosen dagger. Bring drops of your own blood to the point of boiling and immediately pour over the prepared stone."
 
-The ritual of small vitality
-Description: Gives a person a small vitality boost, letting them take more hits
+The Ritual of Minor Vitality
+Description: Gives a person a small vitality boost, letting them take more hits and be faster
 Needs: 1500ml, small binding rune
+Flavor Text: "Surround the blessed stone in your own blood and mutter these words to the fallen: Tibi donum offero pro potestate. They shall offer a portion of their power for this sacrifice if all is done well."
 
-Ritual of spring
-Description: Grows a random flower on a soil
+Ritual of Spring
+Description: Grows a random flower on a soil or instantly grows a flower from its seed
 Needs: 250ml
+Flavor Text: "Drip blood, drawn by the chosen dagger, upon the soil or seed while chanting these words: Adveniat ver mature."
 
-Ritual of small healing
+Ritual of Minor Healing
 Description: Heals a chosen person, stopping small bleeding and heals small wounds
 Needs: 1000ml, small binding rune
+Flavor Text: "Cut yourself with the chosen dagger and pour blood over the ritualistic stone while watching the intended target for this ritual. Mutter these words without a pause: Carnem cutemque refice."
 
-Ritual of alingment
-Description: Detects targets alingment and lights a candle with colour based on their alightment (good == blue, bad == red, no flame == neutral) 
+Ritual of Alignment
+Description: Detects target's alignment and lights a candle with colour based on their alignment (good == blue, bad == red, no flame == neutral) 
 Needs: 200ml
+Flavor Text: "Be sure to prepare a nearby suitable light source before starting this ritual. Fill a cauldron with water and drip blood drawn by the chosen dagger into it. Mix slowly while muttering the words: Me ipsum videre volo. The light shall allow you to gaze upon your inner self, but do not look for too long."
 
-Conversion of mind
-Description: Can make target change their minds about last spoken thing. Works only on easily seseptible targets
+Conversion of Mind
+Description: Can make target change their minds about last spoken thing. Works only on easily susceptible targets
 Needs: 2000ml, small binding rune
+Flavor Text: "To convince another of your truth requires a sufficient sacrifice in blood and the weakness of their psyche. Know that your truth may still be exposed to be naught but lies."
 
 Detection of Poison
-Description: Can detect if food or liquid is poisonous. Cannot detect the poison
+Description: Can detect if food or liquid is poisonous. Cannot detect the nature of the poison
 Needs: 500ml
+Flavor Text: "If you wish to determine the poisonous nature of an object or liquid without the need of a willing volunteer, draw the following symbol in blood from your chosen dagger and place the item of inquiry in the center. Mutter the words Revela mihi ratum venenosum and await a response."
 
-Ritual of cleansing
+Detection of Curse
+Description: Can detect if an item is cursed. Cannot detect what kind of curse.
+Needs: 1000ml
+Flavor Text: "Determining the presence of a curse is a simple matter, as long as a sufficient blood price is paid. Draw the following symbol in blood from your chosen dagger and place the item of inquiry, wrapped in white cloth, in the center. Speak the words Revela mihi daemones intus clearly and in confidence. Be sure that no mistake is in your symbol, lest you wish for a swift end to your life.
+
+Ritual of Cleansing
 Description: Will cleanse food or water of their poison or poisonous effects. Works on small and medium lethality poisons
 Needs: 1000ml
+Flavor Text: "Were you to be presented with poison, whether hidden inside or revealing itself, place the well of venom in the center of the blood-soaked symbol drawn by the chosen dagger and watch it be burned away... Have no fear, for only the venom shall be taken."
 
 Ritual of Itching Curse
 Description: Causes target distracting itch on their skin
-Needs: 500ml
+Needs: 500ml, lock of hair
+Flavor Text: "If one wishes to prankst another, place the victim's hair in the following symbol and chant the words: Vermis sub cute at least three times. Laughing maniacally during this ritual helps its effect.
 
 Ritual of Young Presence
 Description: Causes target to appear younger for a day, does not work on kids
 Needs: 1000ml, binding rune
+Flavor Text: "To borrow the youth from those departed, merely drench the blessed stone in your own blood, gaze upon the target whose youth is to be restored and say the words Iterum iuvenescas... Do beware, for such only lasts a day."
 
-Summoning of a shielded aura
+Ritual of Minor Protection
 Description: Grants a target weak shield for a day. Shield can absorb smaller damage and stop even low velocity arrows
 Needs: 1500ml
+Flavor Text: "Pay a price in blood and wield the shield of the Gods for a day... Speak clearly the words Protege eos ab iniuria and touch the one who shall be bestowed this protection."
 
-Ritual of Darkness
-Description: Grants a target vision imparement, making them see only 10m. Looks like a thick fog for the target
-Needs: 1000ml, 2 small binding runes
+Ritual of Minor Darkness
+Description: Target creature's vision becomes temporarily impaired for a day, making them see only 10m at most. Looks like a thick fog for the target
+Needs: 1000ml, 2 small binding runes, lock of hair
+Flavor Text: "Place the hair of the victim betwixt the two blessed stones. Soak both stones equally in blood from your chosen dagger and watch carefully. If the hair withers away, the victim's vision shall become clouded as per your wishes."

@@ -1,0 +1,38 @@
+Ritual of Major Healing
+Description: Heals a chosen person by a considerable amount, treating major wounds. Will not recover limbs.
+Needs: 2500ml, medium binding rune, small living creature
+
+Ritual of Major Protection
+Description: Grants a target a powerful shield for a day.
+Needs: 3000ml, pinch of diamond dust
+
+Ritual of Curselifting
+Description: Will uncurse any weak or medium curses on the item placed in the center of the ritual.
+Needs: 3000ml, medium binding rune, Powder of Blessed Salt
+
+Ritual of Minor Curse
+Description: Inflicts target creature or item with a curse depending on the used runes...
+- Exhaustion: Target's (or the user of the item's) energy is drained slowly, cannot prove life-threatening
+- Night Terror: Target will suffer from night terrors for 3 days, however these scares can be inconsistent and may only be short ones and happen a few times a night, or be a longer one but happen only once a night
+- (come up with some more, brain is dead)
+Needs: 3500ml, medium binding rune
+
+Minor Ritual of Sins
+Description: Target creature becomes consumed temporarily by one of the sins (according to the used rune or spoken words)...
+- Pride: Target's confidence rises greatly, to the point of arrogance and complete certainty of their abilities for an hour.
+- Greed: Target begins to hoard all his wealth and anything else of value they can obtain for an hour.
+- Lust: Target becomes uncontrolled in regards to their carnal desires for an hour.
+- Envy: Target becomes envious of all, attempting to sabotage and undermine them for an hour.
+- Gluttony: Target is struck with an endless hunger for an hour.
+- Wrath: Target becomes consumed by rage and fury at anything and everything for an hour.
+- Sloth: Target is inflicted with great exhaustion and fatigue, forcing them to sleep for an hour.
+Needs: 5000ml, medium binding rune, Mark of the Sins
+
+Ritual of Sight
+Description: Target creature becomes capable of seeing possible futures for the next hour, may prove extremely disorienting to the inexperienced.
+Needs: 4500ml, medium binding rune, an eye
+
+Ritual of Darkness
+Description: Target creature loses their sight for a day.
+Needs: 4500ml, medium binding rune, lock of target hair
+
