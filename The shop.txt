@@ -1,10 +1,89 @@
 ACT 1
 -Medium sized ritual dagger (draws 150ml of blood at once, stops the bleeding) 150g
--Small Couldrin (holds 1500ml of Blood) 200g
--Medium Couldrin (holds 2000ml of Blood) 400g
+-- Flavor Text: "A dagger with a strange design, undesired by soldiers and common men alike... Lest they find interest in the occult."
+
+-Small Cauldron (holds 1500ml of Blood) 200g
+-- Flavor Text: "A small metal cauldron... Though I suppose calling it a pot is more suitable."
+
+-Medium Cauldron (holds 2000ml of Blood) 400g
+-- Flavor Text: "A sizeable metal cauldron, capable of holding more liquid. It even has small intricate details etched into it, which is likely why it costs so much."
+
 -Small Candle 10g
--Small health potion (heals 200ml of Blood in instant) 50g
--Potion of regeneration (Heals 500ml in 20s) 75g
+-- Flavor Text: "A simple candle made from tallow... It does its job."
+
+-Small health potion (heals 200ml of Blood instantly) 50g
+-- Flavor Text: "A potion made by the local alchemist, said to recover health... I think you'll find use for it."
+
 -Potion of better self-healing (Grands better permanent healing than any human is capable) 200g
+
 -5x Small dark stone (could have light magical powers) 100g
--Book of simple rituals 101 (1000g)
+-- Flavor Text: "Pebbles suited for having symbols carved into them... A must-have for someone like you, I believe." 
+
+-Occultism 101 (book of simple rituals) 1000g
+-- Flavor Text: "An old book I picked up from somewhere... Its contents are quite simple and with little to actual use, but we all have to start somewhere."
+
+- An Eyeball (ritual component) 100g
+-- Flavor Text: "An eye of an unfortunate soul, prepared for rituals of all manner."
+
+- Candelabra (+10 health recovery a day) 500g
+-- Flavor Text: "During these cold days and nights, find comfort in its light and warmth."
+
+- Nightmare Catcher (+20 health recovery a day) 1500g
+-- Flavor Text: "A man of your profession will be plagued by nightly terrors... This may help you get some sleep, as little as it may be."
+
+- Liquid Heart (+50 max health) 2000g
+-- Flavor Text: "You need not question the origins of this potion, simply know that it will help you, if you choose to drink it."
+
+- A Strange Sphere (+25 max health) 1000g
+-- Flavor Text: "An ancient sphere said to contain fragments of souls from a long time ago... It'll bolster your resolve in your quest."
+
+- A Strange Tablet (+15 max health) 750g
+-- Flavor Text: "This stone tablet contains ancient writings... Make it a routine to recite them before sleep and I'm sure your body will thank you."
+
+- Ritual Quill (Lowers blood requirements by 150) 1500g
+-- Flavor Text: "Drawing symbols in blood becomes so much easier with the right tool."
+
+- Mask of Contempt (+25 max health) 1500g
+-- Flavor Text: "Sure, everyone will find you even more suspicious, but is that not a little price to pay for power?"
+
+- Eye of (some name) (+15 max health, +10 health recovery, necessary component for final ritual) 2000g
+-- Flavor Text: "The eye of the prophet... They all called him crazy, but you know better."
+
+- Pinch of Diamond Dust (ritual component) 250g
+-- Flavor Text: "The hardest gem in the land, ground to dust... A reminder of fragility."
+
+- Mark of the Sins (ritual component) 500g
+-- Flavor Text: "Virtues and sins... What an absurd concept."
+
+- Emerald (ritual component) 300g
+-- Flavor Text: "I hear there's a trader in a far away village offering bread for ten of these."
+
+- Candle-fitted Skull (ritual component) 100g
+-- Flavor Text: "They say its light attracts the forces beyond far more than anything else."
+
+- Drop of Demonic Blood (necessary component for final ritual) 2500g
+-- Flavor Text: "Where I got it? Wouldn't you like to know, young mage.."
+
+- Bloodthirsty Maggot (ritual component) 300g
+-- Flavor Text: "Keep it in a jar if you don't wish to be but bones in the morning."
+
+- Crystal Ball (+10 health recovery) 750g
+-- Flavor Text: "Gaze into it as much as you wish, the future will keep changing regardless."
+
+- Dragon Orb (+20 max health, +30 health recovery) 3500g
+-- Flavor Text: "Forged with draconic blood and adorned with a young dragon's claw... Merely being in its proximity will strengthen you."
+
+- Thorn Ring (+20 max health, -10 health recovery) 1000g
+-- Flavor Text: "A questionable design choice."
+
+- Thorn Crown (+50 max health, -30 health recovery) 3000g
+-- Flavor Text: "No, I don't believe it holds any divine power in itself... Why do you ask?"
+
+- Phoenix Feather (+30 health recovery) 3000g
+-- Flavor Text: "A feather of the immortal phoenix... What a tragic existence, is it not?"
+
+- Silver Bar (ritual component) 200g
+-- Flavor Text: "The bane of werewolves forged into a bar."
+
+- Dark Steel Bar (ritual component) 500g
+-- Flavor Text: "A new steelmaking method of the Dwarvi has brought us this."

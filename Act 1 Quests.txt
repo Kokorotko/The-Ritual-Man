@@ -1,8 +1,8 @@
 Tutorial Quest:
-"Hello kind sir, could I please get a cuppa coffee for my morning shift in the coal mines? You are the coffee guy right? I have never seen this rolling shed before. You must be new. If that's the case then welcome to Barmongan.
+"Hello kind sir, could I please get a cuppa coffee for my morning shift in the coal mines? You are the coffee guy, right? I have never seen this rolling shed before. You must be new. If that's the case then welcome to Barmongan.
 Ritual: RitualOfMorningCoffee
 Reward: 25g
-"I like your funny words magic man. Thank you for the coffee. Oh, if you do these funny magic things you might want to go look at my man shopkeeper the Morgreemer, he sells weird...stuff. Could be worth your time...Yes his name is Morgreemer. We don't know his actuall name so one drunk man gave him Morgreemer. He uses it too, so i guess he's fine with it. Good luck wizard man.
+"I like your funny words, magic man. Thank you for the coffee. Oh, if you do these funny magic things you might want to go look at my man shopkeeper Morgreemer, he sells weird...stuff. Could be worth your time...Yes, his name is Morgreemer. We don't know his actual name, so one drunk man called him Morgreemer and it stuck. He uses it too, so I guess he's fine with it. Good luck, wizard man.
 
 
 Adventurer:
@@ -56,3 +56,38 @@ Middle Class Man:
 -- Reward:
 -- Alignment Change: +1
 -- Notes: If you give the man a depressed bird "... What am I supposed to do with this thing?? Oh screw it, I have to go anyway!", if you give the man any of the other creatures, he pays you more than he would pay than for the flower 
+
+- Rats!: "Yes, hello, I heard you can take care of a rat problem... So do your thing, thanks."
+-- Expected Ritual: Summoning of Small Creature (Cat)
+-- Reward:
+-- Alignment Change: +1
+
+- Prey: "M-Mage! You have to help me! There's some really bad folk after me just because I missed a few payments. I'll give you all I have on me, so just do something, please!"
+-- Expected Ritual: Ritual of Young Presence, Ritual of Minor Vitality
+-- Reward:
+-- Alignment Change: +1
+-- Notes: allows the quest "Hunter" to appear
+
+- Hunter: "Hey, you. Did you see some guy run in here, saying someone's after him or something? I'll pay you handsomely if you tell me."
+-- Expected Ritual: Conversion of Mind/Yes or No answer
+-- Reward: (only paid if answering with yes)
+-- Alignment Change: +5 if converting mind or saying no, -5 if saying yes
+
+- Truly a Saint: "Oh, my saviour! It appears I am not long for this world for I have fallen ill to the plague, but I do not wish to die yet... Please, can you help?"
+-- Expected Ritual: Ritual of Minor Vitality, Ritual of Cleansing
+-- Reward:
+- Alignment Change: +5
+
+Core Quest:
+
+- A Comrade-In-Arms: "... Ah, I see. I was wondering who was this miracle man people spoke of recently, for a moment I thought you were some priest. I suppose since I've come all the way out here, I'll ask you for something too. Can I know where you stand?"
+-- Expected Ritual: Ritual of Alignment
+-- Reward:
+-- Alignment Change: N/A
+-- Notes: Failing or rejecting the quest replaces it in the list with "Have you Learned" which appears 3 days later, otherwise allows the purchase of the Act II ritual book. Guaranteed to appear on day 10
+
+- Have You Learned: "I have come again, fellow cultist. Now, have you learned how to show me your standing in this land?"
+-- Expected Ritual: Ritual of Alignment
+-- Reward:
+-- Alignment Change: N/A
+-- Notes: failing/rejecting the quest makes it reappear in 3 days (yeah too bad, you have to do this one). Success allows the purchase of the act II ritual book.

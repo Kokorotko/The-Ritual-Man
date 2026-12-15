@@ -112,6 +112,7 @@ public class GameManager : MonoBehaviour
 
     public void HideCredits()
     {
+        soundEffectManager.PlaySoundEffect(SoundEffectMananger.SoundEffect.ButtonClick, true);
         MainMenu_Canvas.SetActive(true);
         Credits_Canvas.SetActive(false);
     }
