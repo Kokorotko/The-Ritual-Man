@@ -13,10 +13,13 @@ public class BookManager : MonoBehaviour
     [SerializeField] Button leftButton;
     [SerializeField] Button rightButton;
 
+    [SerializeField] GameObject buttonDecision;
+
     [SerializeField] Button leftRitualButton;
     [SerializeField] Button rightRitualButton;
     [SerializeField] GamePlayLogic logic;
     [SerializeField] SoundEffectMananger soundEffectMananger;
+    [SerializeField] UIManager UImanager;
 
     //page right
     [SerializeField] Image imageRight;
@@ -35,6 +38,7 @@ public class BookManager : MonoBehaviour
     [SerializeField] TMP_Text pageLeft;
 
     int currentPage = 0;
+    NameOfRitual decisionWaiting;
 
     int CurrentPage
     {
@@ -62,8 +66,70 @@ public class BookManager : MonoBehaviour
             Debug.Log("GamePlayLogic not set in BookManager");
             return;
         }
-        logic.MadeRitual(allRitualsForBook[CurrentPage*2].type);
+        NameOfRitual ritual = allRitualsForBook[CurrentPage * 2].type;
         this.gameObject.SetActive(false);
+        switch (ritual)
+        {
+            case NameOfRitual.RitualOfAlignment:
+            case NameOfRitual.RitualOfMajorHealing:
+            case NameOfRitual.RitualOfMinorHealing:
+            case NameOfRitual.DetectionOfCurse:
+            case NameOfRitual.DetectionOfMinorPoison:
+                {
+                    buttonDecision.SetActive(true); //make decision
+                    break;
+                }
+            default:
+                {
+                    logic.MadeRitual(ritual);
+                    break;
+                }
+        }         
+    }
+
+    public void DecisionClickHuman()
+    {
+        buttonDecision.SetActive(false);
+        logic.MadeRitual(decisionWaiting);
+    }
+
+    public void DecisionClickSelf()
+    {
+        buttonDecision.SetActive(false);
+        switch (decisionWaiting)
+        {
+            case NameOfRitual.RitualOfAlignment:
+            {
+                    if (logic.Aligment > 10) UImanager.TypeWriter("You see the candle light up in a nice small blue fire ");
+                    else if (logic.Aligment > 20) UImanager.TypeWriter("You see the candle light up the whole room with blue fire");
+                    else if (logic.Aligment < -10) UImanager.TypeWriter("You see the candle light up in a nice small red fire");
+                    else if (logic.Aligment < -20) UImanager.TypeWriter("You see the candle light up the whole room with red fire");
+                    else UImanager.TypeWriter("Nothing happened...");
+                    break;
+            }
+            case NameOfRitual.RitualOfMajorHealing:
+                {
+                    logic.CurrentHealthValue += 40;
+                    break;
+                }
+            case NameOfRitual.RitualOfMinorHealing:
+                {
+                    logic.CurrentHealthValue += 20;
+                    break;
+                }
+            case NameOfRitual.DetectionOfCurse:
+                {
+                    if (PlayerPrefs.HasKey("Animal Skull") || PlayerPrefs.HasKey("Fanged Skull") || PlayerPrefs.HasKey("Thorn Ring") || PlayerPrefs.HasKey("Thorn Skull")) UImanager.TypeWriter("You detect a curse on yourself. Must be out of your items.");
+                    else UImanager.TypeWriter("You dont detect any curses.");
+                    break;
+                }
+            case NameOfRitual.DetectionOfMinorPoison:
+                {
+                    UImanager.TypeWriter("You are not poisoned...yet.");
+                    break;
+                }
+        }
+        decisionWaiting = NameOfRitual.RitualOfAlcoholism; //sum bullshit
     }
 
     public void RitualClickedRight()

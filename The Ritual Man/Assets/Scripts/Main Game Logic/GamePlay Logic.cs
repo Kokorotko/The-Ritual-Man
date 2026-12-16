@@ -1,5 +1,6 @@
 using System.Collections;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -25,6 +26,9 @@ public class GamePlayLogic : MonoBehaviour
     bool gameOver = false;
     bool madeRitualForHuman = false;
     NameOfRitual lastMadeRitual;
+    RitualTypeCurse lastMadeCurse;
+    RitualTypeSins lastMadeSins;
+    RitualTypeSmallCreature lastMadeSmallCreature;
     bool questActive = true;
     int act = 0;
     int questsDone = 0;
@@ -41,6 +45,7 @@ public class GamePlayLogic : MonoBehaviour
     private Coroutine questRoutine; // handle to the running quest/tutorial/refuse coroutine
     [SerializeField] GameObject declineButton;
     [SerializeField] GameObject endDayButton;
+    [SerializeField] GameObject respondeButton;
     Coroutine typeWriter;
 
     public int Gold
@@ -288,6 +293,16 @@ public class GamePlayLogic : MonoBehaviour
         madeRitualForHuman = true;
     }
 
+    public void MadeRitual(RitualTypeSmallCreature smallCreature)
+    {
+        soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.MadeRitual, true);
+        CurrentBloodValue -= Rituals.ReturnRitualByName(NameOfRitual.TheSummoningOfSmallCreature).bloodRequirements - bloodRitualBonus;
+        UIManager.UpdateInventoryUI();
+        lastMadeRitual = NameOfRitual.TheSummoningOfSmallCreature;
+        lastMadeSmallCreature = smallCreature;
+        madeRitualForHuman = true;
+    }
+
     IEnumerator Tutorial()
     {
         declineButton.SetActive(false);
@@ -369,33 +384,180 @@ public class GamePlayLogic : MonoBehaviour
         }
     }
 
+    public void RitualManButton()
+    {
+        respondeButton.SetActive(false);
+        PlayerPrefs.SetInt("RitualMan", PlayerPrefs.GetInt("RitualMan", -1) + 1);
+    }
+
+    private IEnumerator RitualMan()
+    {
+        switch (PlayerPrefs.GetInt("RitualMan"))
+        {
+            case 0:
+                {
+                    yield return UIManager.TypeWriter("Hello, Ritual Man. I am going into battle and I want your strongest ritual.");
+                    respondeButton.SetActive(true);
+                    break;
+                }
+            case 1:
+                {
+                    yield return UIManager.TypeWriter("You: My rituals are too strong for you, traveler.");
+                    respondeButton.SetActive(true);
+                    break;
+                }
+            case 2:
+                {
+                    yield return UIManager.TypeWriter("Ritual Man, I tell you I am going into battle, and I want only your strongest rituals.");
+                    respondeButton.SetActive(true);
+                    break;
+                }
+            case 3:
+                {
+                    yield return UIManager.TypeWriter("You: My rituals would kill you, traveler. You cannot handle my rituals.");
+                    respondeButton.SetActive(true);
+                    break;
+                }
+            case 4:
+                {
+                    yield return UIManager.TypeWriter("Ritual Man, enough of these games. I'm going into battle and I need your strongest rituals.");
+                    respondeButton.SetActive(true);
+                    break;
+                }
+            case 5:
+                {
+                    yield return UIManager.TypeWriter("You: My strongest rituals would kill you, traveler. You can't handle my strongest rituals. You'd better go to a mage that performs weaker rituals.");
+                    respondeButton.SetActive(true);
+                    break;
+                }
+            case 6:
+                {
+                    yield return UIManager.TypeWriter("Ritual Man, I'm telling you right now; I'm going into battle and I need only your strongest rituals.");
+                    respondeButton.SetActive(true);
+                    break;
+                }
+            case 7:
+                {
+                    yield return UIManager.TypeWriter("You: You don't know what you ask, traveler. My strongest rituals will kill a dragon, let alone a man. You need a mage that performs weaker rituals, because my rituals are too strong.");
+                    respondeButton.SetActive(true);
+                    break;
+                }
+            case 8:
+                {
+                    yield return UIManager.TypeWriter("Ritual Man, I'm telling you I need your strongest rituals. I'm going into battle! I'm going to battle and I need your strongest rituals!");
+                    respondeButton.SetActive(true);
+                    break;
+                }
+            case 9:
+                {
+                    yield return UIManager.TypeWriter("You: You can't handle my strongest rituals! No one can! My strongest rituals aren't fit for a beast let alone a man.");
+                    respondeButton.SetActive(true);
+                    break;
+                }
+            case 10:
+                {
+                    yield return UIManager.TypeWriter("Ritual Man, what do I have to tell you to get you to perform your rituals? Why won't you trust me with your strongest rituals, Ritual Man? I need them if I'm to be successful in the battle!");
+                    respondeButton.SetActive(true);
+                    break;
+                }
+            case 11:
+                {
+                    yield return UIManager.TypeWriter("You: I can't perform my strongest rituals for you, because my strongest rituals are only for the strongest beings and you are of the weakest.");
+                    respondeButton.SetActive(true);
+                    break;
+                }
+            case 12:
+                {
+                    yield return UIManager.TypeWriter("Well then that's it, Ritual Man. I'll go elsewhere. I'll go elsewhere for the rituals.");
+                    respondeButton.SetActive(true);
+                    break;
+                }
+            case 13:
+                {
+                    yield return UIManager.TypeWriter("You: That's what you'd better do.");
+                    respondeButton.SetActive(true);
+                    break;
+                }
+            case 14:
+                {
+                    yield return UIManager.TypeWriter("I'll go elsewhere for the rituals and I'll never come back!");
+                    respondeButton.SetActive(true);
+                    break;
+                }
+            case 15:
+                {
+                    yield return UIManager.TypeWriter("You: Good. You're not welcome here! My rituals are only for the strongest and you clearly are not of the strongest, you're clearly of the weakest!");
+                    respondeButton.SetActive(true);
+                    break;
+                }
+            case 16:
+                {
+                    yield return UIManager.TypeWriter("You've had your say, Ritual Man, but I'll have mine... You're a rascal! You're a rascal with no respect for knights. No respect for anything... Except your rituals!");
+                    respondeButton.SetActive(true);
+                    break;
+                }
+            case 17:
+                {
+                    yield return UIManager.TypeWriter("You: Why respect knights... when my rituals can do anything that you can.");
+                    respondeButton.SetActive(true);   // last line - whatever ends the conversation has to come from here, there is no case 18
+                    break;
+                }
+        }
+    }
+
     IEnumerator RunQuest(SingleQuest quest)
     {
         questActive = true;
         currentQuest = quest;
-
+        if (act >= 2 && !PlayerPrefs.HasKey("RitualMan") && Random.Range(0,25) == 0) //Random chance to find this mf
+        {            
+            StartCoroutine(RitualMan());
+            yield return null;
+        }
         UIManager.HumanWalk(true);
         yield return new WaitForSeconds(1.0f);
 
         yield return UIManager.TypeWriter(quest.ReturnQuestDescription());
         if (act != 0) declineButton.SetActive(true); //tutorial
-        while (true)
+        bool special = false;
+        bool finished = false;
+        while (!finished)
         {
             madeRitualForHuman = false;
             yield return new WaitUntil(() => madeRitualForHuman);
 
             if (System.Array.IndexOf(quest.ReturnNameOfRitual(), lastMadeRitual) >= 0)
-                break;
-
+            {
+                switch(lastMadeRitual)
+                {
+                    case NameOfRitual.TheSummoningOfSmallCreature:
+                        {
+                            if (lastMadeSmallCreature == RitualTypeSmallCreature.DepressedBird) //secret
+                            {
+                                special = true;
+                            }
+                            break;
+                        }
+                }
+                finished = true;
+            }
             //reakce na spatny ritual
-            yield return UIManager.TypeWriter("That is not what I asked for.");
+            yield return UIManager.TypeWriter(quest.ReturnQuestFailed());
         }
-        if (act == 0) act++;
+        if (act == 0) act++; //GetOutOfTutorial
         declineButton.SetActive(false); //tutorial
-        yield return UIManager.TypeWriter(quest.ReturnTextQuestCompleted());
-        Gold += quest.ReturnReward();
-        Aligment += quest.ReturnAlignmentBonus();
-
+        if (special)
+        {
+            yield return UIManager.TypeWriter(quest.ReturnTextQuestSpecial());
+            Gold += quest.ReturnReward() + quest.ReturnBonusReward();
+            Aligment += quest.ReturnAlignmentBonus() + quest.ReturnAlignmentSpecialBonus();
+        }
+        else
+        {
+            yield return UIManager.TypeWriter(quest.ReturnTextQuestCompleted());
+            Gold += quest.ReturnReward();
+            Aligment += quest.ReturnAlignmentBonus();
+        }        
         UIManager.HumanWalk(false);
         yield return new WaitForSeconds(1.0f);
         questsDone++;
