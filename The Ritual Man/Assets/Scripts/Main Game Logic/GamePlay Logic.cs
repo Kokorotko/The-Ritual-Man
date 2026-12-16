@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
+using static Unity.Collections.Unicode;
 
 public class GamePlayLogic : MonoBehaviour
 {
@@ -233,6 +234,11 @@ public class GamePlayLogic : MonoBehaviour
             Debug.Log("Tutorial Time");
             questRoutine = StartCoroutine(Tutorial());
         }
+        if (act == 3 && !PlayerPrefs.HasKey("Tutorial02"))
+        {
+            PlayerPrefs.SetInt("Tutorial02", 1);
+            questRoutine = StartCoroutine(Tutorial02());
+        }
         else
         {
             questActive = false;
@@ -241,6 +247,7 @@ public class GamePlayLogic : MonoBehaviour
     }
     public void Sacrifice()
     {
+        soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.Sacrifice, true);
         if (stopSacrifice || gameOver) return;
         int healthToSacrifice = sacrificeDamage;
         CurrentBloodValue += (int)(healthToSacrifice * 10 * sacrificeMultiplier);
@@ -249,19 +256,46 @@ public class GamePlayLogic : MonoBehaviour
 
     public void MadeRitual(NameOfRitual ritualName)
     {
+        soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.MadeRitual, true);
         CurrentBloodValue -= Rituals.ReturnRitualByName(ritualName).bloodRequirements - bloodRitualBonus;        
         UIManager.UpdateInventoryUI();
-        if (ritualName == NameOfRitual.TheConversionOfBindingRune) //Not quest ritual
+        switch (ritualName)
         {
-            return;
-        }
-        lastMadeRitual = ritualName;
+            case NameOfRitual.TheConversionOfBindingRune:
+                {
+                    PlayerPrefs.SetInt("Small binding rune", PlayerPrefs.GetInt("Small binding rune", 0) + 1);
+                    return;
+                }
+            case NameOfRitual.RitualOfMediumBinding:
+                {
+                    PlayerPrefs.SetInt("Medium binding rune", PlayerPrefs.GetInt("Medium binding rune", 0) + 1);
+                    return;
+                }
+            case NameOfRitual.OpenTheGates:
+                {
+                    PlayerPrefs.SetInt("FinalRitual", 1);
+                    EndDay();
+                    return;
+                }
+            case NameOfRitual.SealTheForces:
+                {
+                    PlayerPrefs.SetInt("FinalRitual", 2);
+                    EndDay();
+                    return;
+                }
+        } 
+       lastMadeRitual = ritualName;
         madeRitualForHuman = true;
     }
 
     IEnumerator Tutorial()
     {
         declineButton.SetActive(false);
+        yield return RunQuest(quests.ReturnQuest(0));
+    }
+
+    IEnumerator Tutorial02()
+    {
         yield return RunQuest(quests.ReturnQuest(0));
     }
 

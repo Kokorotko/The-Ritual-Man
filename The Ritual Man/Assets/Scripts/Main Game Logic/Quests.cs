@@ -54,6 +54,7 @@ public class Quests : MonoBehaviour
 {
     List<SingleQuest> allQuestPool = new List<SingleQuest>();
     SingleQuest tutorial;
+    SingleQuest tutorial02;
     SingleQuest[] act1Quests;
     SingleQuest[] act2Quests;
     SingleQuest[] act3Quests;
@@ -66,7 +67,7 @@ public class Quests : MonoBehaviour
             (
                 questName: "Tutorial",
                 questAct: 0,
-                questDescription: "Hello kind sir, could I please get a cuppa coffee for my morning shift in the coal mines? You are the coffee guy right? I have never seen this rolling shed before. You must be new. If that's the case then welcome to Barmongan.",
+                questDescription: "Hello kind mage, could I please get a cuppa coffee for my morning shift in the coal mines? You are the coffee guy right? I have never seen this rolling shed before. You must be new. If that's the case then welcome to Barmongan.",
                 expectedRitual: new NameOfRitual[] { NameOfRitual.TheRitualOfMorningCoffee },
                 expectedAltRitual: null,
                 reward: 25,
@@ -79,9 +80,43 @@ public class Quests : MonoBehaviour
                 alignmentSpecialBonus: 0
             );
 
+        tutorial02 = new SingleQuest
+            (
+                questName: "Tutorial02",
+                questAct: 2,
+                questDescription: "Hello again. I heard you bought a new book...Do not ask how I know. I have sources. Yeah Morgreemer told me. Lets test it then. Lets try...Instead of coffee, give me something stronger.",
+                expectedRitual: new NameOfRitual[] { NameOfRitual.RitualOfAlcoholism },
+                expectedAltRitual: null,
+                reward: 25,
+                bonusReward: 0,
+                textQuestCompleted: "Is this whiskey? Thats what I am talking about. You are great I tell you that. *He takes a sip from his trusty Vault 13 canteen* Thank you kind mage. Maybe We will meet again.",
+                textQuestSpecial: "",
+                textQuestFailed: "No no no, give me something I can drink.",
+                textQuestRejected: "",
+                alignmentBonus: 1,
+                alignmentSpecialBonus: 0
+            );
+
         act1Quests = new SingleQuest[]
         {
-            new SingleQuest(
+            new SingleQuest
+            (
+                questName: "Coffee Enjoyer",
+                questAct: 1,
+                questDescription: "Hello again, may I have another shot of that delicious coffee?",
+                expectedRitual: new NameOfRitual[] { NameOfRitual.TheRitualOfMorningCoffee },
+                expectedAltRitual: null,
+                reward: 25,
+                bonusReward: 0,
+                textQuestCompleted: "Never fails.",
+                textQuestSpecial: "",
+                textQuestFailed: "Come on, you did it once you can do it again.",
+                textQuestRejected: "Fine then, keep your coffee.",
+                alignmentBonus: 1,
+                alignmentSpecialBonus: 0
+            ),
+
+        new SingleQuest(
                 questName: "Dungeon Loot",
                 questAct: 1,
                 questDescription: "I've come across this strange sword from my recent trip to the dungeon, though everyone advises me to get it assessed in case it's cursed or something... Mind helping?",
@@ -274,7 +309,24 @@ public class Quests : MonoBehaviour
                 textQuestRejected: "A disappointing outcome...",
                 alignmentBonus: 0,
                 alignmentSpecialBonus: 0
-                )
+                ),
+
+            new SingleQuest
+            (
+                questName: "Alcoholism Enjoyer",
+                questAct: 2,
+                questDescription: "Hello again, it is time for another shot of that whiskey of yours.",
+                expectedRitual: new NameOfRitual[] { NameOfRitual.RitualOfAlcoholism },
+                expectedAltRitual: null,
+                reward: 100,
+                bonusReward: 0,
+                textQuestCompleted: "I love alcoholism :)",
+                textQuestSpecial: "",
+                textQuestFailed: "Come on, you did it once you can do it again.",
+                textQuestRejected: "Fine then, keep your whiskey.",
+                alignmentBonus: 1,
+                alignmentSpecialBonus: 0
+            ),
         };
      }
 
@@ -311,6 +363,11 @@ public class Quests : MonoBehaviour
 
     public SingleQuest ReturnQuest(int special) //Special quests
     {
-         return tutorial; //tutorial
+        switch (special)
+        {
+            case 0: return tutorial;
+            case 1: return tutorial02;
+            default: return ReturnQuest(1, 0);
+        }
     }
 }

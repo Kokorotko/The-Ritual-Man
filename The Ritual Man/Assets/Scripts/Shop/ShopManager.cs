@@ -70,7 +70,7 @@ public class ShopManager : MonoBehaviour
     public void BuyButton(SingleItem item)
     {
         if (GoldValue < item.price) return;
-        soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.ShopOpen, true);
+        soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.BuyItem, true);
         PlayerPrefs.SetInt(item.name, PlayerPrefs.GetInt(item.name, 0) + 1);
         GoldValue -= item.price;
         UpdateShopItems();

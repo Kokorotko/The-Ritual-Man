@@ -18,6 +18,9 @@ public class ItemRequirements
 public class SingleRitual
 {
     public NameOfRitual type;
+    public RitualTypeSmallCreature smallCreature;
+    public RitualTypeSins sins;
+    public RitualTypeCurse curse;
     public string name;
     public int book;
     public string description;
@@ -27,6 +30,40 @@ public class SingleRitual
 
     public SingleRitual(NameOfRitual type, string name, int book, string description, int bloodRequirements, ItemRequirements[] itemRequirements, int sprite)
     {
+        this.type = type;
+        this.name = name;
+        this.book = book;
+        this.description = description;
+        this.bloodRequirements = bloodRequirements;
+        this.itemRequirements = itemRequirements;
+        this.sprite = sprite;
+    }
+
+    public SingleRitual(NameOfRitual type, RitualTypeCurse curse, string name, int book, string description, int bloodRequirements, ItemRequirements[] itemRequirements, int sprite)
+    {
+        this.curse = curse;
+        this.type = type;
+        this.name = name;
+        this.book = book;
+        this.description = description;
+        this.bloodRequirements = bloodRequirements;
+        this.itemRequirements = itemRequirements;
+        this.sprite = sprite;
+    }
+    public SingleRitual(NameOfRitual type, RitualTypeSins sins, string name, int book, string description, int bloodRequirements, ItemRequirements[] itemRequirements, int sprite)
+    {
+        this.sins = sins;
+        this.type = type;
+        this.name = name;
+        this.book = book;
+        this.description = description;
+        this.bloodRequirements = bloodRequirements;
+        this.itemRequirements = itemRequirements;
+        this.sprite = sprite;
+    }
+    public SingleRitual(NameOfRitual type, RitualTypeSmallCreature smallCreature, string name, int book, string description, int bloodRequirements, ItemRequirements[] itemRequirements, int sprite)
+    {
+        this.smallCreature = smallCreature;
         this.type = type;
         this.name = name;
         this.book = book;
@@ -71,6 +108,36 @@ public enum NameOfRitual
     SealTheForces,
     OpenTheGates
     #endregion
+}
+
+public enum RitualTypeSmallCreature
+{
+    None,
+    Cat,
+    SmallDog,
+    Rabbit,
+    Hamster,
+    Squirrel,
+    SmallFish,
+    Tortoise,
+    DepressedBird
+}
+
+public enum RitualTypeSins
+{
+    Pride,
+    Greed,
+    Lust,
+    Envy,
+    Gluttony,
+    Wrath,
+    Sloth
+}
+
+public enum RitualTypeCurse
+{
+    Exhaustion,
+    NightTerror
 }
 
 public class Rituals : MonoBehaviour

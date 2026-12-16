@@ -20,8 +20,9 @@ public class SoundEffectMananger : MonoBehaviour
         BookOpen,
         BookClose,
         BookPageTurn,
-        ShopOpen,
-        ShopClose,
+        BuyItem,
+        PotionUse,
+        MadeRitual
     };
 
     public void PlaySoundEffect(SoundEffect soundEffect, bool isSFX, float volume = 1f)

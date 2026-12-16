@@ -10,6 +10,7 @@ public class PlayerInput : MonoBehaviour
     [SerializeField] UIManager UIManager;
     [SerializeField] BookManager bookManager;
     [SerializeField] private GameObject BloodEffectCanvas;
+    [SerializeField] SoundEffectMananger soundEffectMananger;
 
     public InputActionReference sacrifice;
     public InputActionReference enter;
@@ -32,6 +33,7 @@ public class PlayerInput : MonoBehaviour
 
     IEnumerator BloodSplatter()
     {
+        soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.Sacrifice, true);
         BloodEffectCanvas.SetActive(true);
         yield return new WaitForSeconds(0.5f);
         BloodEffectCanvas.SetActive(false);
@@ -55,12 +57,14 @@ public class PlayerInput : MonoBehaviour
 
     public void DrinkLesserPotionButton()
     {
+        soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.PotionUse, true);
         gamePlayLogic.CurrentHealthValue += 20;
         PlayerPrefs.SetInt("Small health potion", PlayerPrefs.GetInt("Small health potion", 1) - 1);
         UIManager.PotionsUpdate();
     }
     public void DrinkMediumPotionButton()
     {
+        soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.PotionUse, true);
         gamePlayLogic.CurrentHealthValue += 40;
         PlayerPrefs.SetInt("Medium health potion", PlayerPrefs.GetInt("Medium health potion", 1) - 1);
         UIManager.PotionsUpdate();
@@ -68,6 +72,7 @@ public class PlayerInput : MonoBehaviour
 
     public void DrinkHolyWaterButton()
     {
+        soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.PotionUse, true);
         gamePlayLogic.CurrentHealthValue += 100;
         gamePlayLogic.Aligment += 5;
         PlayerPrefs.SetInt("Holy Water", PlayerPrefs.GetInt("Holy Water", 1) - 1);
@@ -77,26 +82,31 @@ public class PlayerInput : MonoBehaviour
     #region Books
     public void Book01Clicked()
     {
+        soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.BookOpen, true);
         bookManager.AddRitual(Rituals.book1);
         UIManager.ShowBook();
     }
     public void Book02Clicked()
     {
+        soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.BookOpen, true);
         bookManager.AddRitual(Rituals.book2);
         UIManager.ShowBook();
     }
     public void Book03Clicked()
     {
+        soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.BookOpen, true);
         bookManager.AddRitual(Rituals.book3);
         UIManager.ShowBook();
     }
     public void Book04Clicked()
     {
+        soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.BookOpen, true);
         bookManager.AddRitual(Rituals.book4);
         UIManager.ShowBook();
     }
     public void Book05Clicked()
     {
+        soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.BookOpen, true);
         bookManager.AddRitual(Rituals.book5);
         UIManager.ShowBook();
     }

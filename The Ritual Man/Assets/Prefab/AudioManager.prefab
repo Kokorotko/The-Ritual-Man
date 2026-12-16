@@ -50,16 +50,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SoundEffectMananger
   soundEffects:
   - {fileID: 8300000, guid: 0e81915e698c0454e91e8254e7d9c0f8, type: 3}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 8300000, guid: 4dd2d6a4294faa042bcc0451dc35e0ad, type: 3}
+  - {fileID: 8300000, guid: 32a6f32b9f000434787508fcc77e81f3, type: 3}
+  - {fileID: 8300000, guid: c5bdc1bd4f1d1db4bb0c5c675f2d3190, type: 3}
+  - {fileID: 8300000, guid: 2e3100ddb4e253a41a6a48152786ade6, type: 3}
+  - {fileID: 8300000, guid: ac9531ebe5ca66e46bd73b58aa6043f0, type: 3}
+  - {fileID: 8300000, guid: a19b1ad35c647354e8e7b2b5a65fbaac, type: 3}
+  - {fileID: 8300000, guid: a8f21ff750e4d5a40aa748be00014fd1, type: 3}
   mixer: {fileID: 24100000, guid: 2e1b1d1e2f1fec74a9c8546ffdb68ef1, type: 2}
-  sfxSource: {fileID: 8816130689356684314}
-  musicSource: {fileID: 1642158962311923957}
+  sfxSource: {fileID: 1642158962311923957}
+  musicSource: {fileID: 8816130689356684314}
   walk: {fileID: 1341675336644032106}
+  typeWriter: {fileID: 7776031006953108966}
 --- !u!82 &1341675336644032106
 AudioSource:
   m_ObjectHideFlags: 0

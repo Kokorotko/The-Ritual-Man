@@ -16,6 +16,7 @@ public class BookManager : MonoBehaviour
     [SerializeField] Button leftRitualButton;
     [SerializeField] Button rightRitualButton;
     [SerializeField] GamePlayLogic logic;
+    [SerializeField] SoundEffectMananger soundEffectMananger;
 
     //page right
     [SerializeField] Image imageRight;
@@ -79,12 +80,14 @@ public class BookManager : MonoBehaviour
     public void NextPage()
     {
         if (CurrentPage + 1 >= PageCount) return;
+        soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.BookPageTurn, true);
         UpdatePage(CurrentPage + 1);
     }
 
     public void PreviousPage()
     {
         if (CurrentPage <= 0) return;
+        soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.BookPageTurn, true);
         UpdatePage(CurrentPage - 1);
     }
 
