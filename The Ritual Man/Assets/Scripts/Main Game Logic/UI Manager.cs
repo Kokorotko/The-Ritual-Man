@@ -14,6 +14,7 @@ public class UIManager : MonoBehaviour
    [SerializeField] GameObject canvas;
    [SerializeField] GameObject playerHealth;
     [SerializeField] GameObject book;
+    [SerializeField] GameObject BloodEffectCanvas;
 
     [SerializeField] GameObject[] books;
     [SerializeField] Animator animator;
@@ -50,6 +51,7 @@ public class UIManager : MonoBehaviour
     void Start()
     {
         textBox.SetActive(false);
+        BloodEffectCanvas.SetActive(false);
         BookSetup();
         fadeEffect.FadeOut(1f);
     }

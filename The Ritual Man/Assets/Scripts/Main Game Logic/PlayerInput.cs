@@ -1,12 +1,14 @@
 using UnityEditor.EditorTools;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class PlayerInput : MonoBehaviour
 {
     [SerializeField] GamePlayLogic gamePlayLogic;
     [SerializeField] UIManager UIManager;
     [SerializeField] BookManager bookManager;
+    [SerializeField] private GameObject BloodEffectCanvas;
 
     public InputActionReference sacrifice;
     public InputActionReference enter;
@@ -21,6 +23,14 @@ public class PlayerInput : MonoBehaviour
     {
         Debug.Log("Sacrifice");
         gamePlayLogic.Sacrifice();
+        StartCoroutine(BloodSplatter());
+    }
+
+    IEnumerator BloodSplatter()
+    {
+        BloodEffectCanvas.SetActive(true);
+        yield return new WaitForSeconds(0.5f);
+        BloodEffectCanvas.SetActive(false);
     }
 
     public void PlayerSkippedTypeWriter(InputAction.CallbackContext context)
