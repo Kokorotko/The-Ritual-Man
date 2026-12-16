@@ -25,6 +25,14 @@ public class SingleItem
 
 public static class Items
 {
+    public static void DeleteAllItemsDebug()
+    {
+        foreach(SingleItem item in allItems)
+        {
+            PlayerPrefs.DeleteKey(item.name);
+        }
+    }
+
     public static readonly SingleItem[] allItems =
     {
             new SingleItem(

@@ -28,6 +28,7 @@ public class DebugController : MonoBehaviour
     //public static DebugCommand<bool> ROSEBUD;
     public static DebugCommand HELP;
     public static DebugCommand COMPLETEQUEST;
+    public static DebugCommand DELETEALLITEMS;
 
     private void Awake()
     {
@@ -43,6 +44,12 @@ public class DebugController : MonoBehaviour
             FindAnyObjectByType<GamePlayLogic>().CompleteQuestCheat();
         });
         commandList.Add(COMPLETEQUEST);
+
+        DELETEALLITEMS = new DebugCommand("deleteItems", "Removes all items from the players inventory", "DeleteItems", () =>
+        {
+            Items.DeleteAllItemsDebug();
+        });
+        commandList.Add(DELETEALLITEMS);
     }
 
     private bool HasToggleAction => toggleConsoleAction != null && toggleConsoleAction.action != null;
