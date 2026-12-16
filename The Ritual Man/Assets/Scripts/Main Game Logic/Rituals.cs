@@ -343,7 +343,7 @@ public class Rituals : MonoBehaviour
         description: "Draw the following symbol, place the binding rune in the center and place the living creature upon it. Slit the creature's belly so that its blood covers the rune in its entirety. Chant the words Cura vulnera multa et ossa, while facing the target. Watch as their wounds mend themselves before your eyes.",
         bloodRequirements: 2000,
         itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(42), 1), new ItemRequirements(Items.Get(7), 1) },
-        sprite: 017
+        sprite: 023
     ),
 
     new SingleRitual(
@@ -353,7 +353,7 @@ public class Rituals : MonoBehaviour
         description: "Form the symbol in your blood, then trace it with the diamond dust and then may the target of this ritual chant the words Esto mihi scutum contra lucem. No harm shall come to them until the next sunrise.",
         bloodRequirements: 2000,
         itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(8), 1) },
-        sprite: 017
+        sprite: 004
     ),
 
     new SingleRitual(
@@ -363,7 +363,7 @@ public class Rituals : MonoBehaviour
         description: "Place the runestone atop the cursed object and repeat the phrase Liberetur dolor intra inclusus three times. A cloud of dark smoke should escape the object if it has been performed correctly.",
         bloodRequirements: 2500,
         itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(42), 1), new ItemRequirements(Items.Get(15), 1) },
-        sprite: 017
+        sprite: 014
     ),
 
     new SingleRitual(
@@ -373,7 +373,7 @@ public class Rituals : MonoBehaviour
         description: "Place a piece of hair of your victim and surround it by your blood, drawing the shape of the symbol. Only then may you place the runestone atop the hair to hold it in place. Speak clearly the phrase Auxilium peto, followed by what you wish for your victim to endure. Ask in moderation, lest you will be the new victim.",
         bloodRequirements: 2800,
         itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(42), 1), new ItemRequirements(Items.Get(16), 1) },
-        sprite: 017
+        sprite: 013
     ),
 
     new SingleRitual(
@@ -383,7 +383,7 @@ public class Rituals : MonoBehaviour
         description: "The virtues of man cannot exist without our sins. Place their mark in the centre of blood and chant Peccatum mihi dux erit. You will not face divine judgement, but your soul shall be damned.",
         bloodRequirements: 3000,
         itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(6), 1) },
-        sprite: 017
+        sprite: 019
     ),
 
     new SingleRitual(
@@ -393,7 +393,7 @@ public class Rituals : MonoBehaviour
         description: "One may gaze into the near future if they borrow the sight of a lost eye. Place the eye atop the stone, carve the ground around in the shape of the symbol before pouring the blood from the top onto the eyeball. The one who wishes for sight must then consume the eye.",
         bloodRequirements: 2600,
         itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(42), 1), new ItemRequirements(Items.Get(5), 1) },
-        sprite: 017
+        sprite: 020
     ),
 
     new SingleRitual(
@@ -403,7 +403,7 @@ public class Rituals : MonoBehaviour
         description: "To take the sight of another for a day, you must place an object of their possession within the circle and trace the symbol with the runestone while chanting Te Conspexi after every 30 degrees have been passed.",
         bloodRequirements: 2600,
         itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(42), 1) },
-        sprite: 017
+        sprite: 032
     ),
 
     new SingleRitual(
@@ -413,7 +413,7 @@ public class Rituals : MonoBehaviour
         description: "... Seriously? Okay. To brew beer from nothingness, to be given the numbing nectar, you must pour your blood into a mug and say Inebriemur. Enjoy, I guess.",
         bloodRequirements: 2000,
         itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(3), 1) },
-        sprite: 017
+        sprite: 033
     ),
 
     new SingleRitual(
@@ -423,7 +423,7 @@ public class Rituals : MonoBehaviour
         description: "Were you or another to be cursed with lycanthropy, place a bar of silver and surround it in blood. Speak clearly the words Lupi non sunt familia mea. Wash yourself thoroughly and do not consume meat for a day",
         bloodRequirements: 2800,
         itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(11), 1) },
-        sprite: 017
+        sprite: 011
     ),
 
     new SingleRitual(
@@ -433,7 +433,7 @@ public class Rituals : MonoBehaviour
         description: "If demonic forces threaten your world and you wish to stop them, follow these instructions carefully. Extinguish all light and place the lantern containing an Eternal Flame in the center of your room. Draw this symbol around it, do not miss a spot. Place the prophet's eye so that it's watching the flame. Pour all of the demonic blood you have into the flame and pray it burns away, rather than extinguishing the only light left... Good luck.",
         bloodRequirements: 5000,
         itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(13), 1), new ItemRequirements(Items.Get(37), 1), new ItemRequirements(Items.Get(43), 1) },
-        sprite: 017
+        sprite: 034
     ),
 
     new SingleRitual(
@@ -443,7 +443,7 @@ public class Rituals : MonoBehaviour
         description: "If you believe yourself worthy of a demon's ally and wish to attain this alliance, follow these instructions carefully. Extinguish all light, place the accursed star directly above the center of your room. Draw this symbol below it. Place the prophet's eye in the middle so that it is gazing upon the star. Pour all the demonic blood you have on the prophet's eye, to remind him of the inevitable fate awaiting us all.",
         bloodRequirements: 5000,
         itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(13), 1), new ItemRequirements(Items.Get(37), 1), new ItemRequirements(Items.Get(44), 1) },
-        sprite: 017
+        sprite: 004
     ),
     };
 }
