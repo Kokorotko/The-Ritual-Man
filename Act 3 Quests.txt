@@ -1,0 +1,40 @@
+- Priest Work: "Greetings, I've found this clearly cursed piece of armour... But the local Paladin is away on some church business. Can you do some of your famous magic?"
+-- Expected Ritual: Ritual of Curselifting
+-- Reward: 400
+-- Alignment Change: +1
+
+- Tis but a Scratch! "What? My arm's gone? No, t'is but a scratch! I've had worse... Now, you may only pass me if you heal my missing leg."
+-- Expected Ritual: Ritual of Major Healing
+-- Reward: 400
+-- Alignment Change: +1
+-- Note: fail dialogue - "Oh, had enough, eh? Chicken!"
+
+- Battle Preparation: "There's a raid happening on some goblin camp near here and I really want to survive... Do you have something that would help me, wizard? I don't think any weak spells will help me against those damned goblins."
+-- Expected Ritual: Ritual of Sight, Ritual of Major Protection
+-- Reward: 500
+-- Alignment Change: +1
+
+- A Wolf Amongst Sheep: "Magic man, you gotta help me... Every full moon, I get this uncontrollable urge and I feel like I lose all control over myself.."
+-- Expected Ritual: Ritual of Antilycanthropy
+-- Reward: 350
+-- Alignment Change: +1
+
+- Heretic: "You! You look like one of us! Look, there's some paladins after me and I need something powerful against their holy magic and my curses didn't work, they got some powerful protection on themselves.."
+-- Expected Ritual: Ritual of Sins
+-- Reward: 1000
+-- Alignment Change: -5
+
+- Plague be upon thee: "Hello, good sir. I've found out that my neighbour, Adam, asked for the services of some shaman to give me trouble, so I'd like to pay you for your services in order to get some payback. I want you to inflict the worst you can on him."
+-- Expected Ritual: Ritual of Curse, Ritual of Darkness, Ritual of Sins
+-- Reward: 750
+-- Alignment Change: -1
+
+- Defender: "My greetings to you, sir mage. I need your help in a matter most crucial, a pack of monsters is headed for the northern part of the village and I need enough strength to hold them all back."
+-- Expected Ritual: Ritual of Major Protection
+-- Reward: 400
+-- Alignment Change: +5
+
+- Eye Magic: "Hello, fellow mage. I've heard you're capable of many of things, but are you capable of anything that involves sight? I would be most interested in seeing it."
+-- Expected Ritual: Ritual of Sight, Ritual of Darkness
+-- Reward: 500
+-- Alignment Change: +1/-1

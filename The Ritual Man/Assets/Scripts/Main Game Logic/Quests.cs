@@ -313,8 +313,28 @@ public class Quests : MonoBehaviour
 
             new SingleQuest
             (
-                questName: "Alcoholism Enjoyer",
+                questName: "A Lover's Quarrel",
                 questAct: 2,
+                questDescription: "My greetings to you once again, person of magic. I've gotten into a bit of a quarrel with my lover and she didn't seem to be willing to forgive me with the usual flower or gifts... Can you convince her to forgive me somehow?",
+                expectedRitual: new NameOfRitual[] { NameOfRitual.ConversionOfMind },
+                expectedAltRitual: null,
+                reward: 100,
+                bonusReward: 0,
+                textQuestCompleted: "You've done it once more, my friend! To us, free souls!",
+                textQuestSpecial: "",
+                textQuestFailed: "Ah, that didn't work, did it? No matter, I'll just try again later.",
+                textQuestRejected: "Oh please, what's so wrong with me courting multiple women at once?",
+                alignmentBonus: 0,
+                alignmentSpecialBonus: 0
+            )
+        };
+
+        act3Quests = new SingleQuest[]
+        {
+            new SingleQuest
+            (
+                questName: "Alcoholism Enjoyer",
+                questAct: 3,
                 questDescription: "Hello again, it is time for another shot of that whiskey of yours.",
                 expectedRitual: new NameOfRitual[] { NameOfRitual.RitualOfAlcoholism },
                 expectedAltRitual: null,
@@ -326,6 +346,142 @@ public class Quests : MonoBehaviour
                 textQuestRejected: "Fine then, keep your whiskey.",
                 alignmentBonus: 1,
                 alignmentSpecialBonus: 0
+            ),
+
+            new SingleQuest
+            (
+                questName: "Priest Work",
+                questAct: 3,
+                questDescription: "Greetings, I've found this clearly cursed piece of equipment... But the local Paladin is away on some church business. Can you do some of your famous magic to help with this thing?",
+                expectedRitual: new NameOfRitual[] { NameOfRitual.RitualOfCurselifting },
+                expectedAltRitual: null,
+                reward: 400,
+                bonusReward: 0,
+                textQuestCompleted: "Thank you, blood mage! Off to another adventure, then!",
+                textQuestSpecial: "",
+                textQuestFailed: "I don't know, blood mage, the thing still looks pretty damn cursed...",
+                textQuestRejected: "Ah, what a shame... Guess I'll go sell this one.",
+                alignmentBonus: 1,
+                alignmentSpecialBonus: 0
+            ),
+
+            new SingleQuest
+            (
+                questName: "Tis but a Scratch!",
+                questAct: 3,
+                questDescription: "What? My arm's gone? No, t'is but a scratch! I've had worse. Now, you may only pass me if you heal my missing leg.",
+                expectedRitual: new NameOfRitual[] { NameOfRitual.RitualOfMajorHealing },
+                expectedAltRitual: null,
+                reward: 400,
+                bonusReward: 0,
+                textQuestCompleted: "I am invincible! The black knight always triumphs!",
+                textQuestSpecial: "",
+                textQuestFailed: "Come on, ya pantsy!",
+                textQuestRejected: "Oh, had enough, eh? Chicken!",
+                alignmentBonus: 1,
+                alignmentSpecialBonus: 0
+            ),
+
+            new SingleQuest
+            (
+                questName: "Raid Preparation",
+                questAct: 3,
+                questDescription: "There's a raid happening on some goblin camp near here and I really want to survive... Do you have something that would help me, wizard? I don't think any weak spells will help me against those damned goblins.",
+                expectedRitual: new NameOfRitual[] { NameOfRitual.RitualOfSight, NameOfRitual.RitualOfMajorProtection },
+                expectedAltRitual: null,
+                reward: 500,
+                bonusReward: 0,
+                textQuestCompleted: "Good work, those goblins won't see this coming!",
+                textQuestSpecial: "",
+                textQuestFailed: "I certainly don't see how that will help.",
+                textQuestRejected: "Sending me out to die then? Damn...",
+                alignmentBonus: 1,
+                alignmentSpecialBonus: 0
+            ),
+
+            new SingleQuest
+            (
+                questName: "A Wolf Amongst Sheep",
+                questAct: 3,
+                questDescription: "Magic man, you gotta help me... Every full moon, I get this uncontrollable urge and I feel like I lose all control over myself..",
+                expectedRitual: new NameOfRitual[] { NameOfRitual.RitualOfAntilycanthropy },
+                expectedAltRitual: null,
+                reward: 350,
+                bonusReward: 0,
+                textQuestCompleted: "Oh thank you, magic man. I feel like myself again.",
+                textQuestSpecial: "",
+                textQuestFailed: "Noo...",
+                textQuestRejected: "Why...?",
+                alignmentBonus: 1,
+                alignmentSpecialBonus: 0
+            ),
+
+            new SingleQuest
+            (
+                questName: "Heretic",
+                questAct: 3,
+                questDescription: "You! You look like one of us! Look, there's some paladins after me and I need something powerful against their holy magic and my curses didn't work, they got some powerful protection on themselves..",
+                expectedRitual: new NameOfRitual[] { NameOfRitual.RitualOfSins },
+                expectedAltRitual: null,
+                reward: 1000,
+                bonusReward: 0,
+                textQuestCompleted: "Perfect, that had to break through their protections, thanks again, comrade!",
+                textQuestSpecial: "",
+                textQuestFailed: "Tsk, it appears you failed as well, I gotta run!",
+                textQuestRejected: "You would leave one of your own to die??",
+                alignmentBonus: -5,
+                alignmentSpecialBonus: 0
+            ),
+
+            new SingleQuest
+            (
+                questName: "Plague be upon thee",
+                questAct: 3,
+                questDescription: "Hello, good sir. I've found out that my neighbour, Adam, asked for the services of some shaman to give me trouble, so I'd like to pay you for your services in order to get some payback. I want you to inflict the worst you can on him.",
+                expectedRitual: new NameOfRitual[] { NameOfRitual.RitualOfCurse, NameOfRitual.RitualOfDarkness, NameOfRitual.RitualOfSins },
+                expectedAltRitual: null,
+                reward: 750,
+                bonusReward: 0,
+                textQuestCompleted: "Splendid work, here's your pay, good sir.",
+                textQuestSpecial: "",
+                textQuestFailed: "That is an unsatisfactory result and I shall not pay you a single coin, good sir. Goodbye.",
+                textQuestRejected: "Truly a shame.",
+                alignmentBonus: -1,
+                alignmentSpecialBonus: 0
+            ),
+
+            new SingleQuest
+            (
+                questName: "Defender",
+                questAct: 3,
+                questDescription: "My greetings to you, sir mage. I need your help in a matter most crucial, a pack of monsters is headed for the northern part of the village and I need enough strength to hold them all back.",
+                expectedRitual: new NameOfRitual[] { NameOfRitual.RitualOfMajorProtection },
+                expectedAltRitual: null,
+                reward: 400,
+                bonusReward: 0,
+                textQuestCompleted: "Thank you, sir mage. No lives shall be lost on this day!",
+                textQuestSpecial: "",
+                textQuestFailed: "This is a true tragedy, sir mage.",
+                textQuestRejected: "You would wish to see people die, sir mage?",
+                alignmentBonus: +5,
+                alignmentSpecialBonus: 0
+            ),
+
+            new SingleQuest
+            (
+                questName: "Eye Magic",
+                questAct: 3,
+                questDescription: "Hello, fellow mage. I've heard you're capable of many of things, but are you capable of anything that involves sight? I would be most interested in seeing it.",
+                expectedRitual: new NameOfRitual[] { NameOfRitual.RitualOfSight },
+                expectedAltRitual: new NameOfRitual[] { NameOfRitual.RitualOfDarkness },
+                reward: 500,
+                bonusReward: 0,
+                textQuestCompleted: "Ah, foresight? Very interesting, I'm quite impressed... Here.",
+                textQuestSpecial: "Oh I... Can't see??? Well I suppose that's on me for not specifying... Here, I think I put down the coins somewhere on your table.",
+                textQuestFailed: "That is not quite the magic I was wishing to see, my good friend.",
+                textQuestRejected: "Hmm, I see...",
+                alignmentBonus: +1,
+                alignmentSpecialBonus: -1
             ),
         };
      }
