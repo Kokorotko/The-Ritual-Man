@@ -25,9 +25,10 @@ public static class InventoryManager
         string temp = "";
         foreach (SingleItem item in all)
         {
-            if (!item.isComponent) break;
+            if (!item.isComponent) continue;
+            if (item.name == "Small health potion" || item.name == "Medium health potion" || item.name == "Holy Water") continue;
             int count = PlayerPrefs.GetInt(item.name, 0);
-            if (count == 0) break;
+            if (count == 0) continue;
             temp += item.name + " " + count.ToString() + "x" + Environment.NewLine;
         }       
         return temp;

@@ -28,10 +28,10 @@ public class GamePlayLogic : MonoBehaviour
     int act = 0;
     int questsDone = 0;
     public int bloodRitualBonus = 0;
+    public const int dayLimit = 30;
 
     int sacrificeDamage = 10;
     float sacrificeMultiplier = 1;
-    bool specialSacrificeAvailable;
 
     public UIManager UIManager;
     public SoundEffectMananger soundEffectMananger;
@@ -42,7 +42,7 @@ public class GamePlayLogic : MonoBehaviour
     [SerializeField] GameObject endDayButton;
     Coroutine typeWriter;
 
-    int Gold
+    public int Gold
     {
         get { return gold; }
         set
@@ -53,13 +53,13 @@ public class GamePlayLogic : MonoBehaviour
         }
     }
 
-    int Aligment
+    public int Aligment
     {
         get { return aligment; }
         set { aligment = value; }
     }
 
-    int MaxBloodValue
+    public int MaxBloodValue
     {
         get { return maxBloodValue; }
         set
@@ -92,7 +92,7 @@ public class GamePlayLogic : MonoBehaviour
         }
     }
 
-    int CurrentHealthValue
+    public int CurrentHealthValue
     {
         get { return currentHealthValue; }
         set
@@ -332,11 +332,6 @@ public class GamePlayLogic : MonoBehaviour
         {
             MaxHealthValue += 15;
             CurrentHealthValue += 5;
-        }
-        if (PlayerPrefs.HasKey("Holy Water"))
-        {
-            MaxHealthValue += 40;
-            Aligment += 5;
         }
     }
 
