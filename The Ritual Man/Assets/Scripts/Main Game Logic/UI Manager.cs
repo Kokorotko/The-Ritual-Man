@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 using static SoundEffectMananger;
 
 public class UIManager : MonoBehaviour
@@ -14,16 +15,18 @@ public class UIManager : MonoBehaviour
    [SerializeField] GameObject canvas;
    [SerializeField] GameObject playerHealth;
     [SerializeField] GameObject book;
-    [SerializeField] GameObject BloodEffectCanvas;
+    [SerializeField] GameObject BloodEffectCanvas;    
 
-    [SerializeField] GameObject[] books;
+    [SerializeField]  GameObject[] potions; 
+
+   [SerializeField] GameObject[] books;
     [SerializeField] Animator animator;
     [SerializeField] SoundEffectMananger soundEffectMananger;
     [SerializeField] GameObject textBox;
     [SerializeField] TMP_Text textBoxText;
     [SerializeField] GameObject optionsMenu;
 
-    [SerializeField] Slider healthSlider;
+    [SerializeField] UnityEngine.UI.Slider healthSlider;
 
     [SerializeField] TMP_Text cauldronValue;
     [SerializeField] TMP_Text healthValue;
@@ -53,6 +56,7 @@ public class UIManager : MonoBehaviour
         textBox.SetActive(false);
         BloodEffectCanvas.SetActive(false);
         BookSetup();
+        PotionsUpdate();
         fadeEffect.FadeOut(1f);
     }
 
@@ -170,5 +174,44 @@ public class UIManager : MonoBehaviour
     {
         textBoxText.text = "";
         textBox.SetActive(false);
+    }
+
+    public void PotionsUpdate()
+    {
+        //holyWater
+        int temp = PlayerPrefs.GetInt("Holy Water", 0);
+        if (temp > 0)
+        {
+            potions[2].SetActive(true);
+            potions[2].GetComponent<TMP_Text>().text = temp.ToString();
+        }
+        else
+        {
+            potions[2].SetActive(false);
+        }
+
+        //small
+        temp = PlayerPrefs.GetInt("Small health potion", 0);
+        if (temp > 0)
+        {
+            potions[0].SetActive(true);
+            potions[0].GetComponent<TMP_Text>().text = temp.ToString();
+        }
+        else
+        {
+            potions[0].SetActive(false);
+        }
+
+        //medium
+        temp = PlayerPrefs.GetInt("Medium health potion", 0);
+        if (temp > 0)
+        {
+            potions[1].SetActive(true);
+            potions[1].GetComponent<TMP_Text>().text = temp.ToString();
+        }
+        else
+        {
+            potions[1].SetActive(false);
+        }
     }
 }

@@ -440,8 +440,8 @@ public static class Items
                 shopAct: 3,
                 name: "Holy Water",
                 description: "It burns you every time, but you feel more human afterwards",
-                price: 2000,
-                isComponent: false,
+                price: 500,
+                isComponent: true,
                 FinalRitualRequirement: false
                 ),
 
