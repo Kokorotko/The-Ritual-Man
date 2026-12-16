@@ -77,7 +77,7 @@ public static class Items
 
             new SingleItem(
                 id: 5,
-                shopAct: 2,
+                shopAct: 3,
                 name: "Eyeball",
                 description: "An eyeball, one could swear it's still looking",
                 price: 100,
@@ -87,7 +87,7 @@ public static class Items
 
             new SingleItem(
                 id: 6,
-                shopAct: 2,
+                shopAct: 3,
                 name: "Mark of the Sins",
                 description: "A Mark of the Seven Deadly Sins, highly dangerous.",
                 price: 500,
@@ -97,7 +97,7 @@ public static class Items
 
             new SingleItem(
                 id: 7,
-                shopAct: 2,
+                shopAct: 3,
                 name: "Rat",
                 description: "A trapped rat, squirming with life",
                 price: 50,
@@ -107,7 +107,7 @@ public static class Items
 
             new SingleItem(
                 id: 8,
-                shopAct: 2,
+                shopAct: 3,
                 name: "Pinch of Diamond Dust",
                 description: "A tiny bit of a diamond, ground into a fine dust",
                 price: 250,
@@ -117,7 +117,7 @@ public static class Items
 
             new SingleItem(
                 id: 9,
-                shopAct: 2,
+                shopAct: 3,
                 name: "Emerald",
                 description: "A green gemstone",
                 price: 300,
@@ -127,7 +127,7 @@ public static class Items
 
             new SingleItem(
                 id: 10,
-                shopAct: 2,
+                shopAct: 3,
                 name: "Candle-fitted Skull",
                 description: "A skull changed into a candle holder along with its candle",
                 price: 100,
@@ -137,7 +137,7 @@ public static class Items
 
             new SingleItem(
                 id: 11,
-                shopAct: 2,
+                shopAct: 3,
                 name: "Silver Ingot",
                 description: "A bar of silver",
                 price: 200,
@@ -147,7 +147,7 @@ public static class Items
 
             new SingleItem(
                 id: 12,
-                shopAct: 2,
+                shopAct: 3,
                 name: "Pot of Royal Honey",
                 description: "A highly delicious and addicting pot of honey",
                 price: 250,
@@ -187,8 +187,8 @@ public static class Items
 
             new SingleItem(
                 id: 16,
-                shopAct: 4,
-                name: "¨Dark Steel Ingot",
+                shopAct: 3,
+                name: "Dark Steel Ingot",
                 description: "A bar of dark steel",
                 price: 500,
                 isComponent: true,
@@ -237,7 +237,7 @@ public static class Items
 
             new SingleItem(
                 id: 21,
-                shopAct: 2,
+                shopAct: 3,
                 name: "Large Cauldron",
                 description: "A cauldron capable of holding up to 4000ml of blood",
                 price: 800,
@@ -248,16 +248,16 @@ public static class Items
             new SingleItem(
                 id: 22,
                 shopAct: 3,
-                name: "A Cultist's Guide",
-                description: "A book filled with more powerful rituals",
-                price: 750,
+                name: "Shell of the Twinsnail",
+                description: "A weird shell of an even weirder creature",
+                price: 1500,
                 isComponent: false,
                 FinalRitualRequirement: false
                 ),
 
             new SingleItem(
                 id: 23,
-                shopAct: 3,
+                shopAct: 4,
                 name: "Ornate Cauldron",
                 description: "A cauldron capable of holding up to 5000ml of blood",
                 price: 2000,
@@ -267,7 +267,7 @@ public static class Items
 
             new SingleItem(
                 id: 24,
-                shopAct: 4,
+                shopAct: 3,
                 name: "Bestowed Dagger",
                 description: "A dagger bestowed with power not of human nature, giving the most buck for their blood.",
                 price: 2000,
@@ -277,10 +277,10 @@ public static class Items
 
             new SingleItem(
                 id: 25,
-                shopAct: 4,
+                shopAct: 2,
                 name: "Of Beginnings and Ends",
                 description: "A book containing the most powerful rituals, capable of causing world-altering events",
-                price: 5000,
+                price: 2000,
                 isComponent: false,
                 FinalRitualRequirement: true
                 ),
@@ -329,7 +329,7 @@ public static class Items
                 id: 30,
                 shopAct: 1,
                 name: "Encouraging Blood",
-                description: "This potion had a strange metal taste, but you cannot deny its effects have been useful",
+                description: "This potion had a strange metal taste, but you cannot deny its effects",
                 price: 500,
                 isComponent: false,
                 FinalRitualRequirement: false
@@ -359,7 +359,7 @@ public static class Items
                 id: 33,
                 shopAct: 2,
                 name: "Liquid Heart",
-                description: "This potion wasn't fully liquid, but it's best not to question what it truly was",
+                description: "This potion isn't fully liquid, but it's best not to question it",
                 price: 1000,
                 isComponent: false,
                 FinalRitualRequirement: false
@@ -369,7 +369,7 @@ public static class Items
                 id: 34,
                 shopAct: 2,
                 name: "Strange stone sphere",
-                description: "A man of myths has to push a similar sphere uphill for eternity, though much larger than this",
+                description: "A man of myths has to push a similar but larger sphere uphill for eternity",
                 price: 800,
                 isComponent: false,
                 FinalRitualRequirement: false
@@ -389,7 +389,7 @@ public static class Items
                 id: 36,
                 shopAct: 3,
                 name: "Mask of Contempt",
-                description: "Sure, everyone will find you even more suspicious, but is that not a little price to pay for power?",
+                description: "You'll look suspicious and people will avoid you, but its worth the power",
                 price: 1000,
                 isComponent: false,
                 FinalRitualRequirement: false
@@ -444,6 +444,76 @@ public static class Items
                 isComponent: false,
                 FinalRitualRequirement: false
                 ),
+
+            new SingleItem(
+                id: 42,
+                shopAct: 3,
+                name: "Medium binding rune",
+                description: "A strong rune, carved into stone",
+                price: 0,
+                isComponent: true,
+                FinalRitualRequirement: false
+                ),
+
+            new SingleItem(
+                id: 43,
+                shopAct: 4,
+                name: "Lantern with the Eternal Flame",
+                description: "A holy lantern, containing a piece of the Eternal Flame within. It burns with resolve",
+                price: 4000,
+                isComponent: true,
+                FinalRitualRequirement: true
+                ),
+
+            new SingleItem(
+                id: 44,
+                shopAct: 4,
+                name: "Accursed Star",
+                description: "A star shaped out of dark steel containing many sacrificed souls. Its gaze is piercing",
+                price: 4000,
+                isComponent: true,
+                FinalRitualRequirement: true
+                ),
+
+            new SingleItem(
+                id: 45,
+                shopAct: 3,
+                name: "Thorn Ring",
+                description: "A ring with a very questionable design",
+                price: 1000,
+                isComponent: false,
+                FinalRitualRequirement: false
+                ),
+
+            new SingleItem(
+                id: 46,
+                shopAct: 4,
+                name: "Thorn Crown",
+                description: "It holds no holy power at all",
+                price: 2000,
+                isComponent: true,
+                FinalRitualRequirement: false
+                ),
+
+            new SingleItem(
+                id: 47,
+                shopAct: 4,
+                name: "Phoenix Feather",
+                description: "The immortal bird's feather attached to a necklace",
+                price: 2500,
+                isComponent: false,
+                FinalRitualRequirement: false
+                ),
+
+            new SingleItem(
+                id: 48,
+                shopAct: 4,
+                name: "Dragon Orb",
+                description: "Merely being in its proximity strengthens you",
+                price: 3000,
+                isComponent: false,
+                FinalRitualRequirement: false
+                )
         };
 
     static readonly Dictionary<int, SingleItem> lookup = BuildLookup();

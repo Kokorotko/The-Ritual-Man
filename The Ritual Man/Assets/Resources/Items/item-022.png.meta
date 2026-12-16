@@ -1,19 +1,10 @@
 fileFormatVersion: 2
-guid: d27f83514d455be4e98023ff8ca1609b
+guid: 429efffdbf880334bbac75436feb4148
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8537006081263442077
-    second: item-000 (23)_0
-  - first:
-      213: -6978559364865305938
-    second: item-000 (23)_1
-  - first:
-      213: -7551949622144193235
-    second: item-000 (23)_2
-  - first:
-      213: 6661027982378408719
-    second: item-000 (23)_3
+      213: 1189464931740046308
+    second: twin-shell_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -55,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -118,30 +109,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WindowsStoreApps
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: item-000 (23)_0
+      name: twin-shell_0
       rect:
         serializedVersion: 2
-        x: 22
-        y: 86
-        width: 453
-        height: 406
+        x: 35
+        y: 18
+        width: 438
+        height: 474
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -150,74 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 36761f83336768980800000000000000
-      internalID: -8537006081263442077
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: item-000 (23)_1
-      rect:
-        serializedVersion: 2
-        x: 375
-        y: 175
-        width: 119
-        height: 138
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ea25a3d4b3d272f90800000000000000
-      internalID: -6978559364865305938
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: item-000 (23)_2
-      rect:
-        serializedVersion: 2
-        x: 145
-        y: 48
-        width: 122
-        height: 50
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d2d2372a4d5123790800000000000000
-      internalID: -7551949622144193235
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: item-000 (23)_3
-      rect:
-        serializedVersion: 2
-        x: 421
-        y: 81
-        width: 61
-        height: 88
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f0b1a9888a9b07c50800000000000000
-      internalID: 6661027982378408719
+      spriteID: 4e35629ad04d18010800000000000000
+      internalID: 1189464931740046308
       vertices: []
       indices: 
       edges: []
@@ -226,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -236,10 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      item-000 (23)_0: -8537006081263442077
-      item-000 (23)_1: -6978559364865305938
-      item-000 (23)_2: -7551949622144193235
-      item-000 (23)_3: 6661027982378408719
+      twin-shell_0: 1189464931740046308
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

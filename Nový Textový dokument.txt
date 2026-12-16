@@ -1,0 +1,12 @@
+- A Comrade-In-Arms: "... Ah, I see. I was wondering who was this miracle man people spoke of recently, for a moment I thought you were some priest. I suppose since I've come all the way out here, I'll ask you for something too. Can I know where you stand?"
+-- Expected Ritual: Ritual of Alignment
+-- Reward:
+-- Alignment Change: N/A
+-- Notes: Failing or rejecting the quest replaces it in the list with "Have you Learned" which appears 3 days later, otherwise allows the purchase of the Act II ritual book. Guaranteed to appear on day 10
+
+- Have You Learned: "I have come again, fellow cultist. Now, have you learned how to show me your standing in this land?"
+-- Expected Ritual: Ritual of Alignment
+-- Reward:
+-- Alignment Change: N/A
+-- Notes: failing/rejecting the quest makes it reappear in 3 days (yeah too bad, you have to do this one). Success allows the purchase of the act II ritual book.
+

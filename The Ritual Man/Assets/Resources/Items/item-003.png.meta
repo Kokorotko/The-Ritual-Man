@@ -1,10 +1,28 @@
 fileFormatVersion: 2
-guid: f150e9f83bb48db46b7853307fb8d1a0
+guid: 26fd11412ebec05459a4abe0790d9701
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1911235127003473404
-    second: item-000 (4)_0
+      213: -1095470380894955351
+    second: broken-tablet_0
+  - first:
+      213: -2011781679018556775
+    second: broken-tablet_1
+  - first:
+      213: 7551105779880558839
+    second: broken-tablet_2
+  - first:
+      213: 76325212135761053
+    second: broken-tablet_3
+  - first:
+      213: 3672218668191241952
+    second: broken-tablet_4
+  - first:
+      213: -5116595844214861623
+    second: broken-tablet_5
+  - first:
+      213: -919344863524040321
+    second: broken-tablet_6
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +64,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -109,30 +127,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WindowsStoreApps
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: item-000 (4)_0
+      name: broken-tablet_0
       rect:
         serializedVersion: 2
-        x: 74
-        y: 16
-        width: 334
-        height: 476
+        x: 18
+        y: 288
+        width: 59
+        height: 97
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +146,140 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 40a95b437cde975e0800000000000000
-      internalID: -1911235127003473404
+      spriteID: 9a85bcc1e7b1cc0f0800000000000000
+      internalID: -1095470380894955351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: broken-tablet_1
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 351
+        width: 87
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 992c578c837b414e0800000000000000
+      internalID: -2011781679018556775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: broken-tablet_2
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 293
+        width: 29
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f00e2703baeac860800000000000000
+      internalID: 7551105779880558839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: broken-tablet_3
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 84
+        width: 358
+        height: 406
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9422c440692f0100800000000000000
+      internalID: 76325212135761053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: broken-tablet_4
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 242
+        width: 47
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e6d8172c6756f230800000000000000
+      internalID: 3672218668191241952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: broken-tablet_5
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 23
+        width: 109
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c0555640333ef8b0800000000000000
+      internalID: -5116595844214861623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: broken-tablet_6
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 23
+        width: 163
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f71d19fa7b4dd33f0800000000000000
+      internalID: -919344863524040321
       vertices: []
       indices: 
       edges: []
@@ -151,7 +288,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -161,7 +298,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      item-000 (4)_0: -1911235127003473404
+      broken-tablet_0: -1095470380894955351
+      broken-tablet_1: -2011781679018556775
+      broken-tablet_2: 7551105779880558839
+      broken-tablet_3: 76325212135761053
+      broken-tablet_4: 3672218668191241952
+      broken-tablet_5: -5116595844214861623
+      broken-tablet_6: -919344863524040321
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

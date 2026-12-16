@@ -114,3 +114,5 @@ ACT 2
 
 - Holy Water (+40 max health) 2000g
 -- Flavor Text: "It cannot save you, but it may delay the end."
+
+- Twinshell (+20 max health, +10 health recovery)
