@@ -70,7 +70,7 @@ public static class Items
                 shopAct: 1,
                 name: "Small health potion",
                 description: "A potion restoring about 200 ml of blood",
-                price: 50,
+                price: 20,
                 isComponent: true,
                 FinalRitualRequirement: false
                 ),
@@ -199,7 +199,7 @@ public static class Items
                 id: 17,
                 shopAct: 1,
                 name: "Small Cauldron",
-                description: "A cauldron capable of holding up to 1500ml of blood",
+                description: "A cauldron capable of holding up to 2000ml of blood",
                 price: 200,
                 isComponent: false,
                 FinalRitualRequirement: false
@@ -209,7 +209,7 @@ public static class Items
                 id: 18,
                 shopAct: 1,
                 name: "Curved Dagger",
-                description: "A curved chosen dagger, capable of drawing 150ml of blood per cut",
+                description: "A curved chosen dagger, giving you more blood per blood.",
                 price: 150,
                 isComponent: false,
                 FinalRitualRequirement: false
@@ -219,7 +219,7 @@ public static class Items
                 id: 19,
                 shopAct: 2,
                 name: "Medium Cauldron",
-                description: "A cauldron capable of holding up to 2000ml of blood",
+                description: "A cauldron capable of holding up to 3000ml of blood",
                 price: 400,
                 isComponent: false,
                 FinalRitualRequirement: false
@@ -229,7 +229,7 @@ public static class Items
                 id: 20,
                 shopAct: 2,
                 name: "Sacrificial Dagger",
-                description: "A chosen dagger with an impractical design, capable of drawing 200ml of blood per cut",
+                description: "A chosen dagger with an impractical design, giving their dark mages even more blood per blood.",
                 price: 400,
                 isComponent: false,
                 FinalRitualRequirement: false
@@ -239,7 +239,7 @@ public static class Items
                 id: 21,
                 shopAct: 2,
                 name: "Large Cauldron",
-                description: "A cauldron capable of holding up to 3000ml of blood",
+                description: "A cauldron capable of holding up to 4000ml of blood",
                 price: 800,
                 isComponent: false,
                 FinalRitualRequirement: false
@@ -259,7 +259,7 @@ public static class Items
                 id: 23,
                 shopAct: 3,
                 name: "Ornate Cauldron",
-                description: "A cauldron capable of holding up to 4000ml of blood",
+                description: "A cauldron capable of holding up to 5000ml of blood",
                 price: 2000,
                 isComponent: false,
                 FinalRitualRequirement: false
@@ -269,7 +269,7 @@ public static class Items
                 id: 24,
                 shopAct: 4,
                 name: "Bestowed Dagger",
-                description: "A dagger bestowed with power not of human nature, capable of drawing 400ml of blood per cut",
+                description: "A dagger bestowed with power not of human nature, giving the most buck for their blood.",
                 price: 2000,
                 isComponent: false,
                 FinalRitualRequirement: false
@@ -389,7 +389,7 @@ public static class Items
                 id: 36,
                 shopAct: 3,
                 name: "Mask of Contempt",
-                description: "You feel your empathy leaving you with it on",
+                description: "Sure, everyone will find you even more suspicious, but is that not a little price to pay for power?",
                 price: 1000,
                 isComponent: false,
                 FinalRitualRequirement: false

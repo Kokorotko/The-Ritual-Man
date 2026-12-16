@@ -162,9 +162,8 @@ public class BookManager : MonoBehaviour
         if (!hasAllRequiredItems) ingredientsText.color = Color.red;
         else ingredientsText.color = Color.white;
 
-            costText.text = "Blood: " + ritual.bloodRequirements.ToString() + " ml";
-        Debug.Log("CurrentBloodBook: " + logic.CurrentBloodValue);
-        if (logic.CurrentBloodValue < ritual.bloodRequirements)
+        costText.text = "Blood: " + ritual.bloodRequirements.ToString() + " ml";
+        if (logic.CurrentBloodValue < ritual.bloodRequirements - logic.bloodRitualBonus)
         {
             costText.color = Color.red;
             ritualButton.enabled = false;

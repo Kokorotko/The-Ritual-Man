@@ -3,12 +3,13 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 public class GamePlayLogic : MonoBehaviour
 {
 
     #region State Variables
-    const int QuestsPerDay = 3;
+    const int QuestsPerDay = 5;
 
     int gold;
     int maxBloodValue = 1000; //standard no upgrade
@@ -26,6 +27,7 @@ public class GamePlayLogic : MonoBehaviour
     bool questActive = true;
     int act = 0;
     int questsDone = 0;
+    public int bloodRitualBonus = 0;
 
     int sacrificeDamage = 10;
     float sacrificeMultiplier = 1;
@@ -237,30 +239,22 @@ public class GamePlayLogic : MonoBehaviour
         }
         UIManager.UpdateInventoryUI();
     }
-
     public void Sacrifice()
     {
         if (stopSacrifice || gameOver) return;
-
         int healthToSacrifice = sacrificeDamage;
-
-        if (specialSacrificeAvailable) //Sacrifices most health possible without dying or to fill up the cauldron
-        {
-            float bloodPerHealth = 10f * sacrificeMultiplier;
-            if (bloodPerHealth <= 0f) return;
-
-            int neededToFill = Mathf.CeilToInt((MaxBloodValue - CurrentBloodValue) / bloodPerHealth);
-            healthToSacrifice = Mathf.Min(neededToFill, CurrentHealthValue - 1);
-            if (healthToSacrifice <= 0) return;
-        }
-
         CurrentBloodValue += (int)(healthToSacrifice * 10 * sacrificeMultiplier);
         CurrentHealthValue -= healthToSacrifice;
     }
 
     public void MadeRitual(NameOfRitual ritualName)
     {
+        CurrentBloodValue -= Rituals.ReturnRitualByName(ritualName).bloodRequirements - bloodRitualBonus;        
         UIManager.UpdateInventoryUI();
+        if (ritualName == NameOfRitual.TheConversionOfBindingRune) //Not quest ritual
+        {
+            return;
+        }
         lastMadeRitual = ritualName;
         madeRitualForHuman = true;
     }
@@ -284,10 +278,8 @@ public class GamePlayLogic : MonoBehaviour
         PlayerPrefs.SetInt("CurrentBloodValue", CurrentBloodValue);
         PlayerPrefs.SetInt("Aligment", Aligment);
         PlayerPrefs.SetInt("Act", act);
-        if (PlayerPrefs.HasKey("BetterHealing")) CurrentHealthValue += 1000;
-        else CurrentHealthValue += 500;
         PlayerPrefs.SetInt("CurrentHealthValue", CurrentHealthValue);
-
+        CurrentHealthValue += MaxHealthValue/2; //heal 50hp every night
         PlayerPrefs.SetInt("SavedGame", 1);
         PlayerPrefs.Save();
         SceneManager.LoadScene("Shop");
@@ -295,7 +287,57 @@ public class GamePlayLogic : MonoBehaviour
 
     void LoadItems()
     {
-        if (PlayerPrefs.HasKey("MinorPotion")) MaxHealthValue = 150;
+        if (PlayerPrefs.HasKey("Small Cauldron")) MaxBloodValue = 2000;
+        if (PlayerPrefs.HasKey("Medium Cauldron")) MaxBloodValue = 3000;
+        if (PlayerPrefs.HasKey("Large Cauldron")) MaxBloodValue = 4000;
+        if (PlayerPrefs.HasKey("Ornate Cauldron")) MaxBloodValue = 5000;
+        if (PlayerPrefs.HasKey("Curved Dagger")) sacrificeMultiplier = 1.5f;
+        if (PlayerPrefs.HasKey("Sacrificial Dagger")) sacrificeMultiplier = 2f;
+        if (PlayerPrefs.HasKey("Bestowed Dagger")) sacrificeMultiplier = 2.5f;
+        if (PlayerPrefs.HasKey("Candelabra")) CurrentHealthValue += 10;
+        if (PlayerPrefs.HasKey("Tainted Ring"))
+        {
+            CurrentHealthValue += 5;
+            MaxHealthValue += 10;
+        }
+        if (PlayerPrefs.HasKey("Crystal Ball")) CurrentHealthValue += 10;
+        if (PlayerPrefs.HasKey("Encouraging Blood"))
+        {
+            CurrentHealthValue += 5;
+            MaxHealthValue += 10;
+        }
+        if (PlayerPrefs.HasKey("Strange stone tablet")) MaxHealthValue += 15;
+        if (PlayerPrefs.HasKey("Nightmare Catcher")) CurrentHealthValue += 15;
+        if (PlayerPrefs.HasKey("Liquid Heart")) MaxHealthValue += 50;
+        if (PlayerPrefs.HasKey("Strange stone sphere")) MaxHealthValue += 25;
+        if (PlayerPrefs.HasKey("Ritual Quill")) bloodRitualBonus += 150;
+        if (PlayerPrefs.HasKey("Mask of Contempt")) MaxHealthValue += 25;
+        if (PlayerPrefs.HasKey("Eye of Interites"))
+        {
+            MaxHealthValue += 15;
+            CurrentHealthValue += 10;
+            bloodRitualBonus += 150; 
+        }
+        if (PlayerPrefs.HasKey("Animal Skull"))
+        {
+            MaxHealthValue -= 10;
+            CurrentHealthValue += 15;
+        }
+        if (PlayerPrefs.HasKey("Fanged Skull"))
+        {
+            MaxHealthValue -= 20;
+            CurrentHealthValue += 20;
+        }
+        if (PlayerPrefs.HasKey("Tainted Chalice"))
+        {
+            MaxHealthValue += 15;
+            CurrentHealthValue += 5;
+        }
+        if (PlayerPrefs.HasKey("Holy Water"))
+        {
+            MaxHealthValue += 40;
+            Aligment += 5;
+        }
     }
 
     IEnumerator RunQuest(SingleQuest quest)

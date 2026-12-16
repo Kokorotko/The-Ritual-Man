@@ -77,6 +77,31 @@ public class Rituals : MonoBehaviour
     public static SingleRitual[] book4 = null;
     public static SingleRitual[] book5 = null;
 
+    public static SingleRitual ReturnRitualByName(NameOfRitual name)
+    {
+        foreach (SingleRitual ritual in book1)
+        {
+            if (ritual.type == name) return ritual;
+        }
+        foreach (SingleRitual ritual in book2)
+        {
+            if (ritual.type == name) return ritual;
+        }
+        foreach (SingleRitual ritual in book3)
+        {
+            if (ritual.type == name) return ritual;
+        }
+        foreach (SingleRitual ritual in book4)
+        {
+            if (ritual.type == name) return ritual;
+        }
+        foreach (SingleRitual ritual in book5)
+        {
+            if (ritual.type == name) return ritual;
+        }
+        return null;
+    }
+
     public static SingleRitual[] book1 = new SingleRitual[]
     {
     new SingleRitual(
