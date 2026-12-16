@@ -2,12 +2,15 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using static SoundEffectMananger;
 
 public class UIManager : MonoBehaviour
 {
-   [SerializeField] GameObject canvasUpper;
+    [SerializeField] private GameObject FadeEffect;
+    [SerializeField] private FadeEffect fadeEffect;
+    [SerializeField] GameObject canvasUpper;
    [SerializeField] GameObject canvas;
    [SerializeField] GameObject playerHealth;
     [SerializeField] GameObject book;
@@ -37,10 +40,16 @@ public class UIManager : MonoBehaviour
 
     string typeWriterText;
 
+
+    private void Awake()
+    {
+        FadeEffect.SetActive(true);
+    }
     void Start()
     {
         textBox.SetActive(false);
         BookSetup();
+        fadeEffect.FadeOut(1f);
     }
 
     public void TypeWriterSkip()
@@ -117,7 +126,14 @@ public class UIManager : MonoBehaviour
 
     public void GameOver()
     {
-        //
+        StartCoroutine(HeadingToGameOver());
+    }
+
+    private IEnumerator HeadingToGameOver()
+    {
+        fadeEffect.FadeIn(1f);
+        yield return new WaitForSeconds(1f);
+        SceneManager.LoadScene("Game Over");
     }
 
     public IEnumerator TypeWriter(string text)

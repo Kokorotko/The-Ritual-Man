@@ -109,8 +109,8 @@ public class BookManager : MonoBehaviour
         var ingredients = new StringBuilder();
         if (ritual.itemRequirements != null)
         {
-            foreach (SingleItem item in ritual.itemRequirements)
-                ingredients.AppendLine(item.ToString());   // append, don't overwrite
+            foreach (ItemRequirements itemreq in ritual.itemRequirements)
+                ingredients.AppendLine($"{itemreq.amount}x {itemreq.item.name}");   // append, don't overwrite
         }
         ingredientsText.text = "Ingredients: " + ingredients;
 

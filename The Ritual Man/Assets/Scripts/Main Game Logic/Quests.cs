@@ -77,7 +77,7 @@ public class Quests : MonoBehaviour
                 textQuestRejected: "",
                 alignmentBonus: 1,
                 alignmentSpecialBonus: 0
-            ),
+            );
 
         act1Quests = new SingleQuest[]
         {
@@ -196,7 +196,7 @@ public class Quests : MonoBehaviour
             new SingleQuest(
                 questName: "In a Hurry",
                 questAct: 1,
-                questDescription: "You, Mage! I need your help! I totally forgot about me and my wife's anniversary that's today. I need a gift and fast!"
+                questDescription: "You, Mage! I need your help! I totally forgot about me and my wife's anniversary that's today. I need a gift and fast!",
                 expectedRitual: new NameOfRitual[] { NameOfRitual.RitualOfSpring },
                 expectedAltRitual: new NameOfRitual[] { NameOfRitual.TheSummoningOfSmallCreature },
                 reward: 75,
@@ -228,7 +228,7 @@ public class Quests : MonoBehaviour
             new SingleQuest(
                 questName: "Prey",
                 questAct: 1,
-                questDescription: "M-Mage! You have to help me! There's some really bad folk after me just because I missed a few payments. I'll give you all I have on me, so just do something, please!"
+                questDescription: "M-Mage! You have to help me! There's some really bad folk after me just because I missed a few payments. I'll give you all I have on me, so just do something, please!",
                 expectedRitual: new NameOfRitual[] { NameOfRitual.TheRitualOfMinorVitality },
                 expectedAltRitual: new NameOfRitual[] { NameOfRitual.RitualOfYoungPresence },
                 reward: 60,
@@ -244,7 +244,7 @@ public class Quests : MonoBehaviour
             new SingleQuest(
                 questName: "Truly a Saint",
                 questAct: 1,
-                questDescription: "Oh, my saviour! It appears I am not long for this world for I have fallen ill to the plague, but I do not wish to die yet... Please, save my soul."
+                questDescription: "Oh, my saviour! It appears I am not long for this world for I have fallen ill to the plague, but I do not wish to die yet... Please, save my soul.",
                 expectedRitual: new NameOfRitual[] { NameOfRitual.TheRitualOfMinorVitality },
                 expectedAltRitual: new NameOfRitual[] { NameOfRitual.RitualOfCleansing },
                 reward: 40,

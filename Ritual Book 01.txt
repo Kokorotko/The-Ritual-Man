@@ -17,17 +17,17 @@ Flavor Text: "Carve a stone with the chosen dagger. Bring drops of your own bloo
 The Ritual of Minor Vitality
 Description: Gives a person a small vitality boost, letting them take more hits and be faster
 Needs: 800ml, small binding rune
-Flavor Text: "Surround the blessed stone in your own blood and mutter these words to the fallen: Tibi donum offero pro potestate. They shall offer a portion of their power for this sacrifice if all is done well."
+Flavor Text: "Surround the blessed stone in your own blood and mutter these words to the fallen: Tibi donum offero pro potestate. They shall offer a portion of their power for this sacrifice if all is done well. One will find their strength and speed heightened for a time."
 
 Ritual of Spring
 Description: Grows a random flower on a soil or instantly grows a flower from its seed
 Needs: 250ml
-Flavor Text: "Drip blood, drawn by the chosen dagger, upon the soil or seed while chanting these words: Adveniat ver mature."
+Flavor Text: "Drip blood, drawn by the chosen dagger, upon the soil or seed while chanting these words: Adveniat ver mature. A flower shall bloom shortly."
 
 Ritual of Minor Healing
 Description: Heals a chosen person, stopping small bleeding and heals small wounds
 Needs: 700ml, small binding rune
-Flavor Text: "Cut yourself with the chosen dagger and pour blood over the ritualistic stone while watching the intended target for this ritual. Mutter these words without a pause: Carnem cutemque refice."
+Flavor Text: "Cut yourself with the chosen dagger and pour blood over the ritualistic stone while watching the intended target for this ritual. Mutter these words without a pause: Carnem cutemque refice. Target shall find their minor wounds mending before your eyes."
 
 Ritual of Alignment
 Description: Detects target's alignment and lights a candle with colour based on their alignment (good == blue, bad == red, no flame == neutral) 
@@ -36,7 +36,7 @@ Flavor Text: "Be sure to prepare a nearby suitable light source before starting 
 
 Conversion of Mind
 Description: Can make target change their minds about last spoken thing. Works only on easily susceptible targets
-Needs: 1800ml, small binding rune
+Needs: 1500ml, small binding rune
 Flavor Text: "To convince another of your truth requires a sufficient sacrifice in blood and the weakness of their psyche. Know that your truth may still be exposed to be naught but lies."
 
 Detection of Poison
@@ -47,17 +47,17 @@ Flavor Text: "If you wish to determine the poisonous nature of an object or liqu
 Detection of Curse
 Description: Can detect if an item is cursed. Cannot detect what kind of curse.
 Needs: 600ml
-Flavor Text: "Determining the presence of a curse is a simple matter, as long as a sufficient blood price is paid. Draw the following symbol in blood from your chosen dagger and place the item of inquiry, wrapped in white cloth, in the center. Speak the words Revela mihi daemones intus clearly and in confidence. Be sure that no mistake is in your symbol, lest you wish for a swift end to your life.
+Flavor Text: "Determining the presence of a curse is a simple matter, as long as a sufficient blood price is paid. Draw the following symbol in blood from your chosen dagger and place the item of inquiry, wrapped in white cloth, in the center. Speak the words Revela mihi daemones intus clearly and in confidence. Be sure that no mistake is in your symbol, lest you wish for a swift end to your life."
 
 Ritual of Cleansing
 Description: Will cleanse food or water of their poison or poisonous effects. Works on small and medium lethality poisons
-Needs: 700ml
+Needs: 700ml, candle
 Flavor Text: "Were you to be presented with poison, whether hidden inside or revealing itself, place the well of venom in the center of the blood-soaked symbol drawn by the chosen dagger and watch it be burned away... Have no fear, for only the venom shall be taken."
 
 Ritual of Itching Curse
 Description: Causes target distracting itch on their skin
 Needs: 400ml, lock of hair
-Flavor Text: "If one wishes to prankst another, place the victim's hair in the following symbol and chant the words: Vermis sub cute at least three times. Laughing maniacally during this ritual helps its effect.
+Flavor Text: "If one wishes to prankst another, place the victim's hair in the following symbol and chant the words: Vermis sub cute at least three times. Laughing maniacally during this ritual helps its effect."
 
 Ritual of Young Presence
 Description: Causes target to appear younger for a day, does not work on kids
@@ -66,11 +66,11 @@ Flavor Text: "To borrow the youth from those departed, merely drench the blessed
 
 Ritual of Minor Protection
 Description: Grants a target weak shield for a day. Shield can absorb smaller damage and stop even low velocity arrows
-Needs: 800ml
+Needs: 700ml, 2 candles
 Flavor Text: "Pay a price in blood and wield the shield of the Gods for a day... Speak clearly the words Protege eos ab iniuria and touch the one who shall be bestowed this protection."
 
 Ritual of Minor Darkness
-Description: Target creature's vision becomes temporarily impaired for a day, making them see only 10m at most. Looks like a thick fog for the target
+Description: Target creature's vision becomes temporarily impaired for a day, making them see only 10m at most. Looks like a thick fog for the target, candle
 Needs: 700ml, 2 small binding runes, lock of hair
 Flavor Text: "Place the hair of the victim betwixt the two blessed stones. Soak both stones equally in blood from your chosen dagger and watch carefully. If the hair withers away, the victim's vision shall become clouded as per your wishes."
 

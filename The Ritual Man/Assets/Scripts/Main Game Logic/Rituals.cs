@@ -1,6 +1,19 @@
+using JetBrains.Annotations;
 using System.Diagnostics;
 using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
+
+public class ItemRequirements
+{
+    public SingleItem item;
+    public int amount;
+
+    public ItemRequirements(SingleItem item, int amount)
+    {
+        this.item = item;
+        this.amount = amount;
+    }
+}
 
 public class SingleRitual
 {
@@ -9,10 +22,10 @@ public class SingleRitual
     public int book;
     public string description;
     public int bloodRequirements;
-    public SingleItem[] itemRequirements;
+    public ItemRequirements[] itemRequirements;
     public int sprite;
 
-    public SingleRitual(NameOfRitual type, string name, int book, string description, int bloodRequirements, SingleItem[] itemRequirements, int sprite)
+    public SingleRitual(NameOfRitual type, string name, int book, string description, int bloodRequirements, ItemRequirements[] itemRequirements, int sprite)
     {
         this.type = type;
         this.name = name;
@@ -47,6 +60,7 @@ public class Rituals : MonoBehaviour
 {
      public SingleRitual[] ReturnBook(int book)
     {
+
         switch (book)
         {
             case 1: return book1;
@@ -69,136 +83,136 @@ public class Rituals : MonoBehaviour
         type: NameOfRitual.TheSummoningOfSmallCreature,
         name: "The Summoning of Small Creature",
         book: 1,
-        description: "TODO",
-        bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { },
-        sprite: 000
+        description: "Bring forth a creature of a size no more than a feline. Mind that carelessness in one's choice of runic symbols may end in failure or an unsatisfactory result.",
+        bloodRequirements: 500,
+        itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(3), 1) },
+        sprite: 017
     ),
     new SingleRitual(
         type: NameOfRitual.TheConversionOfBindingRune,
         name: "The Conversion of Binding Rune",
         book: 1,
-        description: "TODO",
-        bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { },
-        sprite: 000
+        description: "Carve a stone with the chosen dagger. Bring drops of your own blood to the point of boiling and immediately pour over the prepared stone.",
+        bloodRequirements: 250,
+        itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(2), 1) },
+        sprite: 010
     ),
     new SingleRitual(
         type: NameOfRitual.TheRitualOfMorningCoffee,
         name: "The Ritual of Morning Coffee",
         book: 1,
-        description: "TODO",
-        bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { },
-        sprite: 000
+        description: "Place victims blood into the cup, say \"Pro coffeo matutino moriamur.\"",
+        bloodRequirements: 200,
+        itemRequirements: new ItemRequirements[] { },
+        sprite: 021
     ),
     new SingleRitual(
         type: NameOfRitual.TheRitualOfMinorVitality,
         name: "The Ritual of Minor Vitality",
         book: 1,
-        description: "TODO",
-        bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { },
-        sprite: 000
+        description: "Surround the blessed stone in your own blood and mutter these words to the fallen: Tibi donum offero pro potestate. They shall offer a portion of their power for this sacrifice if all is done well. One will find their strength and speed heightened for a time.",
+        bloodRequirements: 800,
+        itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(3), 1) },
+        sprite: 006
     ),
     new SingleRitual(
         type: NameOfRitual.RitualOfSpring,
         name: "Ritual of Spring",
         book: 1,
-        description: "TODO",
-        bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { },
-        sprite: 000
+        description: "Drip blood, drawn by the chosen dagger, upon the soil or seed while chanting these words: Adveniat ver mature. A flower shall bloom shortly.",
+        bloodRequirements: 250,
+        itemRequirements: new ItemRequirements[] { },
+        sprite: 016
     ),
     new SingleRitual(
         type: NameOfRitual.RitualOfMinorHealing,
         name: "Ritual of Minor Healing",
         book: 1,
-        description: "TODO",
-        bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { },
-        sprite: 000
+        description: "Cut yourself with the chosen dagger and pour blood over the ritualistic stone while watching the intended target for this ritual. Mutter these words without a pause: Carnem cutemque refice. Target shall find their minor wounds mending before your eyes.",
+        bloodRequirements: 700,
+        itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(3), 1) },
+        sprite: 022
     ),
     new SingleRitual(
         type: NameOfRitual.RitualOfAlignment,
         name: "Ritual of Alignment",
         book: 1,
-        description: "TODO",
-        bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { },
-        sprite: 000
+        description: "Be sure to prepare a nearby suitable light source before starting this ritual. Fill a cauldron with water and drip blood drawn by the chosen dagger into it. Mix slowly while muttering the words: Me ipsum videre volo. The light shall allow you to gaze upon your inner self, but do not look for too long.",
+        bloodRequirements: 200,
+        itemRequirements: new ItemRequirements[] { },
+        sprite: 018
     ),
     new SingleRitual(
         type: NameOfRitual.ConversionOfMind,
         name: "Conversion of Mind",
         book: 1,
-        description: "TODO",
-        bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { },
-        sprite: 000
+        description: "To convince another of your truth requires a sufficient sacrifice in blood and the weakness of their psyche. Know that your truth may still be exposed to be naught but lies.",
+        bloodRequirements: 1500,
+        itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(3), 1) },
+        sprite: 025
     ),
     new SingleRitual(
         type: NameOfRitual.DetectionOfMinorPoison,
         name: "Detection of Minor Poison",
         book: 1,
-        description: "TODO",
-        bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { },
-        sprite: 000
+        description: "If you wish to determine the poisonous nature of an object or liquid without the need of a willing volunteer, draw the following symbol in blood from your chosen dagger and place the item of inquiry in the center. Mutter the words Revela mihi ratum venenosum and await a response.",
+        bloodRequirements: 500,
+        itemRequirements: new ItemRequirements[] { },
+        sprite: 027
     ),
     new SingleRitual(
         type: NameOfRitual.DetectionOfCurse,
         name: "Detection of Curse",
         book: 1,
-        description: "TODO",
-        bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { },
-        sprite: 000
+        description: "Determining the presence of a curse is a simple matter, as long as a sufficient blood price is paid. Draw the following symbol in blood from your chosen dagger and place the item of inquiry, wrapped in white cloth, in the center. Speak the words Revela mihi daemones intus clearly and in confidence. Be sure that no mistake is in your symbol, lest you wish for a swift end to your life.",
+        bloodRequirements: 600,
+        itemRequirements: new ItemRequirements[] { },
+        sprite: 008
     ),
     new SingleRitual(
         type: NameOfRitual.RitualOfCleansing,
         name: "Ritual of Cleansing",
         book: 1,
-        description: "TODO",
-        bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { },
-        sprite: 000
+        description: "Were you to be presented with poison, whether hidden inside or revealing itself, place the well of venom in the center of the blood-soaked symbol drawn by the chosen dagger and watch it be burned away... Have no fear, for only the venom shall be taken.",
+        bloodRequirements: 700,
+        itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(1), 1) },
+        sprite: 028
     ),
     new SingleRitual(
         type: NameOfRitual.RitualOfItchingCurse,
         name: "Ritual of Itching Curse",
         book: 1,
-        description: "TODO",
-        bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { },
-        sprite: 000
+        description: "If one wishes to prankst another, place the victim's hair in the following symbol and chant the words: Vermis sub cute at least three times. Laughing maniacally during this ritual helps its effect.",
+        bloodRequirements: 400,
+        itemRequirements: new ItemRequirements[] { },
+        sprite: 029
     ),
     new SingleRitual(
         type: NameOfRitual.RitualOfYoungPresence,
         name: "Ritual of Young Presence",
         book: 1,
-        description: "TODO",
-        bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { },
-        sprite: 000
+        description: "To borrow the youth from those departed, merely drench the blessed stone in your own blood, gaze upon the target whose youth is to be restored and say the words Iterum iuvenescas... Do beware, for such only lasts a day.",
+        bloodRequirements: 600,
+        itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(3), 1) },
+        sprite: 030
     ),
     new SingleRitual(
         type: NameOfRitual.RitualOfMinorProtection,
         name: "Ritual of Minor Protection",
         book: 1,
-        description: "TODO",
-        bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { },
-        sprite: 000
+        description: "Pay a price in blood and wield the shield of the Gods for a day... Speak clearly the words Protege eos ab iniuria and touch the one who shall be bestowed this protection.",
+        bloodRequirements: 700,
+        itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(1), 2)},
+        sprite: 026
     ),
     new SingleRitual(
         type: NameOfRitual.RitualOfMinorDarkness,
         name: "Ritual of Minor Darkness",
         book: 1,
-        description: "TODO",
-        bloodRequirements: 1,
-        itemRequirements: new SingleItem[] { },
-        sprite: 000
+        description: "Place the hair of the victim betwixt the two blessed stones. Soak both stones equally in blood from your chosen dagger and watch carefully. If the hair withers away, the victim's vision shall become clouded as per your wishes.",
+        bloodRequirements: 700,
+        itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(3), 2) },
+        sprite: 031
     ),
     };
 }

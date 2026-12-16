@@ -317,7 +317,7 @@ public class GamePlayLogic : MonoBehaviour
         declineButton.SetActive(false); //tutorial
         yield return UIManager.TypeWriter(quest.ReturnTextQuestCompleted());
         Gold += quest.ReturnReward();
-        Aligment += quest.ReturnAlingmentBonus();
+        Aligment += quest.ReturnAlignmentBonus();
 
         UIManager.HumanWalk(false);
         yield return new WaitForSeconds(1.0f);

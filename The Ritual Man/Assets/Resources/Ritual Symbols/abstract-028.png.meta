@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b499cb5e4eea5b64ca5e68fa20da4127
+guid: 2fc7b915f54a9f94fa436ef62fe80181
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 9018142840877891711
-    second: abstract-116_0
+      213: -4016473352204953663
+    second: abstract-096_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -109,24 +109,11 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WindowsStoreApps
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: abstract-116_0
+      name: abstract-096_0
       rect:
         serializedVersion: 2
         x: 20
@@ -141,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f7042443221e62d70800000000000000
-      internalID: 9018142840877891711
+      spriteID: 1c7500034ce9248c0800000000000000
+      internalID: -4016473352204953663
       vertices: []
       indices: 
       edges: []
@@ -151,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -161,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      abstract-116_0: 9018142840877891711
+      abstract-096_0: -4016473352204953663
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

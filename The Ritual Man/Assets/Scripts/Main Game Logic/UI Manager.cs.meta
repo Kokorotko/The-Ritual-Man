@@ -1,2 +1,27 @@
 fileFormatVersion: 2
 guid: 5595172c4fae06745967db1d6dd52fd8
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - FadeEffect: {instanceID: 0}
+  - fadeEffect: {instanceID: 0}
+  - canvasUpper: {instanceID: 0}
+  - canvas: {instanceID: 0}
+  - playerHealth: {instanceID: 0}
+  - book: {instanceID: 0}
+  - animator: {instanceID: 0}
+  - soundEffectMananger: {instanceID: 0}
+  - textBox: {instanceID: 0}
+  - textBoxText: {instanceID: 0}
+  - optionsMenu: {instanceID: 0}
+  - healthSlider: {instanceID: 0}
+  - cauldronValue: {instanceID: 0}
+  - healthValue: {instanceID: 0}
+  - goldValue: {instanceID: 0}
+  - dayValue: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

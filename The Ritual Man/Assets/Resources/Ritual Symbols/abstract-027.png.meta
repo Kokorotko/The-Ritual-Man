@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 09dff6cc812ffbd4fa8af3334058841d
+guid: 91a8a88131083af4e96ea3be756e1956
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8558471666791140528
-    second: abstract-061_0
+      213: 6694014447864259431
+    second: abstract-033_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -109,24 +109,11 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WindowsStoreApps
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: abstract-061_0
+      name: abstract-033_0
       rect:
         serializedVersion: 2
         x: 20
@@ -141,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0bcc45fd2acc5c670800000000000000
-      internalID: 8558471666791140528
+      spriteID: 76328468caae5ec50800000000000000
+      internalID: 6694014447864259431
       vertices: []
       indices: 
       edges: []
@@ -151,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -161,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      abstract-061_0: 8558471666791140528
+      abstract-033_0: 6694014447864259431
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
