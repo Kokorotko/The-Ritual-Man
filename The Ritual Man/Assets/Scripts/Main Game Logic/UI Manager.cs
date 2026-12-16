@@ -167,7 +167,6 @@ public class UIManager : MonoBehaviour
         }
         stopTypeWriter = false;
         soundEffectMananger.TextWritingSFX(false);
-        yield return new WaitForSeconds(1f);
     }
 
     public void TurnOffTextBox()

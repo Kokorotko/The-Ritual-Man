@@ -72,6 +72,7 @@ public class ShopManager : MonoBehaviour
         if (GoldValue < item.price) return;
         soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.BuyItem, true);
         PlayerPrefs.SetInt(item.name, PlayerPrefs.GetInt(item.name, 0) + 1);
+        PlayerPrefs.Save();
         GoldValue -= item.price;
         UpdateShopItems();
         UIUpdate();

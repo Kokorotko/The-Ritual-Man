@@ -46,6 +46,9 @@ public class SingleQuest
     public string ReturnTextQuestCompleted() { return textQuestCompleted; }
     public string ReturnTextQuestSpecial() { return textQuestSpecial; }
     public int ReturnAlignmentBonus() { return alignmentBonus; }
+    public int ReturnAlignmentSpecialBonus() { return alignmentSpecialBonus; }
+    public string ReturnQuestFailed() { return textQuestFailed; }
+    public string ReturnTextQuestRejected() {return textQuestRejected; }
 
 };
 
