@@ -15,7 +15,7 @@ public class UIManager : MonoBehaviour
    [SerializeField] GameObject playerHealth;
     [SerializeField] GameObject book;
 
-    [SerializeField] Button[] bookButton;
+    [SerializeField] GameObject[] books;
     [SerializeField] Animator animator;
     [SerializeField] SoundEffectMananger soundEffectMananger;
     [SerializeField] GameObject textBox;
@@ -28,6 +28,8 @@ public class UIManager : MonoBehaviour
     [SerializeField] TMP_Text healthValue;
     [SerializeField] TMP_Text goldValue;
     [SerializeField] TMP_Text dayValue;
+    [SerializeField] TMP_Text inventoryText;
+    [SerializeField] TMP_Text inventoryPassive;
 
     GameObject audioSource;
     AudioSource audioClick;
@@ -113,15 +115,21 @@ public class UIManager : MonoBehaviour
 
     public void BookSetup()
     {
-        foreach(var temp in bookButton) //reset
+        foreach(var temp in books) //reset
         {
-            temp.enabled = false;
+            temp.SetActive(false);
         }
-        bookButton[0].enabled = true;
-        if (PlayerPrefs.HasKey("Book2")) bookButton[1].enabled = true;
-        if (PlayerPrefs.HasKey("Book3")) bookButton[2].enabled = true;
-        if (PlayerPrefs.HasKey("Book4")) bookButton[3].enabled = true;
-        if (PlayerPrefs.HasKey("Book5")) bookButton[4].enabled = true;
+        books[0].SetActive(true);
+        if (PlayerPrefs.HasKey("Book2")) books[1].SetActive(true);
+        if (PlayerPrefs.HasKey("Book3")) books[2].SetActive(true);
+        if (PlayerPrefs.HasKey("Book4")) books[3].SetActive(true);
+        if (PlayerPrefs.HasKey("Book5")) books[4].SetActive(true);
+    }
+
+    public void UpdateInventoryUI()
+    {
+        inventoryText.text = InventoryManager.ReadInventory();
+        inventoryPassive.text = InventoryManager.ReadInventoryPassiveItems();
     }
 
     public void GameOver()

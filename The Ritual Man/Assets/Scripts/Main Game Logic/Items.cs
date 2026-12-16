@@ -185,7 +185,7 @@ public static class Items
                 price: 500,
                 isComponent: true,
                 FinalRitualRequirement: false
-                )
+                ),
 
             new SingleItem(
                 id: 17,

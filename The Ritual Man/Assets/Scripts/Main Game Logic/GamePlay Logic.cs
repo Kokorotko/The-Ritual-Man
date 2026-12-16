@@ -8,7 +8,7 @@ public class GamePlayLogic : MonoBehaviour
 {
 
     #region State Variables
-    const int QuestsPerDay = 5;
+    const int QuestsPerDay = 3;
 
     int gold;
     int maxBloodValue = 1000; //standard no upgrade
@@ -68,7 +68,7 @@ public class GamePlayLogic : MonoBehaviour
         }
     }
 
-    int CurrentBloodValue
+    public int CurrentBloodValue
     {
         get { return currentBloodValue; }
         set
@@ -98,7 +98,6 @@ public class GamePlayLogic : MonoBehaviour
             value = Mathf.Clamp(value, 0, MaxHealthValue);
             currentHealthValue = value;
             UIManager.UpdateHealth(currentHealthValue, MaxHealthValue);
-            Debug.Log("Current HP: " + currentHealthValue);
 
             if (value == 0 && !gameOver)
             {
@@ -106,6 +105,12 @@ public class GamePlayLogic : MonoBehaviour
                 UIManager.GameOver();
             }
         }
+    }
+
+    public bool StopSacrifice
+    {
+        get { return stopSacrifice; }
+        set { stopSacrifice = value; }
     }
 
     int MaxHealthValue
@@ -230,6 +235,7 @@ public class GamePlayLogic : MonoBehaviour
         {
             questActive = false;
         }
+        UIManager.UpdateInventoryUI();
     }
 
     public void Sacrifice()
@@ -252,10 +258,10 @@ public class GamePlayLogic : MonoBehaviour
         CurrentHealthValue -= healthToSacrifice;
     }
 
-    public void MadeRitual()
+    public void MadeRitual(NameOfRitual ritualName)
     {
-        //Change the ritual to the actuall ritual made
-        lastMadeRitual = NameOfRitual.RitualOfSpring;
+        UIManager.UpdateInventoryUI();
+        lastMadeRitual = ritualName;
         madeRitualForHuman = true;
     }
 

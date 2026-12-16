@@ -1,6 +1,7 @@
 using System.Text;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class BookManager : MonoBehaviour
@@ -11,6 +12,10 @@ public class BookManager : MonoBehaviour
     [SerializeField] Button prevButton;
     [SerializeField] Button leftButton;
     [SerializeField] Button rightButton;
+
+    [SerializeField] Button leftRitualButton;
+    [SerializeField] Button rightRitualButton;
+    [SerializeField] GamePlayLogic logic;
 
     //page right
     [SerializeField] Image imageRight;
@@ -40,13 +45,35 @@ public class BookManager : MonoBehaviour
         }
     }
 
-    // One "page" here is a spread of two rituals (left + right).
+    // One "page" here is a spread of two rituals (left + right)
     int PageCount => allRitualsForBook == null ? 0 : (allRitualsForBook.Length + 1) / 2;
 
     public void AddRitual(SingleRitual[] allRitualsForBook)
     {
         this.allRitualsForBook = allRitualsForBook;
         UpdatePage(0);
+    }
+
+    public void RitualClickedLeft()
+    {
+        if (logic == null)
+        {
+            Debug.Log("GamePlayLogic not set in BookManager");
+            return;
+        }
+        logic.MadeRitual(allRitualsForBook[CurrentPage*2].type);
+        this.gameObject.SetActive(false);
+    }
+
+    public void RitualClickedRight()
+    {
+        if (logic == null)
+        {
+            Debug.Log("GamePlayLogic not set in BookManager");
+            return;
+        }
+        logic.MadeRitual(allRitualsForBook[CurrentPage * 2+1].type);
+        this.gameObject.SetActive(false);
     }
 
     public void NextPage()
@@ -63,7 +90,7 @@ public class BookManager : MonoBehaviour
 
     static Sprite LoadSprite(int id)
     {
-        string path = "Ritual Symbols/abstract-" + id.ToString("000");   // -> "Ritual Symbols/abstract-001"
+        string path = "Ritual Symbols/abstract-" + id.ToString("000");   // "Ritual Symbols/abstract-001"
         Sprite s = Resources.Load<Sprite>(path);
         if (s == null) Debug.LogWarning("Sprite not found: " + path);
         return s;
@@ -81,7 +108,7 @@ public class BookManager : MonoBehaviour
 
         //left
         ShowRitual(allRitualsForBook[leftIndex], imageLeft, ritualNameLeft, ingredientsLeft,
-                   costLeft, flavourTextLeft, pageLeft, leftIndex);
+                   costLeft, flavourTextLeft, pageLeft, leftRitualButton, leftIndex);
 
         //right (missing when the book has an odd number of rituals)
         bool hasRight = rightIndex < allRitualsForBook.Length && allRitualsForBook[rightIndex] != null;
@@ -89,7 +116,7 @@ public class BookManager : MonoBehaviour
         if (hasRight)
         {
             ShowRitual(allRitualsForBook[rightIndex], imageRight, ritualNameRight, ingredientsRight,
-                       costRight, flavourTextRight, pageRight, rightIndex);
+                       costRight, flavourTextRight, pageRight,rightRitualButton, rightIndex);
         }
 
         // Buttons always follow the current page, so they can't get out of sync.
@@ -97,24 +124,55 @@ public class BookManager : MonoBehaviour
         nextButton.gameObject.SetActive(page < PageCount - 1);
     }
 
+    private void OnEnable()
+    {
+        logic.StopSacrifice = true;
+        UpdatePage(0);
+    }
+
+    private void OnDisable()
+    {
+        logic.StopSacrifice = false;
+    }
+
     void ShowRitual(SingleRitual ritual, Image image, TMP_Text nameText, TMP_Text ingredientsText,
-                    TMP_Text costText, TMP_Text flavourText, TMP_Text pageText, int pageNumber)
+                    TMP_Text costText, TMP_Text flavourText, TMP_Text pageText, Button ritualButton, int pageNumber)
     {
         Sprite sprite = LoadSprite(ritual.sprite);
         image.sprite = sprite;
         image.enabled = sprite != null;     // no white box when the sprite is missing
+        ritualButton.enabled = true;
 
         nameText.text = ritual.name;
 
         var ingredients = new StringBuilder();
+        bool hasAllRequiredItems = true;
         if (ritual.itemRequirements != null)
         {
             foreach (ItemRequirements itemreq in ritual.itemRequirements)
+            {
+                if (!InventoryManager.CheckIfItemInInventory(itemreq))
+                {
+                    hasAllRequiredItems = false;
+                }
                 ingredients.AppendLine($"{itemreq.amount}x {itemreq.item.name}");   // append, don't overwrite
+            }
         }
         ingredientsText.text = "Ingredients: " + ingredients;
+        if (!hasAllRequiredItems) ingredientsText.color = Color.red;
+        else ingredientsText.color = Color.white;
 
-        costText.text = "Blood: " + ritual.bloodRequirements.ToString() + " ml";
+            costText.text = "Blood: " + ritual.bloodRequirements.ToString() + " ml";
+        Debug.Log("CurrentBloodBook: " + logic.CurrentBloodValue);
+        if (logic.CurrentBloodValue < ritual.bloodRequirements)
+        {
+            costText.color = Color.red;
+            ritualButton.enabled = false;
+        }
+        else
+        {
+            costText.color = Color.white;
+        }
         flavourText.text = ritual.description;
         pageText.text = (pageNumber+1).ToString();      // add +1 here for 1-based page numbers
     }

@@ -1,0 +1,49 @@
+using System;
+using UnityEngine;
+
+public static class InventoryManager
+{
+   public static void AddItemToInventory(SingleItem item)
+    {
+        PlayerPrefs.SetInt(item.name, PlayerPrefs.GetInt(item.name, 0) + 1);
+    }
+
+    public static bool CheckIfItemInInventory(ItemRequirements item)
+    {
+        int temp = PlayerPrefs.GetInt(item.item.name, 0);
+        if (temp >= item.amount)
+        {
+            PlayerPrefs.SetInt(item.item.name, temp - item.amount);
+            return true;
+        }
+        return false;
+    }
+
+    public static string ReadInventory()
+    {
+        SingleItem[] all = Items.allItems;
+        string temp = "";
+        foreach (SingleItem item in all)
+        {
+            if (!item.isComponent) break;
+            int count = PlayerPrefs.GetInt(item.name, 0);
+            if (count == 0) break;
+            temp += item.name + " " + count.ToString() + "x" + Environment.NewLine;
+        }       
+        return temp;
+    }
+
+    public static string ReadInventoryPassiveItems()
+    {
+        SingleItem[] all = Items.allItems;
+        string temp = "";
+        foreach (SingleItem item in all)
+        {
+            if (item.isComponent) break;
+            int count = PlayerPrefs.GetInt(item.name, 0);
+            if (count == 0) break;
+            temp += item.name + Environment.NewLine;
+        }
+        return temp;
+    }
+}
