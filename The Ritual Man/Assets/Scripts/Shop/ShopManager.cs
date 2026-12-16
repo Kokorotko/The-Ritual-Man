@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,7 +5,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using static UnityEditor.Progress;
 
 public class ShopManager : MonoBehaviour
 {
@@ -29,7 +27,8 @@ public class ShopManager : MonoBehaviour
     int goldValue;
     int dayValue;
 
-    bool typeWriterWriting = false;
+    int typeWriterId;
+    bool leaving;
 
     public int GoldValue
     {
@@ -52,14 +51,26 @@ public class ShopManager : MonoBehaviour
     }
     [SerializeField] Button returnButton;
 
+    void Awake()
+    {
+        if (returnButton == null) return;
+        Canvas returnCanvas = returnButton.GetComponent<Canvas>();
+        if (returnCanvas != null && returnCanvas.GetComponent<GraphicRaycaster>() == null)
+        {
+            returnCanvas.gameObject.AddComponent<GraphicRaycaster>();
+        }
+    }
+
     public void SaveDayButton()
     {
+        if (leaving) return;
+        leaving = true;
         StartCoroutine(SaveDay());
     }
 
     IEnumerator SaveDay()
     {
-        PlayerPrefs.SetInt("Day", DayValue++);
+        PlayerPrefs.SetInt("Day", DayValue);
         PlayerPrefs.SetInt("Gold", GoldValue);
         PlayerPrefs.Save();
         fade.FadeIn(1f);
@@ -71,9 +82,25 @@ public class ShopManager : MonoBehaviour
     {
         if (GoldValue < item.price) return;
         soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.BuyItem, true);
-        PlayerPrefs.SetInt(item.name, PlayerPrefs.GetInt(item.name, 0) + 1);
-        PlayerPrefs.Save();
         GoldValue -= item.price;
+        PlayerPrefs.SetInt(item.name, PlayerPrefs.GetInt(item.name, 0) + 1);
+        PlayerPrefs.SetInt("Gold", GoldValue);
+        if (item.name == "Small Cauldron")
+        {
+            int temp = PlayerPrefs.GetInt("Act", 0);
+            if (temp <= 1) PlayerPrefs.SetInt("Act", 2);
+        }
+        if (item.name == "Of Beginnings and Ends")
+        {
+            int temp = PlayerPrefs.GetInt("Act", 0);
+            if (temp <= 2) PlayerPrefs.SetInt("Act", 3);
+        }
+        if (item.name == "Drop of Demonic Blood")
+        {
+            int temp = PlayerPrefs.GetInt("Act", 0);
+            if (temp <= 3) PlayerPrefs.SetInt("Act", 4);
+        }
+        PlayerPrefs.Save();
         UpdateShopItems();
         UIUpdate();
         ShopKeeperTalk(true);
@@ -88,6 +115,7 @@ public class ShopManager : MonoBehaviour
         foreach (SingleItem item in Items.allItems)
         {
             if (item.shopAct > act) continue;
+            if (item.price == 0) continue;
             if (!item.isComponent && CheckPassiveItemIfAlreadyOwned(item)) continue; // passive items: only once
             items.Add(item);
         }
@@ -146,8 +174,10 @@ public class ShopManager : MonoBehaviour
             StartCoroutine(TypeWriter("Thank you for your purchase my mysterious friend."));
             return;
         }
-        if (DayValue == 1)
+        if (!PlayerPrefs.HasKey("ShopVisited"))
         {
+            PlayerPrefs.SetInt("ShopVisited", 1);
+            PlayerPrefs.Save();
             StartCoroutine(TypeWriter("Ahh welcome new face. My name is Morgreemer. Yes that is my actuall name. What brings you here? Choose what you want, no questions asked."));
             return;
         }
@@ -163,28 +193,21 @@ public class ShopManager : MonoBehaviour
 
     public IEnumerator TypeWriter(string text)
     {
-        if (typeWriterWriting)
-        {
-            stopTypeWriter = true;
-            yield return new WaitForSeconds(0.1f);
-        }
-        typeWriterWriting = true;
+        int id = ++typeWriterId;
+        stopTypeWriter = false;
         typeWriterText = text;
         textBoxText.text = "";
         textBox.SetActive(true);
         soundEffectMananger.TextWritingSFX(true);
         foreach (char c in text)
         {
-            if (stopTypeWriter)
-            {
-                break;
-            }
+            if (stopTypeWriter || id != typeWriterId) break;
             textBoxText.text += c;
             yield return new WaitForSeconds(0.05f);
         }
+        if (id != typeWriterId) yield break;
         stopTypeWriter = false;
         soundEffectMananger.TextWritingSFX(false);
-        typeWriterWriting=false;
     }
 
     public void TurnOffTextBox()

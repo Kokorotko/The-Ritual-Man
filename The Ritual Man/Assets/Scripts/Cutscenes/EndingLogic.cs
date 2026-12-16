@@ -24,9 +24,14 @@ public class EndingLogic : MonoBehaviour
 
     IEnumerator EndingCutscene()
     {
-        yield return new WaitForSeconds(1f);
         int alignment = PlayerPrefs.GetInt("Aligment", 0); // 20+ good, -20 bad, other neutral
         int ritualDone = PlayerPrefs.GetInt("FinalRitual", 0); //0 == ran out of time, 1 == summoned, 2 == good
+        int daysSpent = PlayerPrefs.GetInt("Day", 31) - 1;
+        int goldTotal = PlayerPrefs.GetInt("GoldTotal", 0);
+        int potionsUsed = PlayerPrefs.GetInt("PotionsUsed", 0);
+        int bloodShed = PlayerPrefs.GetInt("BloodShed", 0);
+        GameManager.ResetProgressKeepSettings();
+        yield return new WaitForSeconds(1f);
         if (ritualDone == 0)
         {
             if (alignment > 20)
@@ -106,12 +111,12 @@ public class EndingLogic : MonoBehaviour
         }
         string alignmentText = "Neutral";
         if (alignment > 20) { alignmentText = "Good"; }
-        if (alignment > 20) { alignmentText = "Bad"; }
-        yield return TypeWriterEnding("Days spent: " + PlayerPrefs.GetInt("Day", 30) + Environment.NewLine +
-                            "Gold received: " + PlayerPrefs.GetInt("GoldTotal", 0) + Environment.NewLine +
-                            "Potions used: " + PlayerPrefs.GetInt("PotionsUsed", 0) + Environment.NewLine +
+        if (alignment < -20) { alignmentText = "Bad"; }
+        yield return TypeWriterEnding("Days spent: " + daysSpent + Environment.NewLine +
+                            "Gold received: " + goldTotal + Environment.NewLine +
+                            "Potions used: " + potionsUsed + Environment.NewLine +
                             "Alignment: " + alignmentText + Environment.NewLine +
-                            "Blood shed: " + PlayerPrefs.GetInt("BloodShed", 0), stats);
+                            "Blood shed: " + bloodShed, stats);
         yield return new WaitForSeconds(5f);
         SceneManager.LoadScene("Main Menu");
     }

@@ -15,8 +15,9 @@ public static class InventoryManager
 
     public static void RemoveItemFromInventory(ItemRequirements item)
     {
-        int temp = PlayerPrefs.GetInt(item.item.name, 0);
-        PlayerPrefs.SetInt(item.item.name, Mathf.Max(0, temp - item.amount));
+        int remaining = Mathf.Max(0, PlayerPrefs.GetInt(item.item.name, 0) - item.amount);
+        if (remaining == 0) PlayerPrefs.DeleteKey(item.item.name);
+        else PlayerPrefs.SetInt(item.item.name, remaining);
     }
 
     public static string ReadInventory()
@@ -40,7 +41,8 @@ public static class InventoryManager
         string temp = "";
         foreach (SingleItem item in all)
         {
-            if (item.isComponent) break;
+            if (item.isComponent) continue;
+            if (item.name == "Small health potion" || item.name == "Medium health potion" || item.name == "Holy Water") continue;
             int count = PlayerPrefs.GetInt(item.name, 0);
             if (count == 0) continue;
             temp += item.name + Environment.NewLine;

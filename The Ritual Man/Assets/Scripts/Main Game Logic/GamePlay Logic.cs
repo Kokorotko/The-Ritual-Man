@@ -22,6 +22,10 @@ public class GamePlayLogic : MonoBehaviour
     int maxHealthValue = 100;
     bool stopSacrifice = false;
     int healingValueAtNight;
+    int healthBonus;
+    int goldEarned;
+    int bloodShed;
+    bool ritualManResponded;
     int aligment;
     bool gameOver = false;
     bool madeRitualForHuman = false;
@@ -149,6 +153,7 @@ public class GamePlayLogic : MonoBehaviour
     {
         gameOver = false;
         declineButton.SetActive(false);
+        respondeButton.SetActive(false);
         GameObject audioObject = GameObject.Find("AudioManager");
         if (audioObject != null) audioObject.TryGetComponent(out soundEffectMananger);
         if (soundEffectMananger == null)
@@ -236,7 +241,7 @@ public class GamePlayLogic : MonoBehaviour
         Gold = PlayerPrefs.GetInt("Gold", 50);
         CurrentDay = PlayerPrefs.GetInt("Day", 1);
         LoadItems(); // sets MaxHealthValue
-        CurrentHealthValue = PlayerPrefs.GetInt("CurrentHealthValue", MaxHealthValue);
+        CurrentHealthValue = PlayerPrefs.GetInt("CurrentHealthValue", MaxHealthValue) + healthBonus;
 
         bool routineStarted = false;
         if (!PlayerPrefs.HasKey("SavedGame"))
@@ -258,16 +263,31 @@ public class GamePlayLogic : MonoBehaviour
     {
         if (stopSacrifice || gameOver) return false;
         int healthToSacrifice = sacrificeDamage;
-        CurrentBloodValue += (int)(healthToSacrifice * 10 * sacrificeMultiplier);
+        int blood = (int)(healthToSacrifice * 10 * sacrificeMultiplier);
+        CurrentBloodValue += blood;
+        bloodShed += blood;
         CurrentHealthValue -= healthToSacrifice;
         return true;
+    }
+
+    public void PayRitualCost(NameOfRitual ritualName)
+    {
+        SingleRitual ritual = Rituals.ReturnRitualByName(ritualName);
+        CurrentBloodValue -= Mathf.Max(0, ritual.bloodRequirements - bloodRitualBonus);
+        if (ritual.itemRequirements != null)
+        {
+            foreach (ItemRequirements requirement in ritual.itemRequirements)
+            {
+                InventoryManager.RemoveItemFromInventory(requirement);
+            }
+        }
+        UIManager.UpdateInventoryUI();
     }
 
     public void MadeRitual(NameOfRitual ritualName)
     {
         soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.MadeRitual, true);
-        CurrentBloodValue -= Mathf.Max(0, Rituals.ReturnRitualByName(ritualName).bloodRequirements - bloodRitualBonus);
-        UIManager.UpdateInventoryUI();
+        PayRitualCost(ritualName);
         switch (ritualName)
         {
             case NameOfRitual.TheConversionOfBindingRune:
@@ -300,8 +320,7 @@ public class GamePlayLogic : MonoBehaviour
     public void MadeRitual(RitualTypeSmallCreature smallCreature)
     {
         soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.MadeRitual, true);
-        CurrentBloodValue -= Mathf.Max(0, Rituals.ReturnRitualByName(NameOfRitual.TheSummoningOfSmallCreature).bloodRequirements - bloodRitualBonus);
-        UIManager.UpdateInventoryUI();
+        PayRitualCost(NameOfRitual.TheSummoningOfSmallCreature);
         lastMadeRitual = NameOfRitual.TheSummoningOfSmallCreature;
         lastMadeSmallCreature = smallCreature;
         madeRitualForHuman = true;
@@ -315,11 +334,18 @@ public class GamePlayLogic : MonoBehaviour
 
     IEnumerator Tutorial02()
     {
-        yield return RunQuest(quests.ReturnQuest(0));
+        yield return RunQuest(quests.ReturnQuest(1));
+    }
+
+    void AddGold(int amount)
+    {
+        Gold += amount;
+        goldEarned += Mathf.Max(0, amount);
     }
 
     void EndDay()
     {
+        if (endDay) return;
         endDay = true;
         stopSacrifice = true;
         StopQuest();
@@ -327,6 +353,8 @@ public class GamePlayLogic : MonoBehaviour
         CurrentDay++;
         PlayerPrefs.SetInt("Day", CurrentDay);
         PlayerPrefs.SetInt("Gold", Gold);
+        PlayerPrefs.SetInt("GoldTotal", PlayerPrefs.GetInt("GoldTotal", 0) + goldEarned);
+        PlayerPrefs.SetInt("BloodShed", PlayerPrefs.GetInt("BloodShed", 0) + bloodShed);
         PlayerPrefs.SetInt("MaxBloodValue", MaxBloodValue);
         PlayerPrefs.SetInt("CurrentBloodValue", CurrentBloodValue);
         PlayerPrefs.SetInt("Aligment", Aligment);
@@ -335,7 +363,7 @@ public class GamePlayLogic : MonoBehaviour
         PlayerPrefs.SetInt("CurrentHealthValue", CurrentHealthValue);
         PlayerPrefs.SetInt("SavedGame", 1);
         PlayerPrefs.Save();
-        SceneManager.LoadScene("Shop");
+        SceneManager.LoadScene(PlayerPrefs.HasKey("FinalRitual") || CurrentDay > dayLimit ? "Ending" : "Shop");
     }
 
     void LoadItems()
@@ -347,20 +375,20 @@ public class GamePlayLogic : MonoBehaviour
         if (PlayerPrefs.HasKey("Curved Dagger")) sacrificeMultiplier = 1.5f;
         if (PlayerPrefs.HasKey("Sacrificial Dagger")) sacrificeMultiplier = 2f;
         if (PlayerPrefs.HasKey("Bestowed Dagger")) sacrificeMultiplier = 2.5f;
-        if (PlayerPrefs.HasKey("Candelabra")) CurrentHealthValue += 10;
+        if (PlayerPrefs.HasKey("Candelabra")) healthBonus += 10;
         if (PlayerPrefs.HasKey("Tainted Ring"))
         {
-            CurrentHealthValue += 5;
+            healthBonus += 5;
             MaxHealthValue += 10;
         }
-        if (PlayerPrefs.HasKey("Crystal Ball")) CurrentHealthValue += 10;
+        if (PlayerPrefs.HasKey("Crystal Ball")) healthBonus += 10;
         if (PlayerPrefs.HasKey("Encouraging Blood"))
         {
-            CurrentHealthValue += 5;
+            healthBonus += 5;
             MaxHealthValue += 10;
         }
         if (PlayerPrefs.HasKey("Strange stone tablet")) MaxHealthValue += 15;
-        if (PlayerPrefs.HasKey("Nightmare Catcher")) CurrentHealthValue += 15;
+        if (PlayerPrefs.HasKey("Nightmare Catcher")) healthBonus += 15;
         if (PlayerPrefs.HasKey("Liquid Heart")) MaxHealthValue += 50;
         if (PlayerPrefs.HasKey("Strange stone sphere")) MaxHealthValue += 25;
         if (PlayerPrefs.HasKey("Ritual Quill")) bloodRitualBonus += 150;
@@ -368,35 +396,46 @@ public class GamePlayLogic : MonoBehaviour
         if (PlayerPrefs.HasKey("Eye of Interites"))
         {
             MaxHealthValue += 15;
-            CurrentHealthValue += 10;
+            healthBonus += 10;
             bloodRitualBonus += 150; 
         }
         if (PlayerPrefs.HasKey("Animal Skull"))
         {
             MaxHealthValue -= 10;
-            CurrentHealthValue += 15;
+            healthBonus += 15;
         }
         if (PlayerPrefs.HasKey("Fanged Skull"))
         {
             MaxHealthValue -= 20;
-            CurrentHealthValue += 20;
+            healthBonus += 20;
         }
         if (PlayerPrefs.HasKey("Tainted Chalice"))
         {
             MaxHealthValue += 15;
-            CurrentHealthValue += 5;
+            healthBonus += 5;
         }
     }
 
     public void RitualManButton()
     {
         respondeButton.SetActive(false);
-        PlayerPrefs.SetInt("RitualMan", PlayerPrefs.GetInt("RitualMan", -1) + 1);
+        ritualManResponded = true;
     }
 
     private IEnumerator RitualMan()
     {
-        switch (PlayerPrefs.GetInt("RitualMan"))
+        for (int line = 0; line <= 17; line++)
+        {
+            ritualManResponded = false;
+            yield return RitualManLine(line);
+            yield return new WaitUntil(() => ritualManResponded);
+        }
+        PlayerPrefs.SetInt("RitualMan", 1);
+    }
+
+    private IEnumerator RitualManLine(int line)
+    {
+        switch (line)
         {
             case 0:
                 {
@@ -513,13 +552,12 @@ public class GamePlayLogic : MonoBehaviour
     {
         questActive = true;
         currentQuest = quest;
-        if (act >= 2 && !PlayerPrefs.HasKey("RitualMan") && Random.Range(0,25) == 0) //Random chance to find this mf
-        {            
-            StartCoroutine(RitualMan());
-            yield return null;
-        }
         UIManager.HumanWalk(true);
         yield return new WaitForSeconds(1.0f);
+        if (act >= 2 && !PlayerPrefs.HasKey("RitualMan") && Random.Range(0,25) == 0) //Random chance to find this mf
+        {
+            yield return RitualMan();
+        }
 
         yield return UIManager.TypeWriter(quest.ReturnQuestDescription());
         if (act != 0) declineButton.SetActive(true); //tutorial
@@ -556,13 +594,13 @@ public class GamePlayLogic : MonoBehaviour
         if (special)
         {
             yield return UIManager.TypeWriter(quest.ReturnTextQuestSpecial());
-            Gold += quest.ReturnReward() + quest.ReturnBonusReward();
+            AddGold(quest.ReturnReward() + quest.ReturnBonusReward());
             Aligment += quest.ReturnAlignmentBonus() + quest.ReturnAlignmentSpecialBonus();
         }
         else
         {
             yield return UIManager.TypeWriter(quest.ReturnTextQuestCompleted());
-            Gold += quest.ReturnReward();
+            AddGold(quest.ReturnReward());
             Aligment += quest.ReturnAlignmentBonus();
         }        
         UIManager.HumanWalk(false);

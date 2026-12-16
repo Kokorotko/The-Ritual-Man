@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.AdaptivePerformance.Provider;
 using UnityEngine.UI;
 
 public class TypeSmallAnimal : MonoBehaviour
@@ -8,35 +7,50 @@ public class TypeSmallAnimal : MonoBehaviour
     [SerializeField] Button[] choices;
     [SerializeField] GamePlayLogic logic;
 
+    static readonly string[] labels =
+    {
+        "Spawn a cat",
+        "Spawn a small dog",
+        "Spawn a rabbit",
+        "Spawn a hamster",
+        "Spawn a squirrel",
+        "Spawn a small fish",
+        "Spawn a tortoise",
+        "Spawn a depressed bird"
+    };
+
+    static readonly RitualTypeSmallCreature[] creatures =
+    {
+        RitualTypeSmallCreature.Cat,
+        RitualTypeSmallCreature.SmallDog,
+        RitualTypeSmallCreature.Rabbit,
+        RitualTypeSmallCreature.Hamster,
+        RitualTypeSmallCreature.Squirrel,
+        RitualTypeSmallCreature.SmallFish,
+        RitualTypeSmallCreature.Tortoise,
+        RitualTypeSmallCreature.DepressedBird
+    };
+
     private void OnEnable()
     {
-        choices[0].GetComponentInChildren<TMP_Text>().text = "Spawn a cat";
-        choices[0].onClick.AddListener(() => ButtonClickedOther());
-        choices[1].GetComponentInChildren<TMP_Text>().text = "Spawn a small dog";
-        choices[1].onClick.AddListener(() => ButtonClickedOther());
-        choices[2].GetComponentInChildren<TMP_Text>().text = "Spawn a rabbit";
-        choices[2].onClick.AddListener(() => ButtonClickedOther());
-        choices[3].GetComponentInChildren<TMP_Text>().text = "Spawn a hamster";
-        choices[3].onClick.AddListener(() => ButtonClickedOther());
-        choices[4].GetComponentInChildren<TMP_Text>().text = "Spawn a squirrel";
-        choices[4].onClick.AddListener(() => ButtonClickedOther());
-        choices[5].GetComponentInChildren<TMP_Text>().text = "Spawn a small fish";
-        choices[5].onClick.AddListener(() => ButtonClickedOther());
-        choices[6].GetComponentInChildren<TMP_Text>().text = "Spawn a tortoise";
-        choices[6].onClick.AddListener(() => ButtonClickedOther());
-        choices[7].GetComponentInChildren<TMP_Text>().text = "Spawn a depressed bird";
-        choices[7].onClick.AddListener(() => ButtonClickedDepressedBird());
+        logic.StopSacrifice = true;
+        for (int i = 0; i < choices.Length && i < creatures.Length; i++)
+        {
+            RitualTypeSmallCreature creature = creatures[i];
+            choices[i].GetComponentInChildren<TMP_Text>().text = labels[i];
+            choices[i].onClick.RemoveAllListeners();
+            choices[i].onClick.AddListener(() => Choose(creature));
+        }
     }
 
-    public void ButtonClickedDepressedBird()
+    private void OnDisable()
     {
-        logic.MadeRitual(RitualTypeSmallCreature.DepressedBird);
-        this.gameObject.SetActive(false);
+        logic.StopSacrifice = false;
     }
 
-    public void ButtonClickedOther()
+    void Choose(RitualTypeSmallCreature creature)
     {
-        logic.MadeRitual(RitualTypeSmallCreature.Cat);
+        logic.MadeRitual(creature);
         this.gameObject.SetActive(false);
     }
 }

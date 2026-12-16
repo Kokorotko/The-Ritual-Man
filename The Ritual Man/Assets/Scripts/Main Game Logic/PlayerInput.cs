@@ -46,7 +46,8 @@ public class PlayerInput : MonoBehaviour
 
     private void SkipEnding(InputAction.CallbackContext context)
     {
-        FindAnyObjectByType<EndingLogic>().SkipEnding();
+        EndingLogic ending = FindAnyObjectByType<EndingLogic>();
+        if (ending != null) ending.SkipEnding();
     }
 
     public void PlayerSkippedTypeWriter(InputAction.CallbackContext context)
@@ -60,8 +61,14 @@ public class PlayerInput : MonoBehaviour
         Debug.Log("Enter");
     }
 
+    void CountPotion()
+    {
+        PlayerPrefs.SetInt("PotionsUsed", PlayerPrefs.GetInt("PotionsUsed", 0) + 1);
+    }
+
     public void DrinkLesserPotionButton()
     {
+        CountPotion();
         soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.PotionUse, true);
         gamePlayLogic.CurrentHealthValue += 20;
         PlayerPrefs.SetInt("Small health potion", PlayerPrefs.GetInt("Small health potion", 1) - 1);
@@ -69,6 +76,7 @@ public class PlayerInput : MonoBehaviour
     }
     public void DrinkMediumPotionButton()
     {
+        CountPotion();
         soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.PotionUse, true);
         gamePlayLogic.CurrentHealthValue += 40;
         PlayerPrefs.SetInt("Medium health potion", PlayerPrefs.GetInt("Medium health potion", 1) - 1);
@@ -77,6 +85,7 @@ public class PlayerInput : MonoBehaviour
 
     public void DrinkHolyWaterButton()
     {
+        CountPotion();
         soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.PotionUse, true);
         gamePlayLogic.CurrentHealthValue += 100;
         gamePlayLogic.Aligment += 5;

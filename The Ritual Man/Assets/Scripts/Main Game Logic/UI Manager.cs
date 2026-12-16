@@ -50,6 +50,14 @@ public class UIManager : MonoBehaviour
     private void Awake()
     {
         FadeEffect.SetActive(true);
+        foreach (UnityEngine.UI.Button button in FindObjectsByType<UnityEngine.UI.Button>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            Canvas buttonCanvas = button.GetComponentInParent<Canvas>(true);
+            if (buttonCanvas != null && buttonCanvas.GetComponent<GraphicRaycaster>() == null)
+            {
+                buttonCanvas.gameObject.AddComponent<GraphicRaycaster>();
+            }
+        }
     }
     void Start()
     {
@@ -126,7 +134,7 @@ public class UIManager : MonoBehaviour
             temp.SetActive(false);
         }
         books[0].SetActive(true);
-        if (PlayerPrefs.HasKey("Book2")) books[1].SetActive(true);
+        if (PlayerPrefs.HasKey("Of Beginnings and Ends")) books[1].SetActive(true); //book 2
         if (PlayerPrefs.HasKey("Book3")) books[2].SetActive(true);
         if (PlayerPrefs.HasKey("Book4")) books[3].SetActive(true);
         if (PlayerPrefs.HasKey("Book5")) books[4].SetActive(true);

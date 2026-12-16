@@ -20,6 +20,7 @@ public class BookManager : MonoBehaviour
     [SerializeField] GamePlayLogic logic;
     [SerializeField] SoundEffectMananger soundEffectMananger;
     [SerializeField] UIManager UImanager;
+    TypeSmallAnimal smallCreaturePicker;
 
     //page right
     [SerializeField] Image imageRight;
@@ -61,12 +62,22 @@ public class BookManager : MonoBehaviour
 
     public void RitualClickedLeft()
     {
+        RitualClicked(CurrentPage * 2);
+    }
+
+    public void RitualClickedRight()
+    {
+        RitualClicked(CurrentPage * 2 + 1);
+    }
+
+    void RitualClicked(int index)
+    {
         if (logic == null)
         {
             Debug.Log("GamePlayLogic not set in BookManager");
             return;
         }
-        NameOfRitual ritual = allRitualsForBook[CurrentPage * 2].type;
+        NameOfRitual ritual = allRitualsForBook[index].type;
         this.gameObject.SetActive(false);
         switch (ritual)
         {
@@ -78,6 +89,13 @@ public class BookManager : MonoBehaviour
                 {
                     decisionWaiting = ritual;
                     buttonDecision.SetActive(true); //make decision
+                    break;
+                }
+            case NameOfRitual.TheSummoningOfSmallCreature:
+                {
+                    if (smallCreaturePicker == null) smallCreaturePicker = FindAnyObjectByType<TypeSmallAnimal>(FindObjectsInactive.Include);
+                    if (smallCreaturePicker != null) smallCreaturePicker.gameObject.SetActive(true);
+                    else logic.MadeRitual(ritual);
                     break;
                 }
             default:
@@ -102,6 +120,8 @@ public class BookManager : MonoBehaviour
     public void DecisionClickSelf()
     {
         buttonDecision.SetActive(false);
+        if (decisionWaiting == NameOfRitual.RitualOfAlcoholism) return;
+        logic.PayRitualCost(decisionWaiting);
         switch (decisionWaiting)
         {
             case NameOfRitual.RitualOfAlignment:
@@ -136,17 +156,6 @@ public class BookManager : MonoBehaviour
                 }
         }
         decisionWaiting = NameOfRitual.RitualOfAlcoholism; //sum bullshit
-    }
-
-    public void RitualClickedRight()
-    {
-        if (logic == null)
-        {
-            Debug.Log("GamePlayLogic not set in BookManager");
-            return;
-        }
-        logic.MadeRitual(allRitualsForBook[CurrentPage * 2+1].type);
-        this.gameObject.SetActive(false);
     }
 
     public void NextPage()
@@ -234,7 +243,11 @@ public class BookManager : MonoBehaviour
             }
         }
         ingredientsText.text = "Ingredients: " + ingredients;
-        if (!hasAllRequiredItems) ingredientsText.color = Color.red;
+        if (!hasAllRequiredItems)
+        {
+            ingredientsText.color = Color.red;
+            ritualButton.enabled = false;
+        }
         else ingredientsText.color = Color.white;
 
         costText.text = "Blood: " + ritual.bloodRequirements.ToString() + " ml";

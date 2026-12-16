@@ -494,8 +494,8 @@ public class Quests : MonoBehaviour
         if (act >= 0) allQuestPool.AddRange(act1Quests); //always add this
         if (act >= 2) allQuestPool.AddRange(act2Quests);
         if (act >= 3) allQuestPool.AddRange(act3Quests);
-        if (act >= 4) allQuestPool.AddRange(act4Quests);
-        if (act >= 5) allQuestPool.AddRange(act5Quests);
+        if (act >= 4 && act4Quests != null) allQuestPool.AddRange(act4Quests);
+        if (act >= 5 && act5Quests != null) allQuestPool.AddRange(act5Quests);
         todaysQuestsIndexes = PickRandomIndexes(allQuestPool.Count, 5);
     }
 
@@ -517,6 +517,7 @@ public class Quests : MonoBehaviour
     public SingleQuest ReturnQuest(int act, int questNumberOfTheDay)
     {
         if (act == 0) return tutorial; //tutorial
+        if (todaysQuestsIndexes == null || questNumberOfTheDay < 0 || questNumberOfTheDay >= todaysQuestsIndexes.Count) return null;
         return allQuestPool[todaysQuestsIndexes[questNumberOfTheDay]];
     }
 

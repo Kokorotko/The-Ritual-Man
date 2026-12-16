@@ -82,11 +82,22 @@ public class GameManager : MonoBehaviour
     IEnumerator NewGame()
     {
         soundEffectManager.PlaySoundEffect(SoundEffectMananger.SoundEffect.ButtonClick, true);
-        PlayerPrefs.SetInt("SavedGame", 1);
-        PlayerPrefs.Save();
+        ResetProgressKeepSettings();
         fadeEffect.FadeIn(1f);
         yield return new WaitForSeconds(1f);
         SceneManager.LoadScene("Main Game");
+    }
+
+    public static void ResetProgressKeepSettings()
+    {
+        int vsync = PlayerPrefs.GetInt("Vsync", 1);
+        float music = PlayerPrefs.GetFloat("MusicMixer", 0.5f);
+        float sfx = PlayerPrefs.GetFloat("SFXMixer", 0.5f);
+        PlayerPrefs.DeleteAll();
+        PlayerPrefs.SetInt("Vsync", vsync);
+        PlayerPrefs.SetFloat("MusicMixer", music);
+        PlayerPrefs.SetFloat("SFXMixer", sfx);
+        PlayerPrefs.Save();
     }
 
     public void ShowOptions()
