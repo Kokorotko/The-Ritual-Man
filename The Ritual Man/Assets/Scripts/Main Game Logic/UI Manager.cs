@@ -153,6 +153,7 @@ public class UIManager : MonoBehaviour
     public IEnumerator TypeWriter(string text)
     {
         typeWriterText = text;
+        stopTypeWriter = false;
         textBoxText.text = "";
         textBox.SetActive(true);        
         soundEffectMananger.TextWritingSFX(true);
@@ -182,7 +183,7 @@ public class UIManager : MonoBehaviour
         if (temp > 0)
         {
             potions[2].SetActive(true);
-            potions[2].GetComponent<TMP_Text>().text = temp.ToString();
+            potions[2].GetComponentInChildren<TMP_Text>().text = temp.ToString();
         }
         else
         {
@@ -194,7 +195,7 @@ public class UIManager : MonoBehaviour
         if (temp > 0)
         {
             potions[0].SetActive(true);
-            potions[0].GetComponent<TMP_Text>().text = temp.ToString();
+            potions[0].GetComponentInChildren<TMP_Text>().text = temp.ToString();
         }
         else
         {
@@ -206,7 +207,7 @@ public class UIManager : MonoBehaviour
         if (temp > 0)
         {
             potions[1].SetActive(true);
-            potions[1].GetComponent<TMP_Text>().text = temp.ToString();
+            potions[1].GetComponentInChildren<TMP_Text>().text = temp.ToString();
         }
         else
         {

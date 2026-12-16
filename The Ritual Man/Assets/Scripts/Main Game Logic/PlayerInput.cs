@@ -1,5 +1,4 @@
 using System.Collections;
-using UnityEditor.EditorTools;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -24,11 +23,17 @@ public class PlayerInput : MonoBehaviour
         if (endingSkip! != null) endingSkip.action.started += SkipEnding;
     }
 
+    public void OnDisable()
+    {
+        if (sacrifice != null) sacrifice.action.started -= Sacrificed;
+        if (enter != null) enter.action.started -= PlayerSkippedTypeWriter;
+        if (endingSkip != null) endingSkip.action.started -= SkipEnding;
+    }
+
     public void Sacrificed(InputAction.CallbackContext context)
     {
         Debug.Log("Sacrifice");
-        gamePlayLogic.Sacrifice();
-        StartCoroutine(BloodSplatter());
+        if (gamePlayLogic.Sacrifice()) StartCoroutine(BloodSplatter());
     }
 
     IEnumerator BloodSplatter()

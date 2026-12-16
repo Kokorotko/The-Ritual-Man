@@ -777,7 +777,7 @@ Canvas:
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
-  m_OverrideSorting: 0
+  m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
@@ -785,7 +785,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 100
   m_TargetDisplay: 0
 --- !u!1 &379234918
 GameObject:
@@ -2034,7 +2034,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 100
@@ -2752,6 +2752,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: FadeEffect
       objectReference: {fileID: 0}
+    - target: {fileID: 3045322876480942673, guid: 374eb920713ce6048ab5f6c5ba193ee4, type: 3}
+      propertyPath: m_BlockingMask.m_Bits
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3045322876480942673, guid: 374eb920713ce6048ab5f6c5ba193ee4, type: 3}
+      propertyPath: m_IgnoreReversedGraphics
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4977595667977292143, guid: 374eb920713ce6048ab5f6c5ba193ee4, type: 3}
+      propertyPath: m_UiScaleMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4977595667977292143, guid: 374eb920713ce6048ab5f6c5ba193ee4, type: 3}
+      propertyPath: m_ReferenceResolution.x
+      value: 1920
+      objectReference: {fileID: 0}
+    - target: {fileID: 4977595667977292143, guid: 374eb920713ce6048ab5f6c5ba193ee4, type: 3}
+      propertyPath: m_ReferenceResolution.y
+      value: 1080
+      objectReference: {fileID: 0}
     - target: {fileID: 5022420152074449191, guid: 374eb920713ce6048ab5f6c5ba193ee4, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -2839,6 +2859,10 @@ PrefabInstance:
     - target: {fileID: 7358495019004101720, guid: 374eb920713ce6048ab5f6c5ba193ee4, type: 3}
       propertyPath: m_SortingOrder
       value: 9999
+      objectReference: {fileID: 0}
+    - target: {fileID: 8831424009009841778, guid: 374eb920713ce6048ab5f6c5ba193ee4, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

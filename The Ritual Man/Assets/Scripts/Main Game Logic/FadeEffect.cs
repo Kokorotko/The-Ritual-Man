@@ -3,26 +3,31 @@ using UnityEngine;
 
 public class FadeEffect : MonoBehaviour
 {
-    CanvasGroup blackscreen = new CanvasGroup();
+    CanvasGroup blackscreen;
+    Coroutine running;
 
     private void Awake()
     {
         blackscreen = GetComponent<CanvasGroup>();
-        if (blackscreen == null)
-        {
-            Debug.LogError("Blackscreen component not found on the GameObject.");
-        }
+        if (blackscreen == null) blackscreen = gameObject.AddComponent<CanvasGroup>();
         blackscreen.alpha = 1f; // Start with a black screen
+        blackscreen.blocksRaycasts = true;
     }
 
     public void FadeIn(float duration)
     {
-        StartCoroutine(FadeInCanvas(blackscreen, duration));
+        Run(FadeInCanvas(blackscreen, duration));
     }
 
     public void FadeOut(float duration)
     {
-        StartCoroutine(FadeOutCanvas(blackscreen, duration));
+        Run(FadeOutCanvas(blackscreen, duration));
+    }
+
+    void Run(IEnumerator routine)
+    {
+        if (running != null) StopCoroutine(running);
+        running = StartCoroutine(routine);
     }
 
     IEnumerator FadeOutCanvas(CanvasGroup fadeshit, float time)
@@ -39,12 +44,15 @@ public class FadeEffect : MonoBehaviour
             yield return null;
         }
         fadeshit.alpha = 0f;
+        fadeshit.blocksRaycasts = false;
+        fadeshit.interactable = false;
     }
 
     IEnumerator FadeInCanvas(CanvasGroup fadeshit, float time)
     {
         float elapsedTime = 0f;
         float startAlpha = fadeshit.alpha;
+        fadeshit.blocksRaycasts = true;
 
         while (elapsedTime < time)
         {

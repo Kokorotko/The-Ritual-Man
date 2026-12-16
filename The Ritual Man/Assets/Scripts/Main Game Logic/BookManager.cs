@@ -76,6 +76,7 @@ public class BookManager : MonoBehaviour
             case NameOfRitual.DetectionOfCurse:
             case NameOfRitual.DetectionOfMinorPoison:
                 {
+                    decisionWaiting = ritual;
                     buttonDecision.SetActive(true); //make decision
                     break;
                 }
@@ -85,6 +86,11 @@ public class BookManager : MonoBehaviour
                     break;
                 }
         }         
+    }
+
+    void Say(string text)
+    {
+        UImanager.StartCoroutine(UImanager.TypeWriter(text));
     }
 
     public void DecisionClickHuman()
@@ -100,11 +106,11 @@ public class BookManager : MonoBehaviour
         {
             case NameOfRitual.RitualOfAlignment:
             {
-                    if (logic.Aligment > 10) UImanager.TypeWriter("You see the candle light up in a nice small blue fire ");
-                    else if (logic.Aligment > 20) UImanager.TypeWriter("You see the candle light up the whole room with blue fire");
-                    else if (logic.Aligment < -10) UImanager.TypeWriter("You see the candle light up in a nice small red fire");
-                    else if (logic.Aligment < -20) UImanager.TypeWriter("You see the candle light up the whole room with red fire");
-                    else UImanager.TypeWriter("Nothing happened...");
+                    if (logic.Aligment > 20) Say("You see the candle light up the whole room with blue fire");
+                    else if (logic.Aligment > 10) Say("You see the candle light up in a nice small blue fire ");
+                    else if (logic.Aligment < -20) Say("You see the candle light up the whole room with red fire");
+                    else if (logic.Aligment < -10) Say("You see the candle light up in a nice small red fire");
+                    else Say("Nothing happened...");
                     break;
             }
             case NameOfRitual.RitualOfMajorHealing:
@@ -119,13 +125,13 @@ public class BookManager : MonoBehaviour
                 }
             case NameOfRitual.DetectionOfCurse:
                 {
-                    if (PlayerPrefs.HasKey("Animal Skull") || PlayerPrefs.HasKey("Fanged Skull") || PlayerPrefs.HasKey("Thorn Ring") || PlayerPrefs.HasKey("Thorn Skull")) UImanager.TypeWriter("You detect a curse on yourself. Must be out of your items.");
-                    else UImanager.TypeWriter("You dont detect any curses.");
+                    if (PlayerPrefs.HasKey("Animal Skull") || PlayerPrefs.HasKey("Fanged Skull") || PlayerPrefs.HasKey("Thorn Ring") || PlayerPrefs.HasKey("Thorn Skull")) Say("You detect a curse on yourself. Must be out of your items.");
+                    else Say("You dont detect any curses.");
                     break;
                 }
             case NameOfRitual.DetectionOfMinorPoison:
                 {
-                    UImanager.TypeWriter("You are not poisoned...yet.");
+                    Say("You are not poisoned...yet.");
                     break;
                 }
         }

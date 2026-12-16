@@ -10,13 +10,13 @@ public static class InventoryManager
 
     public static bool CheckIfItemInInventory(ItemRequirements item)
     {
+        return PlayerPrefs.GetInt(item.item.name, 0) >= item.amount;
+    }
+
+    public static void RemoveItemFromInventory(ItemRequirements item)
+    {
         int temp = PlayerPrefs.GetInt(item.item.name, 0);
-        if (temp >= item.amount)
-        {
-            PlayerPrefs.SetInt(item.item.name, temp - item.amount);
-            return true;
-        }
-        return false;
+        PlayerPrefs.SetInt(item.item.name, Mathf.Max(0, temp - item.amount));
     }
 
     public static string ReadInventory()
@@ -42,7 +42,7 @@ public static class InventoryManager
         {
             if (item.isComponent) break;
             int count = PlayerPrefs.GetInt(item.name, 0);
-            if (count == 0) break;
+            if (count == 0) continue;
             temp += item.name + Environment.NewLine;
         }
         return temp;

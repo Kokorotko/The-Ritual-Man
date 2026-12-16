@@ -167,9 +167,13 @@ public class GamePlayLogic : MonoBehaviour
             EndDay();
             return;
         }
-        questActive = true;
         SingleQuest temp = quests.ReturnQuest(act, questsDone);
-        if (temp == null) return;
+        if (temp == null)
+        {
+            EndDay();
+            return;
+        }
+        questActive = true;
         questRoutine = StartCoroutine(RunQuest(temp));
     }
 
@@ -234,35 +238,35 @@ public class GamePlayLogic : MonoBehaviour
         LoadItems(); // sets MaxHealthValue
         CurrentHealthValue = PlayerPrefs.GetInt("CurrentHealthValue", MaxHealthValue);
 
+        bool routineStarted = false;
         if (!PlayerPrefs.HasKey("SavedGame"))
         {
             Debug.Log("Tutorial Time");
             questRoutine = StartCoroutine(Tutorial());
+            routineStarted = true;
         }
-        if (act == 3 && !PlayerPrefs.HasKey("Tutorial02"))
+        else if (act == 3 && !PlayerPrefs.HasKey("Tutorial02"))
         {
             PlayerPrefs.SetInt("Tutorial02", 1);
             questRoutine = StartCoroutine(Tutorial02());
+            routineStarted = true;
         }
-        else
-        {
-            questActive = false;
-        }
+        questActive = routineStarted;
         UIManager.UpdateInventoryUI();
     }
-    public void Sacrifice()
+    public bool Sacrifice()
     {
-        soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.Sacrifice, true);
-        if (stopSacrifice || gameOver) return;
+        if (stopSacrifice || gameOver) return false;
         int healthToSacrifice = sacrificeDamage;
         CurrentBloodValue += (int)(healthToSacrifice * 10 * sacrificeMultiplier);
         CurrentHealthValue -= healthToSacrifice;
+        return true;
     }
 
     public void MadeRitual(NameOfRitual ritualName)
     {
         soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.MadeRitual, true);
-        CurrentBloodValue -= Rituals.ReturnRitualByName(ritualName).bloodRequirements - bloodRitualBonus;        
+        CurrentBloodValue -= Mathf.Max(0, Rituals.ReturnRitualByName(ritualName).bloodRequirements - bloodRitualBonus);
         UIManager.UpdateInventoryUI();
         switch (ritualName)
         {
@@ -296,7 +300,7 @@ public class GamePlayLogic : MonoBehaviour
     public void MadeRitual(RitualTypeSmallCreature smallCreature)
     {
         soundEffectMananger.PlaySoundEffect(SoundEffectMananger.SoundEffect.MadeRitual, true);
-        CurrentBloodValue -= Rituals.ReturnRitualByName(NameOfRitual.TheSummoningOfSmallCreature).bloodRequirements - bloodRitualBonus;
+        CurrentBloodValue -= Mathf.Max(0, Rituals.ReturnRitualByName(NameOfRitual.TheSummoningOfSmallCreature).bloodRequirements - bloodRitualBonus);
         UIManager.UpdateInventoryUI();
         lastMadeRitual = NameOfRitual.TheSummoningOfSmallCreature;
         lastMadeSmallCreature = smallCreature;
@@ -327,8 +331,8 @@ public class GamePlayLogic : MonoBehaviour
         PlayerPrefs.SetInt("CurrentBloodValue", CurrentBloodValue);
         PlayerPrefs.SetInt("Aligment", Aligment);
         PlayerPrefs.SetInt("Act", act);
-        PlayerPrefs.SetInt("CurrentHealthValue", CurrentHealthValue);
         CurrentHealthValue += MaxHealthValue/2; //heal 50hp every night
+        PlayerPrefs.SetInt("CurrentHealthValue", CurrentHealthValue);
         PlayerPrefs.SetInt("SavedGame", 1);
         PlayerPrefs.Save();
         SceneManager.LoadScene("Shop");
@@ -499,7 +503,7 @@ public class GamePlayLogic : MonoBehaviour
             case 17:
                 {
                     yield return UIManager.TypeWriter("You: Why respect knights... when my rituals can do anything that you can.");
-                    respondeButton.SetActive(true);   // last line - whatever ends the conversation has to come from here, there is no case 18
+                    respondeButton.SetActive(true);
                     break;
                 }
         }
@@ -541,8 +545,11 @@ public class GamePlayLogic : MonoBehaviour
                 }
                 finished = true;
             }
-            //reakce na spatny ritual
-            yield return UIManager.TypeWriter(quest.ReturnQuestFailed());
+            else
+            {
+                //reakce na spatny ritual
+                yield return UIManager.TypeWriter(quest.ReturnQuestFailed());
+            }
         }
         if (act == 0) act++; //GetOutOfTutorial
         declineButton.SetActive(false); //tutorial
