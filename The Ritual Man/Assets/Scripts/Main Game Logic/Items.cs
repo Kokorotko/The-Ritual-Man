@@ -50,7 +50,7 @@ public static class Items
                 shopAct: 1,
                 name: "Small dark stone",
                 description: "A dark stone akin to a pebble",
-                price: 20,
+                price: 10,
                 isComponent: true,
                 FinalRitualRequirement: false
                 ),
@@ -99,7 +99,7 @@ public static class Items
                 id: 7,
                 shopAct: 3,
                 name: "Rat",
-                description: "A trapped rat, squirming with life",
+                description: "Ratatouille? More like Ratatgone.",
                 price: 50,
                 isComponent: true,
                 FinalRitualRequirement: false
@@ -140,7 +140,7 @@ public static class Items
                 shopAct: 3,
                 name: "Silver Ingot",
                 description: "A bar of silver",
-                price: 200,
+                price: 100,
                 isComponent: true,
                 FinalRitualRequirement: false
                 ),
@@ -180,7 +180,7 @@ public static class Items
                 shopAct: 3,
                 name: "Gold Ingot",
                 description: "A bar of gold",
-                price: 350,
+                price: 200,
                 isComponent: true,
                 FinalRitualRequirement: false
                 ),
@@ -190,7 +190,7 @@ public static class Items
                 shopAct: 3,
                 name: "Dark Steel Ingot",
                 description: "A bar of dark steel",
-                price: 500,
+                price: 250,
                 isComponent: true,
                 FinalRitualRequirement: false
                 ),

@@ -275,7 +275,7 @@ public class Rituals : MonoBehaviour
         book: 2,
         description: "Draw the following symbol, place the binding rune in the center and place the living creature upon it. Slit the creature's belly so that its blood covers the rune in its entirety. Chant the words Cura vulnera multa et ossa, while facing the target. Watch as their wounds mend themselves before your eyes.",
         bloodRequirements: 2000,
-        itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(42), 1) },
+        itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(42), 1), new ItemRequirements(Items.Get(7), 1) },
         sprite: 017
     ),
 
@@ -365,7 +365,7 @@ public class Rituals : MonoBehaviour
         book: 2,
         description: "If demonic forces threaten your world and you wish to stop them, follow these instructions carefully. Extinguish all light and place the lantern containing an Eternal Flame in the center of your room. Draw this symbol around it, do not miss a spot. Place the prophet's eye so that it's watching the flame. Pour all of the demonic blood you have into the flame and pray it burns away, rather than extinguishing the only light left... Good luck.",
         bloodRequirements: 5000,
-        itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(11), 1) },
+        itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(13), 1), new ItemRequirements(Items.Get(37), 1), new ItemRequirements(Items.Get(43), 1) },
         sprite: 017
     ),
 
@@ -375,7 +375,7 @@ public class Rituals : MonoBehaviour
         book: 2,
         description: "If you believe yourself worthy of a demon's ally and wish to attain this alliance, follow these instructions carefully. Extinguish all light, place the accursed star directly above the center of your room. Draw this symbol below it. Place the prophet's eye in the middle so that it is gazing upon the star. Pour all the demonic blood you have on the prophet's eye, to remind him of the inevitable fate awaiting us all.",
         bloodRequirements: 5000,
-        itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(11), 1) },
+        itemRequirements: new ItemRequirements[] { new ItemRequirements(Items.Get(13), 1), new ItemRequirements(Items.Get(37), 1), new ItemRequirements(Items.Get(44), 1) },
         sprite: 017
     ),
     };
